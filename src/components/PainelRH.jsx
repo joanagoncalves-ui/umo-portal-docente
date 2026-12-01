@@ -36,7 +36,7 @@ export default function PainelRH({ progress, dia, activities = ACTIVITIES, onLoa
           </div>
           <button
             onClick={onLoadDemo}
-            className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0"
+            className="px-4 py-2 rounded-xl umo-cta text-white text-xs font-semibold shrink-0"
           >
             Carregar docente de demonstração (dia 35)
           </button>
