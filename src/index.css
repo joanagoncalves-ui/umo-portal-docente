@@ -4,7 +4,7 @@
 
 /* Versão clara inspirada no vídeo institucional UMO */
 body {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   color: #1c1e33;
   background-color: #f7f7fc;
   background-image:
@@ -42,4 +42,10 @@ body {
 
 .umo-side {
   background-image: linear-gradient(180deg, #5143e0 0%, #6a55f5 55%, #2aa9cf 100%);
+}
+
+/* Títulos em Outfit: mais marcantes e geométricos */
+h1, h2, h3, h4 {
+  font-family: Outfit, "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
