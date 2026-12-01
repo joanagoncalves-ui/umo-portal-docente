@@ -889,7 +889,7 @@ export default function App() {
   // ==========================================================================
   if (role === "select") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-teal-600 via-cyan-700 to-blue-900 flex items-center justify-center p-6">
+      <div className="min-h-screen flex items-center justify-center p-6">
         <div className="max-w-3xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
           <div className="p-8 md:p-12 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 text-teal-700 font-semibold text-xs uppercase tracking-wider mb-4">
@@ -919,7 +919,7 @@ export default function App() {
                 className="group p-6 rounded-2xl border-2 border-slate-100 hover:border-teal-500 bg-slate-50/50 hover:bg-white shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-blue-700 text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-800 text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                     <UserCheck className="w-6 h-6" />
                   </div>
                   <h2 className="text-xl font-bold text-slate-900">Portal do Docente</h2>
@@ -940,7 +940,7 @@ export default function App() {
                 className="group p-6 rounded-2xl border-2 border-slate-100 hover:border-blue-600 bg-slate-50/50 hover:bg-white shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-slate-800 text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl umo-bar text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                     <Shield className="w-6 h-6" />
                   </div>
                   <h2 className="text-xl font-bold text-slate-900">Backoffice RH</h2>
@@ -1019,15 +1019,15 @@ export default function App() {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
         {/* Menu Lateral Backoffice */}
-        <aside className="w-full md:w-64 bg-slate-900 text-white flex flex-col justify-between p-5 shrink-0">
+        <aside className="w-full md:w-64 umo-side text-white flex flex-col justify-between p-5 shrink-0">
           <div>
-            <div className="flex items-center gap-3 pb-6 border-b border-slate-800">
-              <div className="w-9 h-9 rounded-xl bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center">
+            <div className="flex items-center gap-3 pb-6 border-b border-white/20">
+              <div className="w-9 h-9 rounded-xl bg-white text-blue-700 font-extrabold flex items-center justify-center">
                 UMO
               </div>
               <div>
                 <p className="font-bold text-sm leading-tight">Backoffice RH</p>
-                <p className="text-xs text-slate-400">DOCENTE 90</p>
+                <p className="text-xs text-blue-100">DOCENTE 90</p>
               </div>
             </div>
 
@@ -1048,8 +1048,8 @@ export default function App() {
                     onClick={() => setAdminTab(item.id)}
                     className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                       active
-                        ? "bg-teal-500 text-slate-950 font-semibold"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "bg-white text-blue-700 font-semibold shadow-sm"
+                        : "text-blue-50 hover:bg-white/15 hover:text-white"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -1060,10 +1060,10 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-slate-800 space-y-2">
+          <div className="pt-6 border-t border-white/20 space-y-2">
             <button
               onClick={handleSeedDatabase}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-semibold transition"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition"
             >
               <Database className="w-4 h-4" />
               Inicializar Dados Padrão
@@ -1518,9 +1518,9 @@ export default function App() {
   // ECRÃ 3: PORTAL DO DOCENTE (DESIGN MODERNO TABLET UMO)
   // ==========================================================================
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* Barra Superior */}
-      <header className="bg-gradient-to-r from-teal-600 via-cyan-700 to-blue-900 text-white shadow-md sticky top-0 z-30">
+      <header className="bg-white/85 backdrop-blur-md text-slate-900 shadow-sm sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -1530,20 +1530,20 @@ export default function App() {
               }}
               className="flex items-center gap-2.5 text-left"
             >
-              <div className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center font-extrabold text-sm border border-white/25">
+              <div className="w-9 h-9 rounded-xl umo-bar text-white flex items-center justify-center font-extrabold text-sm">
                 UMO
               </div>
               <div>
                 <span className="font-bold text-base tracking-tight block leading-none">
                   DOCENTE 90 · Portal do Docente
                 </span>
-                <span className="text-[11px] text-teal-100">Universidade Mundial Online</span>
+                <span className="text-[11px] text-slate-500">Universidade Mundial Online</span>
               </div>
             </button>
           </div>
 
           {/* Navegação Principal */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/10 p-1 rounded-full backdrop-blur-sm">
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-full">
             {[
               { id: "inicio", label: "Início", icon: Home },
               { id: "percurso", label: "O Meu Percurso", icon: CheckSquare },
@@ -1562,8 +1562,8 @@ export default function App() {
                   }}
                   className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition ${
                     isActive
-                      ? "bg-white text-blue-900 shadow-sm font-semibold"
-                      : "text-white/90 hover:bg-white/10"
+                      ? "umo-cta text-white font-semibold"
+                      : "text-slate-600 hover:bg-white hover:text-slate-900"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -1577,14 +1577,14 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setBuddyOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs transition shadow"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full umo-cta text-white font-semibold text-xs transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Assistente
             </button>
             <button
               onClick={() => setRole("select")}
-              className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium transition"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
               title="Mudar de perfil"
             >
               Perfis
@@ -1608,13 +1608,14 @@ export default function App() {
                 setSelectedTaskId(null);
               }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${
-                activeTab === tab.id ? "bg-white text-blue-900" : "bg-white/15 text-white"
+                activeTab === tab.id ? "umo-cta text-white" : "bg-slate-100 text-slate-700"
               }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
+        <div className="umo-wave" />
       </header>
 
       {/* Conteúdo Principal */}
@@ -1625,12 +1626,16 @@ export default function App() {
         {activeTab === "inicio" && (
           <div>
             {/* Hero Gradiente inspirado na imagem de referência */}
-            <section className="bg-gradient-to-br from-teal-500 via-cyan-600 to-blue-800 text-white pt-10 pb-24 px-4 sm:px-6 relative overflow-hidden">
+            <section className="text-slate-900 pt-12 pb-28 px-4 sm:px-6 relative overflow-hidden">
               <div className="max-w-5xl mx-auto text-center relative z-10">
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                <span className="inline-block px-3 py-1 rounded-full border border-blue-200 bg-white/70 text-[11px] font-semibold uppercase tracking-widest text-blue-700">
+                  Programa de onboarding · 90 dias
+                </span>
+                <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight umo-gradient-text">
                   DOCENTE 90
                 </h1>
-                <p className="text-teal-50 mt-2 text-sm sm:text-base max-w-2xl mx-auto">
+                <div className="umo-wave w-24 mx-auto mt-3 rounded-full" />
+                <p className="text-slate-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
                   Bem-vindo(a) à Universidade Mundial Online. Preparámos o DOCENTE 90, um percurso de 90 dias em cinco fases, da pré-entrada à avaliação final.
                 </p>
 
@@ -1686,7 +1691,7 @@ export default function App() {
                       setActiveTab("percurso");
                       setSelectedTaskId(null);
                     }}
-                    className="px-8 py-3.5 rounded-full bg-blue-900 hover:bg-blue-950 text-white font-semibold text-sm shadow-lg hover:shadow-xl transition"
+                    className="px-8 py-3.5 rounded-full umo-cta text-white font-semibold text-sm transition"
                   >
                     Iniciar Onboarding
                   </button>
@@ -1730,7 +1735,7 @@ export default function App() {
                     </div>
                     <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-teal-500 to-blue-700 rounded-full transition-all duration-500"
+                        className="h-full bg-blue-700 rounded-full transition-all duration-500"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
@@ -1957,7 +1962,7 @@ export default function App() {
                   className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-blue-700 text-white font-bold flex items-center justify-center text-sm mb-4">
+                    <div className="w-11 h-11 rounded-2xl bg-blue-800 text-white font-bold flex items-center justify-center text-sm mb-4">
                       {person.nome
                         .split(" ")
                         .map((n) => n[0])
@@ -2045,7 +2050,7 @@ export default function App() {
       {!buddyOpen && (
         <button
           onClick={() => setBuddyOpen(true)}
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-teal-600 to-blue-800 text-white font-semibold text-sm shadow-xl hover:scale-105 transition-transform"
+          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full umo-cta text-white font-semibold text-sm hover:scale-105 transition-transform"
         >
           <MessageSquare className="w-5 h-5" />
           <span>Assistente</span>
@@ -2054,14 +2059,14 @@ export default function App() {
 
       {buddyOpen && (
         <div className="fixed bottom-6 right-6 z-50 w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-          <div className="bg-gradient-to-r from-teal-600 to-blue-800 text-white p-4 flex items-center justify-between">
+          <div className="umo-bar text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
                 <p className="font-bold text-sm leading-none">Assistente DOCENTE 90</p>
-                <p className="text-[11px] text-teal-100 mt-0.5">Respostas automáticas · para o resto, fala com o mentor</p>
+                <p className="text-[11px] text-blue-100 mt-0.5">Respostas automáticas · para o resto, fala com o mentor</p>
               </div>
             </div>
             <button onClick={() => setBuddyOpen(false)} className="p-1 rounded-lg hover:bg-white/15">

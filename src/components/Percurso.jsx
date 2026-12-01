@@ -417,9 +417,9 @@ export default function Percurso({
       <JourneyBar dia={dia} dataEntrada={progress.dataEntrada} onSetDataEntrada={onSetDataEntrada} />
 
       {/* Mentor */}
-      <div className="bg-gradient-to-r from-teal-50 to-blue-50 border border-teal-200/70 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white font-bold flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-blue-800 text-white font-bold flex items-center justify-center shrink-0">
             {mentor.iniciais}
           </div>
           <div>
