@@ -1,0 +1,407 @@
+// ============================================================================
+// DOCENTE 90 — DADOS DO PLANO DE ONBOARDING (fonte: plano escrito, secções 2 a 6)
+// Universidade Mundial Online (instituição fictícia). Protótipo académico.
+// ============================================================================
+
+export const PROGRAM_NAME = "DOCENTE 90";
+
+// Objetivos específicos (secção 2 do plano), articulados com os 4 C's de Bauer (2010)
+export const OBJECTIVES = {
+  O1: { label: "Conhecer os procedimentos e regras essenciais", c: "Compliance" },
+  O2: { label: "Clarificar responsabilidades, carga e expectativas", c: "Clarification" },
+  O3: { label: "Promover relações de apoio e pertença", c: "Connection" },
+  O4: { label: "Desenvolver autonomia nas ferramentas digitais", c: "Clarification" },
+  O5: { label: "Desenvolver competências pedagógicas online", c: "Clarification" },
+  O6: { label: "Garantir apoio e avaliação contínuos", c: "Connection" },
+  O7: { label: "Facilitar o alinhamento com missão, valores e cultura", c: "Culture" }
+};
+
+// Responsáveis (secção 3 do plano: Responsabilidades e recursos)
+export const ROLES = {
+  RH: "RH",
+  COORD: "Coordenação",
+  TEC: "Apoio técnico-pedagógico",
+  MENTOR: "Mentor",
+  DIR: "Direção",
+  SEC: "Secretaria",
+  DOC: "Docente"
+};
+
+// As cinco fases. Os dias contam a partir da data de entrada (dia 1 = primeiro dia).
+export const PHASES = [
+  { id: 1, nome: "Pré-entrada", verbo: "Preparar", periodo: "Antes do dia 1", diaInicio: -30, diaFim: 0 },
+  { id: 2, nome: "Primeiro dia", verbo: "Acolher", periodo: "Dia 1", diaInicio: 1, diaFim: 1 },
+  { id: 3, nome: "Primeira semana", verbo: "Capacitar", periodo: "Dias 2–7", diaInicio: 2, diaFim: 7 },
+  { id: 4, nome: "Primeiro mês", verbo: "Acompanhar", periodo: "Dias 8–30", diaInicio: 8, diaFim: 30 },
+  { id: 5, nome: "Segundo e terceiro meses", verbo: "Consolidar e avaliar", periodo: "Dias 31–90", diaInicio: 31, diaFim: 90 }
+];
+
+// As 26 atividades do cronograma integrado (secção 4 do plano).
+// diaFim = prazo usado para assinalar atrasos na checklist.
+export const ACTIVITIES = [
+  // ---------------- FASE I — PRÉ-ENTRADA ----------------
+  {
+    id: "P1", fase: 1, order: 1,
+    titulo: "E-mail de boas-vindas e agenda",
+    quando: "Após confirmação da contratação", diaInicio: -14, diaFim: -14,
+    responsaveis: ["RH"], objetivos: ["O2", "O7"],
+    recursos: "Modelo de e-mail; calendário",
+    verificacao: "Envio confirmado; contacto identificado.",
+    descricao: "O RH envia o e-mail de boas-vindas com a agenda do primeiro dia, as credenciais temporárias e o contacto do mentor."
+  },
+  {
+    id: "P2", fase: 1, order: 2,
+    titulo: "Disponibilizar o Welcome Kit",
+    quando: "Antes do dia 1", diaInicio: -7, diaFim: -1,
+    responsaveis: ["RH", "COORD"], objetivos: ["O1", "O7"],
+    recursos: "Manual de acolhimento, vídeo institucional, FAQ, guia de contactos",
+    verificacao: "Materiais acessíveis; dúvidas registadas.",
+    descricao: "O docente consulta, de forma facultativa, o manual, o vídeo da Reitoria, as perguntas frequentes e o guia de contactos neste portal."
+  },
+  {
+    id: "P3", fase: 1, order: 3,
+    titulo: "Preparar contas, acessos e sala-modelo",
+    quando: "Antes do dia 1", diaInicio: -5, diaFim: -1,
+    responsaveis: ["TEC"], objetivos: ["O4"],
+    recursos: "LMS, e-mail institucional, videoconferência",
+    verificacao: "Contas provisionadas; teste agendado para o dia 1.",
+    descricao: "O apoio técnico cria o e-mail institucional, o acesso ao LMS e à videoconferência e uma sala-modelo da unidade curricular para treino."
+  },
+  {
+    id: "P4", fase: 1, order: 4,
+    titulo: "Atribuir mentor e propor diagnóstico individual",
+    quando: "Antes do dia 1", diaInicio: -5, diaFim: -1,
+    responsaveis: ["COORD"], objetivos: ["O2", "O3", "O6"],
+    recursos: "Agenda; questionário de perfil",
+    verificacao: "Mentor, perfil e horário definidos.",
+    descricao: "A coordenação designa um docente experiente como mentor e envia o questionário de perfil (experiência no ensino online, confiança no LMS de 1 a 5, áreas de apoio)."
+  },
+
+  // ---------------- FASE II — PRIMEIRO DIA ----------------
+  {
+    id: "D1", fase: 2, order: 5,
+    titulo: "Receção virtual e teste de acessos",
+    quando: "Dia 1 · 09h30 (30 min)", diaInicio: 1, diaFim: 1,
+    responsaveis: ["RH", "TEC"], objetivos: ["O4"],
+    recursos: "Sala virtual; contas",
+    verificacao: "Acessos testados; incidentes encaminhados.",
+    descricao: "Verificação de áudio, vídeo, e-mail e LMS. Qualquer falha é registada e encaminhada para o apoio técnico."
+  },
+  {
+    id: "D2", fase: 2, order: 6,
+    titulo: "Acolhimento institucional",
+    quando: "Dia 1 · 10h00 (45 min)", diaInicio: 1, diaFim: 1,
+    responsaveis: ["DIR", "RH"], objetivos: ["O7"],
+    recursos: "Apresentação; vídeo institucional",
+    verificacao: "Participação e questões registadas.",
+    descricao: "Missão, valores e modelo pedagógico online da UMO, apresentados pela Direção."
+  },
+  {
+    id: "D3", fase: 2, order: 7,
+    titulo: "Equipa, coordenação e mentor",
+    quando: "Dia 1 · 11h00 (45 min)", diaInicio: 1, diaFim: 1,
+    responsaveis: ["COORD", "MENTOR"], objetivos: ["O3"],
+    recursos: "Sala virtual; contactos",
+    verificacao: "Apresentações e contactos confirmados.",
+    descricao: "Apresentação da equipa docente e do coordenador de curso, com dinâmica quebra-gelo."
+  },
+  {
+    id: "D4", fase: 2, order: 8,
+    titulo: "Orientação nas plataformas",
+    quando: "Dia 1 · 11h45 (45 min)", diaInicio: 1, diaFim: 1,
+    responsaveis: ["TEC"], objetivos: ["O4"],
+    recursos: "LMS e sala-modelo",
+    verificacao: "Docente entra e localiza os recursos.",
+    descricao: "Visita guiada ao LMS, e-mail, calendário, videoconferência e sala-modelo."
+  },
+  {
+    id: "D5", fase: 2, order: 9,
+    titulo: "Procedimentos e expectativas",
+    quando: "Dia 1 · 14h00 (60 min)", diaInicio: 1, diaFim: 1,
+    responsaveis: ["COORD", "SEC"], objetivos: ["O1", "O2"],
+    recursos: "Calendário académico; regulamentos",
+    verificacao: "Confirmação de responsabilidades e dúvidas.",
+    descricao: "Calendário académico, sumários, avaliação, regulamentos e apoio ao estudante."
+  },
+  {
+    id: "D6", fase: 2, order: 10,
+    titulo: "Reunião com o mentor e balanço do dia",
+    quando: "Dia 1 · 15h00 (30 + 15 min)", diaInicio: 1, diaFim: 1,
+    responsaveis: ["MENTOR", "RH"], objetivos: ["O3", "O6"],
+    recursos: "Plano de 30 dias; inquérito",
+    verificacao: "Plano acordado; respostas registadas.",
+    descricao: "Expectativas e plano dos primeiros 30 dias com o mentor, seguido do mini-inquérito de balanço do dia."
+  },
+
+  // ---------------- FASE III — PRIMEIRA SEMANA ----------------
+  {
+    id: "S1", fase: 3, order: 11,
+    titulo: "Análise orientada da unidade curricular",
+    quando: "Dia 2 (90 min)", diaInicio: 2, diaFim: 2,
+    responsaveis: ["COORD"], objetivos: ["O1", "O2"],
+    recursos: "Programa da UC; calendário",
+    verificacao: "Lista inicial de tarefas e dúvidas.",
+    descricao: "Leitura guiada do programa da UC, calendário de avaliação e tarefas das primeiras semanas."
+  },
+  {
+    id: "S2", fase: 3, order: 12,
+    titulo: "Exercício em ambiente de teste",
+    quando: "Dia 3 (90 min)", diaInicio: 3, diaFim: 3,
+    responsaveis: ["TEC"], objetivos: ["O4"],
+    recursos: "LMS; tutoriais",
+    verificacao: "Publicar recurso, criar comunicação e configurar atividade.",
+    descricao: "O docente executa as três tarefas digitais essenciais na sala-modelo, com apoio disponível."
+  },
+  {
+    id: "S3", fase: 3, order: 13,
+    titulo: "Simulação de aula",
+    quando: "Dia 4 (60 min)", diaInicio: 4, diaFim: 4,
+    responsaveis: ["MENTOR"], objetivos: ["O4", "O5"],
+    recursos: "Sala virtual; grelha de observação",
+    verificacao: "Feedback sobre clareza, interação e tecnologia.",
+    descricao: "Microaula de 15 minutos em sala virtual, observada pelo mentor com grelha de observação."
+  },
+  {
+    id: "S4", fase: 3, order: 14,
+    titulo: "Revisão dos materiais e balanço da semana",
+    quando: "Dia 5 (45 min)", diaInicio: 5, diaFim: 5,
+    responsaveis: ["MENTOR", "COORD"], objetivos: ["O2", "O5", "O6"],
+    recursos: "Checklist; plano da UC",
+    verificacao: "Materiais revistos; dificuldades e medidas registadas.",
+    descricao: "Revisão dos materiais da primeira aula e registo das dificuldades encontradas na semana."
+  },
+
+  // ---------------- FASE IV — PRIMEIRO MÊS ----------------
+  {
+    id: "M1", fase: 4, order: 15,
+    titulo: "Sessão prática de ensino digital",
+    quando: "Semana 2 (120 min)", diaInicio: 8, diaFim: 14,
+    responsaveis: ["TEC"], objetivos: ["O4", "O5"],
+    recursos: "UC; LMS; exercícios",
+    verificacao: "Atividade e avaliação configuradas em ambiente de teste.",
+    descricao: "Configuração de uma atividade avaliada e respetiva grelha no LMS."
+  },
+  {
+    id: "M2", fase: 4, order: 16,
+    titulo: "Boas práticas de docência online",
+    quando: "Semana 3 (120 min)", diaInicio: 15, diaFim: 21,
+    responsaveis: ["MENTOR"], objetivos: ["O5"],
+    recursos: "Casos práticos; guia pedagógico",
+    verificacao: "Estratégia de interação e exemplo de feedback revistos.",
+    descricao: "Presença docente, moderação de fóruns e feedback aos estudantes, a partir de casos práticos."
+  },
+  {
+    id: "M3", fase: 4, order: 17,
+    titulo: "Partilha de experiências entre pares",
+    quando: "Semana 4 (60 min)", diaInicio: 22, diaFim: 28,
+    responsaveis: ["MENTOR", "COORD"], objetivos: ["O3", "O5"],
+    recursos: "Reunião de pares",
+    verificacao: "Participação e prática a experimentar registadas.",
+    descricao: "Sessão com outros docentes recém-chegados e experientes para partilhar o que funcionou."
+  },
+  {
+    id: "M4", fase: 4, order: 18,
+    titulo: "Mentoria semanal",
+    quando: "Semanas 2–4 (30 min/semana)", diaInicio: 8, diaFim: 30,
+    responsaveis: ["MENTOR"], objetivos: ["O3", "O6"],
+    recursos: "Agenda e registo de apoio",
+    verificacao: "Dúvidas, decisões e ações de seguimento registadas.",
+    descricao: "Encontro semanal de 30 minutos. As dificuldades ficam registadas no portal, com ação e prazo."
+  },
+  {
+    id: "M5", fase: 4, order: 19,
+    titulo: "Avaliação e check-in do dia 30",
+    quando: "Dia 30 (30–45 min)", diaInicio: 30, diaFim: 30,
+    responsaveis: ["COORD", "MENTOR", "DOC"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
+    recursos: "Checklist; passaporte; inquérito",
+    verificacao: "Competências verificadas e plano para os dias 31–90.",
+    descricao: "Balanço do primeiro mês com o inquérito dos 30 dias e o estado do Passaporte Digital."
+  },
+
+  // ---------------- FASE V — SEGUNDO E TERCEIRO MESES ----------------
+  {
+    id: "C1", fase: 5, order: 20,
+    titulo: "Mentoria quinzenal",
+    quando: "Dias 31–60 (30 min)", diaInicio: 31, diaFim: 60,
+    responsaveis: ["MENTOR"], objetivos: ["O3", "O6"],
+    recursos: "Agenda; registo digital",
+    verificacao: "Dificuldades e ações acompanhadas.",
+    descricao: "A intensidade do acompanhamento diminui, mantendo-se o apoio disponível."
+  },
+  {
+    id: "C2", fase: 5, order: 21,
+    titulo: "Observação de aula ou simulação",
+    quando: "Dias 35–50 (45–60 min)", diaInicio: 35, diaFim: 50,
+    responsaveis: ["MENTOR", "DOC"], objetivos: ["O5"],
+    recursos: "Grelha de observação; consentimentos quando aplicáveis",
+    verificacao: "Feedback formativo e melhoria acordada.",
+    descricao: "Observação formativa, sem efeitos na avaliação de desempenho."
+  },
+  {
+    id: "C3", fase: 5, order: 22,
+    titulo: "Reunião pedagógica ou partilha de recursos",
+    quando: "Dias 45–55", diaInicio: 45, diaFim: 55,
+    responsaveis: ["COORD"], objetivos: ["O3", "O7"],
+    recursos: "Reunião de equipa; espaço colaborativo",
+    verificacao: "Participação e contributo registados.",
+    descricao: "Participação numa reunião pedagógica do curso ou partilha de um recurso no espaço colaborativo."
+  },
+  {
+    id: "C4", fase: 5, order: 23,
+    titulo: "Avaliação intermédia do dia 60",
+    quando: "Dia 60 (30 min)", diaInicio: 60, diaFim: 60,
+    responsaveis: ["COORD", "MENTOR"], objetivos: ["O2", "O4", "O5", "O6"],
+    recursos: "Passaporte; checklist; inquérito",
+    verificacao: "Progresso revisto; plano de apoio ajustado.",
+    descricao: "Revisão do progresso com o inquérito dos 60 dias."
+  },
+  {
+    id: "C5", fase: 5, order: 24,
+    titulo: "Aplicação autónoma e mentoria sob necessidade",
+    quando: "Dias 61–89", diaInicio: 61, diaFim: 89,
+    responsaveis: ["DOC", "MENTOR"], objetivos: ["O1", "O4", "O5", "O6"],
+    recursos: "UC; apoio técnico-pedagógico",
+    verificacao: "Evidências de autonomia e resolução de dificuldades.",
+    descricao: "O docente trabalha de forma autónoma; a mentoria passa a quinzenal ou a pedido."
+  },
+  {
+    id: "C6", fase: 5, order: 25,
+    titulo: "Verificação final de competências",
+    quando: "Dias 75–85", diaInicio: 75, diaFim: 85,
+    responsaveis: ["MENTOR", "COORD"], objetivos: ["O1", "O2", "O4", "O5"],
+    recursos: "Passaporte; grelha; materiais da UC",
+    verificacao: "Competências validadas ou ações corretivas definidas.",
+    descricao: "Validação das competências do Passaporte Digital e preparação do balanço final."
+  },
+  {
+    id: "C7", fase: 5, order: 26,
+    titulo: "Reunião de follow-up do dia 90",
+    quando: "Dia 90 (60 min)", diaInicio: 90, diaFim: 90,
+    responsaveis: ["COORD", "DOC", "MENTOR"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
+    recursos: "Inquérito final; registos; plano individual",
+    verificacao: "Balanço final, feedback e necessidades futuras.",
+    descricao: "Balanço final do percurso, inquérito dos 90 dias e plano de desenvolvimento individual."
+  }
+];
+
+// Estados da checklist operacional (secção 5 do plano)
+export const STATUSES = {
+  por_fazer: { label: "Por fazer", cls: "bg-slate-100 text-slate-600" },
+  em_curso: { label: "Em curso", cls: "bg-amber-100 text-amber-800" },
+  concluido: { label: "Concluído", cls: "bg-teal-100 text-teal-800" }
+};
+
+// Momentos de balanço (inquérito em escala 1–5)
+export const SURVEY_MOMENTS = [
+  { id: "dia1", label: "Dia 1", dia: 1 },
+  { id: "dia30", label: "Dia 30", dia: 30 },
+  { id: "dia60", label: "Dia 60", dia: 60 },
+  { id: "dia90", label: "Dia 90", dia: 90 }
+];
+
+export const SURVEY_QUESTIONS = [
+  { key: "q1", label: "Sinto-me integrado/a na equipa e na UMO.", dim: "pertenca" },
+  { key: "q2", label: "Sei o que se espera de mim nas próximas semanas.", dim: "clareza" },
+  { key: "q3", label: "Sei a quem recorrer quando tiver dúvidas.", dim: "pertenca" },
+  { key: "q4", label: "Estou satisfeito/a com o acompanhamento recebido.", dim: "satisfacao" }
+];
+
+// Grupos de atividades usados pelos indicadores
+export const INDICATOR_GROUPS = {
+  acessos: ["P3", "D1"],
+  autonomiaDigital: ["S2", "M1", "C5"],
+  competenciaPedagogica: ["S3", "M2", "C2", "C6"]
+};
+
+// ---------------------------------------------------------------------------
+// Utilitários de datas e fases
+// ---------------------------------------------------------------------------
+const MS_DAY = 24 * 60 * 60 * 1000;
+
+export function toISODate(d) {
+  const x = new Date(d);
+  const tz = x.getTimezoneOffset() * 60000;
+  return new Date(x.getTime() - tz).toISOString().slice(0, 10);
+}
+
+// Dia do percurso: 1 = dia de entrada; 0 ou negativo = pré-entrada
+export function getJourneyDay(dataEntrada, hoje = new Date()) {
+  if (!dataEntrada) return null;
+  const start = new Date(`${dataEntrada}T00:00:00`);
+  const today = new Date(`${toISODate(hoje)}T00:00:00`);
+  return Math.round((today - start) / MS_DAY) + 1;
+}
+
+export function getPhaseForDay(dia) {
+  if (dia === null || dia === undefined) return PHASES[0];
+  if (dia <= 0) return PHASES[0];
+  if (dia > 90) return PHASES[4];
+  return PHASES.find((p) => dia >= p.diaInicio && dia <= p.diaFim) || PHASES[4];
+}
+
+export function dateForDay(dataEntrada, dia) {
+  if (!dataEntrada) return null;
+  const start = new Date(`${dataEntrada}T00:00:00`);
+  return new Date(start.getTime() + (dia - 1) * MS_DAY);
+}
+
+export function formatDatePT(d) {
+  if (!d) return "";
+  return new Date(d).toLocaleDateString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+export function isOverdue(activity, estado, dia) {
+  if (dia === null || dia === undefined) return false;
+  return estado !== "concluido" && activity.diaFim < dia;
+}
+
+// ---------------------------------------------------------------------------
+// Docente de demonstração (Prof.ª Sara Almeida, dia 35) para a apresentação
+// ---------------------------------------------------------------------------
+export function buildDemoProgress() {
+  const entrada = new Date(Date.now() - 34 * MS_DAY);
+  const dataEntrada = toISODate(entrada);
+  const done = ["P1", "P2", "P3", "P4", "D1", "D2", "D3", "D4", "D5", "D6", "S1", "S2", "S3", "S4", "M1", "M2", "M3", "M4", "M5"];
+  const atividades = {};
+  ACTIVITIES.forEach((a) => {
+    const d = dateForDay(dataEntrada, Math.max(a.diaFim, -14));
+    if (done.includes(a.id)) {
+      atividades[a.id] = { estado: "concluido", data: toISODate(d), evidencia: a.verificacao };
+    }
+  });
+  atividades.C1 = { estado: "em_curso", data: "", evidencia: "1.ª sessão quinzenal realizada." };
+  atividades.M3 = { estado: "em_curso", data: "", evidencia: "Sessão adiada pela coordenação." };
+  return {
+    nome: "Prof.ª Sara Almeida (demonstração)",
+    dataEntrada,
+    atividades,
+    dificuldades: [
+      {
+        id: "dif-1",
+        texto: "Configurar a grelha de avaliação no LMS demora muito tempo.",
+        acao: "Sessão extra de 30 min com o apoio técnico-pedagógico.",
+        responsavel: "TEC",
+        prazo: toISODate(new Date(Date.now() + 5 * MS_DAY)),
+        estado: "aberta",
+        criadaEm: toISODate(new Date(Date.now() - 6 * MS_DAY))
+      },
+      {
+        id: "dif-2",
+        texto: "Dúvidas sobre o prazo de registo de sumários.",
+        acao: "Esclarecido pela secretaria na reunião D5.",
+        responsavel: "SEC",
+        prazo: toISODate(entrada),
+        estado: "resolvida",
+        criadaEm: toISODate(entrada)
+      }
+    ],
+    balancos: {
+      dia1: { q1: 5, q2: 3, q3: 4, q4: 5 },
+      dia30: { q1: 4, q2: 4, q3: 5, q4: 4 }
+    }
+  };
+}
+
+export function emptyProgress() {
+  return { nome: "", dataEntrada: "", atividades: {}, dificuldades: [], balancos: {} };
+}

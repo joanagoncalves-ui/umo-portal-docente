@@ -30,7 +30,9 @@ import {
   Award,
   AlertCircle,
   LogOut,
-  Check
+  Check,
+  BarChart3,
+  Lock
 } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously, onAuthStateChanged } from 'firebase/auth';
@@ -45,6 +47,22 @@ import {
   onSnapshot,
   writeBatch
 } from 'firebase/firestore';
+import Percurso, { JourneyBar, NextActivities } from './components/Percurso';
+import PainelRH from './components/PainelRH';
+import {
+  ACTIVITIES,
+  ROLES,
+  SURVEY_MOMENTS,
+  SURVEY_QUESTIONS,
+  getJourneyDay,
+  buildDemoProgress,
+  emptyProgress
+} from './data/docente90';
+
+// Código simples de acesso ao Backoffice (protótipo). Pode ser alterado na Vercel
+// com a variável de ambiente VITE_ADMIN_CODE. A proteção real dos dados deve ser
+// feita nas regras do Firestore (ver README).
+const ADMIN_CODE = import.meta.env.VITE_ADMIN_CODE || "docente90";
 
 // ============================================================================
 // CONFIGURAÇÃO DO FIREBASE (SUBSTITUI PELOS DADOS DO TEU PROJETO FIREBASE)
@@ -75,90 +93,7 @@ if (isFirebaseConfigured) {
 // ============================================================================
 // DADOS INICIAIS PADRÃO (UMO - UNIVERSIDADE MUNDIAL ONLINE)
 // ============================================================================
-const DEFAULT_VIDEO_URL = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
-
-const INITIAL_TASKS = [
-  {
-    id: "task-1",
-    order: 1,
-    title: "1. Email de boas-vindas",
-    category: "Comunicação Inicial",
-    duration: "5 min",
-    summary: "Confirmação de receção das credenciais institucionais e acesso à caixa de correio UMO.",
-    details:
-      "Verifica a tua caixa de correio institucional (@umo.pt). Neste e-mail encontrarás as credenciais temporárias de acesso ao Portal Académico, ao ambiente virtual de aprendizagem (LMS) e o contacto direto do teu mentor docente (Teacher Buddy)."
-  },
-  {
-    id: "task-2",
-    order: 2,
-    title: "2. Plataforma digital de acolhimento",
-    category: "Exploração Digital",
-    duration: "15 min",
-    summary: "Navegação pelos módulos principais do portal de integração da UMO.",
-    details:
-      "Explora os separadores desta plataforma: acompanha o teu progresso em 'O Meu Percurso', consulta os horários das sessões síncronas na 'Agenda', conhece a equipa em 'Comunidade' e descarrega os modelos oficiais nos 'Recursos'."
-  },
-  {
-    id: "task-3",
-    order: 3,
-    title: "3. Manual de acolhimento",
-    category: "Documentação Institucional",
-    duration: "20 min",
-    summary: "Leitura do guia completo sobre a cultura, missão e modelo pedagógico online da UMO.",
-    details:
-      "O Manual de Acolhimento sintetiza o modelo pedagógico 100% online da Universidade Mundial Online, os direitos e deveres do corpo docente, as boas práticas de comunicação assíncrona e os padrões de acompanhamento tutorial aos estudantes."
-  },
-  {
-    id: "task-4",
-    order: 4,
-    title: "4. Vídeo institucional",
-    category: "Cultura UMO",
-    duration: "10 min",
-    summary: "Mensagem da Reitoria e apresentação da visão estratégica da Universidade Mundial Online.",
-    details:
-      "Assiste ao vídeo de boas-vindas disponível no ecrã inicial deste portal para ficares a conhecer a história da UMO, a estrutura das faculdades digitais e o impacto internacional da nossa comunidade académica."
-  },
-  {
-    id: "task-5",
-    order: 5,
-    title: "5. Checklist de pré-entrada",
-    category: "Preparação Técnica",
-    duration: "15 min",
-    summary: "Validação de equipamento, câmara, microfone, assinatura digital e perfil docente.",
-    details:
-      "Garante que tens: (1) ligação à internet estável; (2) câmara HD e microfone testados; (3) fotografia profissional carregada no perfil do LMS; (4) assinatura de e-mail institucional configurada; (5) acesso validado ao Microsoft Teams."
-  },
-  {
-    id: "task-6",
-    order: 6,
-    title: "6. Guia de contactos e comunicação",
-    category: "Rede de Apoio",
-    duration: "10 min",
-    summary: "Identificação dos canais oficiais e interlocutores para questões pedagógicas, técnicas e administrativas.",
-    details:
-      "Consulta o diretório na secção 'Comunidade'. Para questões curriculares contacta a Coordenação de Curso; para dúvidas operacionais do dia a dia fala com o teu Mentor; para suporte técnico imediato aciona o Apoio Tecnológico."
-  },
-  {
-    id: "task-7",
-    order: 7,
-    title: "7. Guia de plataformas digitais",
-    category: "Sistemas Académicos",
-    duration: "25 min",
-    summary: "Manual prático do LMS, Portal Académico, ferramentas de videoconferência e sala-modelo.",
-    details:
-      "Aprende a configurar a tua unidade curricular na sala-modelo do LMS, a publicar recursos semanais, a abrir fóruns de discussão, a registar sumários eletrónicos e a lançar classificações no Portal Académico."
-  },
-  {
-    id: "task-8",
-    order: 8,
-    title: "8. Perguntas frequentes (FAQ)",
-    category: "Autonomia",
-    duration: "10 min",
-    summary: "Respostas rápidas às dúvidas mais comuns nas primeiras semanas de docência.",
-    details:
-      "Revê as questões frequentes sobre prazos de lançamento de notas, regras de assiduidade em sessões síncronas, pedidos de alteração de horário e apoio a estudantes com necessidades específicas. Podes também perguntar diretamente ao Teacher Buddy!"
-  }
-];
+const DEFAULT_VIDEO_URL = ""; // Colar no Backoffice o link do vídeo de boas-vindas gravado pelo grupo
 
 const INITIAL_AGENDA = [
   {
@@ -248,42 +183,42 @@ const INITIAL_CONTACTS = [
     id: "ct-1",
     nome: "Ana Ferreira",
     cargo: "Coordenação de Curso",
-    email: "ana.ferreira@umo.pt",
+    email: "ana.ferreira@umo.exemplo",
     area: "Planeamento curricular, unidades curriculares e equipa docente"
   },
   {
     id: "ct-2",
     nome: "Rui Martins",
-    cargo: "Mentor Docente (Teacher Buddy)",
-    email: "rui.martins@umo.pt",
-    area: "Acompanhamento personalizado nos primeiros 30 dias e boas práticas"
+    cargo: "Mentor Docente",
+    email: "rui.martins@umo.exemplo",
+    area: "Acompanhamento pedagógico e integração até ao dia 90"
   },
   {
     id: "ct-3",
     nome: "Carla Sousa",
     cargo: "Serviços Académicos",
-    email: "carla.sousa@umo.pt",
+    email: "carla.sousa@umo.exemplo",
     area: "Pautas, lançamento de classificações, horários e calendário letivo"
   },
   {
     id: "ct-4",
     nome: "João Lopes",
     cargo: "Apoio Tecnológico",
-    email: "joao.lopes@umo.pt",
+    email: "joao.lopes@umo.exemplo",
     area: "Credenciais, LMS, salas de videoconferência e suporte técnico"
   },
   {
     id: "ct-5",
     nome: "Marta Reis",
     cargo: "Biblioteca Digital",
-    email: "marta.reis@umo.pt",
+    email: "marta.reis@umo.exemplo",
     area: "Bases de dados científicas, bibliografia e repositórios digitais"
   },
   {
     id: "ct-6",
     nome: "Tiago Silva",
     cargo: "Qualidade Académica",
-    email: "tiago.silva@umo.pt",
+    email: "tiago.silva@umo.exemplo",
     area: "Avaliação pedagógica, inquéritos e melhoria contínua"
   }
 ];
@@ -294,42 +229,42 @@ const INITIAL_RESOURCES = [
     titulo: "Guia rápido do docente",
     categoria: "Onboarding",
     descricao: "Resumo prático com os passos essenciais da primeira semana na UMO.",
-    link: "https://umo.pt/recursos/guia-rapido-docente"
+    link: "https://umo.exemplo/recursos/guia-rapido-docente"
   },
   {
     id: "res-2",
     titulo: "Ferramentas de ensino digital",
     categoria: "Tecnologia",
     descricao: "Catálogo de ferramentas interativas, quadros colaborativos e gravação de aulas.",
-    link: "https://umo.pt/recursos/ferramentas-ensino-digital"
+    link: "https://umo.exemplo/recursos/ferramentas-ensino-digital"
   },
   {
     id: "res-3",
     titulo: "Biblioteca e bases de dados",
     categoria: "Investigação",
     descricao: "Acesso remoto a revistas científicas, e-books e normas de citação.",
-    link: "https://umo.pt/recursos/biblioteca-digital"
+    link: "https://umo.exemplo/recursos/biblioteca-digital"
   },
   {
     id: "res-4",
     titulo: "Modelo de unidade curricular",
     categoria: "Pedagogia",
     descricao: "Template estruturado para organizar conteúdos, atividades e avaliação no LMS.",
-    link: "https://umo.pt/recursos/modelo-uc"
+    link: "https://umo.exemplo/recursos/modelo-uc"
   },
   {
     id: "res-5",
     titulo: "Regulamento académico",
     categoria: "Normativos",
     descricao: "Regras oficiais de avaliação, assiduidade, épocas de exame e ética académica.",
-    link: "https://umo.pt/recursos/regulamento-academico"
+    link: "https://umo.exemplo/recursos/regulamento-academico"
   },
   {
     id: "res-6",
     titulo: "Manual do Portal Académico",
     categoria: "Sistemas",
     descricao: "Instruções passo a passo para sumários, horários e lançamento de notas.",
-    link: "https://umo.pt/recursos/manual-portal-academico"
+    link: "https://umo.exemplo/recursos/manual-portal-academico"
   }
 ];
 
@@ -449,13 +384,13 @@ function getTeacherBuddyReply(question) {
   const q = question.toLowerCase();
 
   if (q.includes("plataforma") || q.includes("acesso") || q.includes("login") || q.includes("lms") || q.includes("portal")) {
-    return "O acesso ao LMS e ao Portal Académico é feito com o teu e-mail institucional (@umo.pt) e a palavra-passe enviada no e-mail de boas-vindas. Se precisares de repor credenciais, contacta o João Lopes (joao.lopes@umo.pt).";
+    return "O acesso ao LMS e ao Portal Académico é feito com o teu e-mail institucional (@umo.exemplo) e a palavra-passe enviada no e-mail de boas-vindas. Se precisares de repor credenciais, contacta o João Lopes (joao.lopes@umo.exemplo).";
   }
   if (q.includes("assiduidade") || q.includes("sumário") || q.includes("sumario") || q.includes("presença")) {
     return "Os sumários e o registo de assiduidade das sessões síncronas devem ser submetidos no Portal Académico até 48 horas após cada aula, selecionando a unidade curricular e a turma respetiva.";
   }
   if (q.includes("horário") || q.includes("horario") || q.includes("aula")) {
-    return "Podes consultar os teus horários letivos no separador 'Agenda' do Portal Académico. Qualquer pedido de ajuste deve ser articulado previamente com a Coordenação de Curso (Ana Ferreira).";
+    return "Os horários letivos são publicados pela Coordenação de Curso; o programa do primeiro dia está no separador 'Agenda' deste portal. Qualquer pedido de ajuste deve ser articulado previamente com a Coordenação de Curso (Ana Ferreira).";
   }
   if (q.includes("nota") || q.includes("classifica") || q.includes("avalia") || q.includes("pauta")) {
     return "O lançamento de classificações realiza-se no Portal Académico na área 'Pautas e Avaliações'. Os prazos oficiais constam no Calendário Académico disponível nos Recursos.";
@@ -464,7 +399,7 @@ function getTeacherBuddyReply(question) {
     return "O Calendário Académico da UMO está disponível na biblioteca de 'Recursos' e detalha o início e fim de semestres, períodos de avaliação e pausas letivas.";
   }
   if (q.includes("técnico") || q.includes("tecnico") || q.includes("erro") || q.includes("câmara") || q.includes("microfone") || q.includes("teams")) {
-    return "Para suporte técnico imediato (LMS, Microsoft Teams, áudio ou vídeo), contacta o João Lopes do Apoio Tecnológico através do e-mail joao.lopes@umo.pt.";
+    return "Para suporte técnico imediato (LMS, Microsoft Teams, áudio ou vídeo), contacta o João Lopes do Apoio Tecnológico através do e-mail joao.lopes@umo.exemplo.";
   }
   if (q.includes("regulamento") || q.includes("norma") || q.includes("regra")) {
     return "O Regulamento Académico da UMO encontra-se na secção 'Recursos' desta plataforma, onde podes pesquisar diretamente por palavra-chave.";
@@ -473,10 +408,10 @@ function getTeacherBuddyReply(question) {
     return "Todos os contactos principais estão na secção 'Comunidade': Ana Ferreira (Coordenação), Rui Martins (Teu Mentor), Carla Sousa (Serviços Académicos), João Lopes (TI), Marta Reis (Biblioteca) e Tiago Silva (Qualidade).";
   }
   if (q.includes("início") || q.includes("inicio") || q.includes("começar") || q.includes("primeiro")) {
-    return "Para iniciares a tua atividade docente: 1) Valida o acesso ao e-mail e LMS; 2) Completa os 8 passos em 'O Meu Percurso'; 3) Participa na sessão de acolhimento da 'Agenda'; 4) Reúne com o teu mentor Rui Martins.";
+    return "Para iniciares a tua atividade docente: 1) Valida o acesso ao e-mail e LMS; 2) Segue as atividades da fase atual em 'O Meu Percurso'; 3) Participa na sessão de acolhimento da 'Agenda'; 4) Reúne com o teu mentor Rui Martins.";
   }
 
-  return "Ainda não tenho uma resposta automática detalhada para essa questão específica, mas o teu pedido pode ser encaminhado diretamente para a equipa de apoio ao docente ou para o teu mentor Rui Martins (rui.martins@umo.pt) para acompanhamento personalizado.";
+  return "Ainda não tenho uma resposta automática detalhada para essa questão específica, mas o teu pedido pode ser encaminhado diretamente para a equipa de apoio ao docente ou para o teu mentor Rui Martins (rui.martins@umo.exemplo) para acompanhamento personalizado.";
 }
 
 // ============================================================================
@@ -489,40 +424,47 @@ export default function App() {
 
   // Estados dinâmicos da plataforma
   const [welcomeVideoUrl, setWelcomeVideoUrl] = useState(DEFAULT_VIDEO_URL);
-  const [tasks, setTasks] = useState(INITIAL_TASKS);
+  const [activities, setActivities] = useState(ACTIVITIES);
   const [agenda, setAgenda] = useState(INITIAL_AGENDA);
   const [contacts, setContacts] = useState(INITIAL_CONTACTS);
   const [resources, setResources] = useState(INITIAL_RESOURCES);
 
-  // Progresso individual do docente
-  const [completedTaskIds, setCompletedTaskIds] = useState([]);
+  // Progresso individual do docente (checklist, data de entrada, dificuldades, balanços)
+  const [progress, setProgress] = useState(emptyProgress());
+
+  // Acesso ao Backoffice
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
+  const [adminCodeInput, setAdminCodeInput] = useState("");
+  const [adminCodeError, setAdminCodeError] = useState(false);
 
   // Navegação do Docente
   const [activeTab, setActiveTab] = useState("inicio");
   const [selectedTaskId, setSelectedTaskId] = useState(null);
   const [resourceSearch, setResourceSearch] = useState("");
 
-  // Mini-inquérito da Agenda
-  const [surveyAnswers, setSurveyAnswers] = useState({ q1: 0, q2: 0, q3: 0 });
+  // Inquérito de balanço (Dia 1, 30, 60, 90)
+  const [surveyMoment, setSurveyMoment] = useState("dia1");
+  const [surveyAnswers, setSurveyAnswers] = useState({ q1: 0, q2: 0, q3: 0, q4: 0 });
+  const [surveyComment, setSurveyComment] = useState("");
   const [surveySubmitted, setSurveySubmitted] = useState(false);
 
-  // Teacher Buddy Chat
+  // Assistente automático (chat)
   const [buddyOpen, setBuddyOpen] = useState(false);
   const [chatInput, setChatInput] = useState("");
   const [chatMessages, setChatMessages] = useState([
     {
       sender: "buddy",
-      text: "Olá! Sou o Teacher Buddy da UMO. Estou disponível 24/7 para ajudar-te com acessos, sumários, avaliações, horários ou contactos. Em que posso ajudar?"
+      text: "Olá! Sou o assistente automático do DOCENTE 90. Respondo a perguntas frequentes sobre acessos, sumários, avaliações, horários ou contactos. Para tudo o resto, fala com o teu mentor. Em que posso ajudar?"
     }
   ]);
 
   // Navegação e formulários do Backoffice
-  const [adminTab, setAdminTab] = useState("config");
+  const [adminTab, setAdminTab] = useState("painel");
   const [videoInput, setVideoInput] = useState(DEFAULT_VIDEO_URL);
   const [adminFeedback, setAdminFeedback] = useState("");
 
   // Formulários de criação/edição no Backoffice
-  const [taskForm, setTaskForm] = useState({ id: null, title: "", category: "", duration: "", summary: "", details: "" });
+  const [activityForm, setActivityForm] = useState(null);
   const [agendaForm, setAgendaForm] = useState({ id: null, hora: "", duracao: "", acao: "", tipo: "Formação" });
   const [contactForm, setContactForm] = useState({ id: null, nome: "", cargo: "", email: "", area: "" });
   const [resourceForm, setResourceForm] = useState({ id: null, titulo: "", categoria: "", descricao: "", link: "" });
@@ -550,14 +492,13 @@ export default function App() {
       }
     });
 
-    // Tarefas (O Meu Percurso)
-    const unsubTasks = onSnapshot(collection(db, "umo_tasks"), (snap) => {
-      if (!snap.empty) {
-        const list = snap.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (a.order || 99) - (b.order || 99));
-        setTasks(list);
-      }
+    // Atividades DOCENTE 90: o plano é a base; o Backoffice grava apenas os textos editados
+    const unsubTasks = onSnapshot(collection(db, "docente90_atividades"), (snap) => {
+      const overrides = {};
+      snap.docs.forEach((d) => {
+        overrides[d.id] = d.data();
+      });
+      setActivities(ACTIVITIES.map((a) => ({ ...a, ...(overrides[a.id] || {}), id: a.id, fase: a.fase, order: a.order })));
     });
 
     // Agenda
@@ -598,8 +539,8 @@ export default function App() {
   useEffect(() => {
     if (!isFirebaseConfigured || !db || !userId) return;
     const unsubProgress = onSnapshot(doc(db, "umo_progress", userId), (snap) => {
-      if (snap.exists() && Array.isArray(snap.data().completedTaskIds)) {
-        setCompletedTaskIds(snap.data().completedTaskIds);
+      if (snap.exists()) {
+        setProgress({ ...emptyProgress(), ...snap.data() });
       }
     });
     return () => unsubProgress();
@@ -608,22 +549,50 @@ export default function App() {
   // ==========================================================================
   // FUNÇÕES DE INTERAÇÃO DO DOCENTE
   // ==========================================================================
-  const toggleTaskCompletionAndReturn = async (taskId) => {
-    const isCompleted = completedTaskIds.includes(taskId);
-    const updated = isCompleted
-      ? completedTaskIds.filter((id) => id !== taskId)
-      : [...completedTaskIds, taskId];
-
-    setCompletedTaskIds(updated);
-    setSelectedTaskId(null); // Volta imediatamente à lista de tarefas
-
+  const persistProgress = async (next) => {
     if (isFirebaseConfigured && db && userId) {
       try {
-        await setDoc(doc(db, "umo_progress", userId), { completedTaskIds: updated }, { merge: true });
+        await setDoc(doc(db, "umo_progress", userId), next);
       } catch (err) {
         console.error("Erro ao guardar progresso:", err);
       }
     }
+  };
+
+  const updateProgress = (fn) => {
+    setProgress((prev) => {
+      const next = fn(prev);
+      persistProgress(next);
+      return next;
+    });
+  };
+
+  const handleSaveActivity = (id, registo) =>
+    updateProgress((p) => ({ ...p, atividades: { ...(p.atividades || {}), [id]: registo } }));
+
+  const handleSetDataEntrada = (dataEntrada) => updateProgress((p) => ({ ...p, dataEntrada }));
+
+  const handleAddDificuldade = (d) =>
+    updateProgress((p) => ({ ...p, dificuldades: [d, ...(p.dificuldades || [])] }));
+
+  const handleToggleDificuldade = (id) =>
+    updateProgress((p) => ({
+      ...p,
+      dificuldades: (p.dificuldades || []).map((d) =>
+        d.id === id ? { ...d, estado: d.estado === "resolvida" ? "aberta" : "resolvida" } : d
+      )
+    }));
+
+  const handleLoadDemo = () => {
+    const demo = buildDemoProgress();
+    setProgress(demo);
+    persistProgress(demo);
+    showNotify("Docente de demonstração carregado: Prof.ª Sara Almeida, dia 35.");
+  };
+
+  const openActivity = (id) => {
+    setActiveTab("percurso");
+    setSelectedTaskId(id);
   };
 
   const handleSendChat = (e) => {
@@ -636,21 +605,32 @@ export default function App() {
   };
 
   const handleExportOutlookICS = () => {
-    const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-    let icsLines = [
+    // Os eventos são marcados no dia de entrada do docente (ou hoje, se não houver data)
+    const dia1 = (progress.dataEntrada || new Date().toISOString().slice(0, 10)).replace(/-/g, "");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const toMin = (hhmm) => {
+      const [h, m] = (hhmm || "00:00").split(":").map(Number);
+      return h * 60 + (m || 0);
+    };
+    const fmt = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}${String(min % 60).padStart(2, "0")}00`;
+
+    const icsLines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//UMO Universidade Mundial Online//Onboarding Docente//PT"
+      "PRODID:-//UMO Universidade Mundial Online//DOCENTE 90//PT",
+      "CALSCALE:GREGORIAN"
     ];
 
     agenda.forEach((item, idx) => {
-      const cleanHour = item.hora.replace(":", "") + "00";
+      const inicio = toMin(item.hora);
+      const dur = parseInt(item.duracao, 10) || 30;
       icsLines.push(
         "BEGIN:VEVENT",
-        `UID:umo-onboarding-${idx}-${today}@umo.pt`,
-        `DTSTAMP:${today}T090000Z`,
-        `DTSTART:${today}T${cleanHour}`,
-        `SUMMARY:UMO Onboarding - ${item.acao}`,
+        `UID:docente90-${idx}-${dia1}@umo.exemplo`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;TZID=Europe/Lisbon:${dia1}T${fmt(inicio)}`,
+        `DTEND;TZID=Europe/Lisbon:${dia1}T${fmt(inicio + dur)}`,
+        `SUMMARY:DOCENTE 90 · ${item.acao}`,
         `DESCRIPTION:Duração: ${item.duracao} | Tipo: ${item.tipo || "Integração"}`,
         "END:VEVENT"
       );
@@ -660,18 +640,21 @@ export default function App() {
     const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = "Agenda_Onboarding_UMO.ics";
+    link.download = "Agenda_Dia1_DOCENTE90.ics";
     link.click();
   };
 
   const handleSurveySubmit = async (e) => {
     e.preventDefault();
-    if (!surveyAnswers.q1 || !surveyAnswers.q2 || !surveyAnswers.q3) return;
+    if (SURVEY_QUESTIONS.some((q) => !surveyAnswers[q.key])) return;
+    const respostas = { ...surveyAnswers, comentario: surveyComment };
     setSurveySubmitted(true);
+    updateProgress((p) => ({ ...p, balancos: { ...(p.balancos || {}), [surveyMoment]: respostas } }));
     if (isFirebaseConfigured && db) {
       try {
         await addDoc(collection(db, "umo_surveys"), {
-          ...surveyAnswers,
+          ...respostas,
+          momento: surveyMoment,
           userId,
           createdAt: new Date().toISOString()
         });
@@ -693,7 +676,7 @@ export default function App() {
     if (!isFirebaseConfigured || !db) {
       setWelcomeVideoUrl(DEFAULT_VIDEO_URL);
       setVideoInput(DEFAULT_VIDEO_URL);
-      setTasks(INITIAL_TASKS);
+      setActivities(ACTIVITIES);
       setAgenda(INITIAL_AGENDA);
       setContacts(INITIAL_CONTACTS);
       setResources(INITIAL_RESOURCES);
@@ -705,13 +688,12 @@ export default function App() {
       const batch = writeBatch(db);
       batch.set(doc(db, "umo_settings", "general"), { welcomeVideoUrl: DEFAULT_VIDEO_URL });
 
-      INITIAL_TASKS.forEach((t) => batch.set(doc(db, "umo_tasks", t.id), t));
       INITIAL_AGENDA.forEach((a) => batch.set(doc(db, "umo_agenda", a.id), a));
       INITIAL_CONTACTS.forEach((c) => batch.set(doc(db, "umo_contacts", c.id), c));
       INITIAL_RESOURCES.forEach((r) => batch.set(doc(db, "umo_resources", r.id), r));
 
       await batch.commit();
-      showNotify("Todos os dados iniciais da UMO foram gravados no Firebase com sucesso!");
+      showNotify("Dados iniciais da UMO gravados. As atividades DOCENTE 90 vêm do plano e só os textos editados ficam guardados.");
     } catch (err) {
       console.error(err);
       showNotify("Erro ao gravar dados no Firebase. Verifica as regras do Firestore.");
@@ -727,45 +709,44 @@ export default function App() {
     showNotify("Vídeo de boas-vindas atualizado com sucesso!");
   };
 
-  // CRUD Tarefas
-  const handleSaveTask = async (e) => {
+  // Edição das atividades DOCENTE 90 (a estrutura de fases e códigos vem do plano)
+  const handleSaveActivityText = async (e) => {
     e.preventDefault();
-    if (!taskForm.title.trim()) return;
+    if (!activityForm || !activityForm.titulo.trim()) return;
     const payload = {
-      title: taskForm.title,
-      category: taskForm.category || "Geral",
-      duration: taskForm.duration || "15 min",
-      summary: taskForm.summary,
-      details: taskForm.details,
-      order: taskForm.id
-        ? tasks.find((t) => t.id === taskForm.id)?.order || tasks.length + 1
-        : tasks.length + 1
+      titulo: activityForm.titulo,
+      quando: activityForm.quando,
+      responsaveis: activityForm.responsaveis,
+      recursos: activityForm.recursos,
+      verificacao: activityForm.verificacao,
+      descricao: activityForm.descricao
     };
-
+    setActivities((prev) => prev.map((a) => (a.id === activityForm.id ? { ...a, ...payload } : a)));
     if (isFirebaseConfigured && db) {
-      if (taskForm.id) {
-        await updateDoc(doc(db, "umo_tasks", taskForm.id), payload);
-      } else {
-        await addDoc(collection(db, "umo_tasks"), payload);
-      }
-    } else {
-      if (taskForm.id) {
-        setTasks((prev) => prev.map((t) => (t.id === taskForm.id ? { ...t, ...payload } : t)));
-      } else {
-        setTasks((prev) => [...prev, { id: `task-${Date.now()}`, ...payload }]);
+      try {
+        await setDoc(doc(db, "docente90_atividades", activityForm.id), payload);
+      } catch (err) {
+        console.error(err);
+        showNotify("Erro ao gravar no Firebase. Verifica as regras do Firestore.");
+        return;
       }
     }
-    setTaskForm({ id: null, title: "", category: "", duration: "", summary: "", details: "" });
-    showNotify("Passo do percurso guardado!");
+    setActivityForm(null);
+    showNotify(`Atividade ${payload.titulo} guardada.`);
   };
 
-  const handleDeleteTask = async (id) => {
+  const handleResetActivity = async (id) => {
+    const original = ACTIVITIES.find((a) => a.id === id);
+    setActivities((prev) => prev.map((a) => (a.id === id ? original : a)));
     if (isFirebaseConfigured && db) {
-      await deleteDoc(doc(db, "umo_tasks", id));
-    } else {
-      setTasks((prev) => prev.filter((t) => t.id !== id));
+      try {
+        await deleteDoc(doc(db, "docente90_atividades", id));
+      } catch (err) {
+        console.error(err);
+      }
     }
-    showNotify("Passo removido.");
+    setActivityForm(null);
+    showNotify(`Atividade ${id} reposta com o texto do plano.`);
   };
 
   // CRUD Agenda
@@ -882,11 +863,19 @@ export default function App() {
   };
 
   // Cálculos derivados
-  const progressPercent = tasks.length
-    ? Math.round((completedTaskIds.filter((id) => tasks.some((t) => t.id === id)).length / tasks.length) * 100)
-    : 0;
-
-  const selectedTask = tasks.find((t) => t.id === selectedTaskId);
+  const journeyDay = getJourneyDay(progress.dataEntrada);
+  const concluidas = activities.filter((a) => progress.atividades?.[a.id]?.estado === "concluido").length;
+  const progressPercent = activities.length ? Math.round((concluidas / activities.length) * 100) : 0;
+  const mentorContact = contacts.find((c) => /mentor/i.test(c.cargo || "")) || INITIAL_CONTACTS[1];
+  const mentor = {
+    nome: mentorContact.nome,
+    email: mentorContact.email,
+    iniciais: mentorContact.nome
+      .split(" ")
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join("")
+  };
 
   const filteredResources = resources.filter(
     (r) =>
@@ -910,8 +899,9 @@ export default function App() {
               UMO — Portal do Docente
             </h1>
             <p className="text-slate-500 mt-2 max-w-lg mx-auto">
-              Plataforma integrada de acolhimento, acompanhamento pedagógico e suporte ao corpo docente.
+              DOCENTE 90: programa de onboarding de novos docentes, da pré-entrada ao dia 90.
             </p>
+            <p className="text-[11px] text-slate-400 mt-2">Protótipo académico · instituição e dados fictícios</p>
 
             {!isFirebaseConfigured && (
               <div className="mt-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs max-w-xl mx-auto">
@@ -934,7 +924,7 @@ export default function App() {
                   </div>
                   <h2 className="text-xl font-bold text-slate-900">Portal do Docente</h2>
                   <p className="text-sm text-slate-500 mt-2">
-                    Acede ao vídeo de boas-vindas, checklist de integração, agenda do dia, contactos, recursos e ao assistente Teacher Buddy.
+                    Acede ao vídeo de boas-vindas, checklist de integração, percurso DOCENTE 90 de 90 dias, agenda do dia 1, balanços, contactos e recursos.
                   </p>
                 </div>
                 <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 group-hover:translate-x-1 transition-transform">
@@ -945,7 +935,7 @@ export default function App() {
               <button
                 onClick={() => {
                   setRole("backoffice");
-                  setAdminTab("config");
+                  setAdminTab("painel");
                 }}
                 className="group p-6 rounded-2xl border-2 border-slate-100 hover:border-blue-600 bg-slate-50/50 hover:bg-white shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
@@ -953,9 +943,9 @@ export default function App() {
                   <div className="w-12 h-12 rounded-2xl bg-slate-800 text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                     <Shield className="w-6 h-6" />
                   </div>
-                  <h2 className="text-xl font-bold text-slate-900">Acesso Backoffice (Admin)</h2>
+                  <h2 className="text-xl font-bold text-slate-900">Backoffice RH</h2>
                   <p className="text-sm text-slate-500 mt-2">
-                    Gere o vídeo de boas-vindas, edita os passos do percurso, atualiza horários da agenda, contactos e biblioteca de recursos.
+                    Painel de indicadores do RH, atividades do percurso DOCENTE 90, agenda, contactos e recursos. Acesso com código.
                   </p>
                 </div>
                 <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-700 group-hover:translate-x-1 transition-transform">
@@ -972,6 +962,59 @@ export default function App() {
   // ==========================================================================
   // ECRÃ 2: BACKOFFICE DE ADMINISTRAÇÃO
   // ==========================================================================
+  if (role === "backoffice" && !adminUnlocked) {
+    return (
+      <div className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (adminCodeInput.trim() === ADMIN_CODE) {
+              setAdminUnlocked(true);
+              setAdminCodeError(false);
+              setAdminCodeInput("");
+            } else {
+              setAdminCodeError(true);
+            }
+          }}
+          className="w-full max-w-sm bg-white rounded-2xl p-6 shadow-lg border border-slate-200"
+        >
+          <div className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center mb-4">
+            <Lock className="w-5 h-5" />
+          </div>
+          <h1 className="text-lg font-bold text-slate-900">Acesso reservado ao RH</h1>
+          <p className="text-sm text-slate-500 mt-1">Introduz o código de acesso ao Backoffice.</p>
+          <input
+            type="password"
+            autoFocus
+            value={adminCodeInput}
+            onChange={(e) => setAdminCodeInput(e.target.value)}
+            aria-invalid={adminCodeError}
+            aria-describedby="admin-code-error"
+            className="mt-4 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            placeholder="Código de acesso"
+          />
+          {adminCodeError && (
+            <p id="admin-code-error" className="text-xs text-red-700 mt-2">
+              Código incorreto. Confirma o código com a equipa de RH.
+            </p>
+          )}
+          <div className="mt-5 flex gap-2">
+            <button type="submit" className="flex-1 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold">
+              Entrar
+            </button>
+            <button
+              type="button"
+              onClick={() => setRole("select")}
+              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium"
+            >
+              Voltar
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
   if (role === "backoffice") {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
@@ -983,15 +1026,16 @@ export default function App() {
                 UMO
               </div>
               <div>
-                <p className="font-bold text-sm leading-tight">Backoffice UMO</p>
-                <p className="text-xs text-slate-400">Gestão de Onboarding</p>
+                <p className="font-bold text-sm leading-tight">Backoffice RH</p>
+                <p className="text-xs text-slate-400">DOCENTE 90</p>
               </div>
             </div>
 
             <nav className="mt-6 space-y-1.5">
               {[
+                { id: "painel", label: "Painel RH", icon: BarChart3 },
                 { id: "config", label: "Vídeo & Início", icon: Video },
-                { id: "percurso", label: "O Meu Percurso", icon: CheckSquare },
+                { id: "percurso", label: "Atividades DOCENTE 90", icon: CheckSquare },
                 { id: "agenda", label: "Agenda", icon: Calendar },
                 { id: "contactos", label: "Contactos", icon: Users },
                 { id: "recursos", label: "Recursos", icon: BookOpen }
@@ -1088,101 +1132,136 @@ export default function App() {
             </div>
           )}
 
-          {/* TAB: O MEU PERCURSO */}
+          {/* TAB: PAINEL RH */}
+          {adminTab === "painel" && (
+            <PainelRH progress={progress} dia={journeyDay} activities={activities} onLoadDemo={handleLoadDemo} />
+          )}
+
+          {/* TAB: ATIVIDADES DOCENTE 90 */}
           {adminTab === "percurso" && (
             <div className="space-y-6">
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                <h2 className="text-lg font-bold text-slate-900 mb-4">
-                  {taskForm.id ? "Editar Passo do Percurso" : "Adicionar Novo Passo ao Percurso"}
-                </h2>
-                <form onSubmit={handleSaveTask} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <input
-                    type="text"
-                    required
-                    placeholder="Título (ex: 9. Sessão de Mentoria)"
-                    value={taskForm.title}
-                    onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
-                    className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      placeholder="Categoria"
-                      value={taskForm.category}
-                      onChange={(e) => setTaskForm({ ...taskForm, category: e.target.value })}
-                      className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Duração (ex: 15 min)"
-                      value={taskForm.duration}
-                      onChange={(e) => setTaskForm({ ...taskForm, duration: e.target.value })}
-                      className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                    />
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="Resumo curto"
-                    value={taskForm.summary}
-                    onChange={(e) => setTaskForm({ ...taskForm, summary: e.target.value })}
-                    className="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <textarea
-                    rows={3}
-                    placeholder="Descrição detalhada apresentada quando o docente abre a tarefa..."
-                    value={taskForm.details}
-                    onChange={(e) => setTaskForm({ ...taskForm, details: e.target.value })}
-                    className="md:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
-                  />
-                  <div className="md:col-span-2 flex gap-2">
-                    <button
-                      type="submit"
-                      className="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold"
-                    >
-                      {taskForm.id ? "Atualizar Passo" : "Adicionar Passo"}
-                    </button>
-                    {taskForm.id && (
+              {activityForm && (
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                  <h2 className="text-lg font-bold text-slate-900 mb-4">
+                    Editar atividade {activityForm.id}
+                  </h2>
+                  <form onSubmit={handleSaveActivityText} className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label className="text-xs text-slate-600 md:col-span-2">
+                      Título
+                      <input
+                        required
+                        value={activityForm.titulo}
+                        onChange={(e) => setActivityForm({ ...activityForm, titulo: e.target.value })}
+                        className="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </label>
+                    <label className="text-xs text-slate-600">
+                      Quando
+                      <input
+                        value={activityForm.quando}
+                        onChange={(e) => setActivityForm({ ...activityForm, quando: e.target.value })}
+                        className="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </label>
+                    <fieldset className="text-xs text-slate-600">
+                      <legend>Responsáveis</legend>
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        {Object.entries(ROLES).map(([k, v]) => {
+                          const on = activityForm.responsaveis.includes(k);
+                          return (
+                            <button
+                              type="button"
+                              key={k}
+                              aria-pressed={on}
+                              onClick={() =>
+                                setActivityForm({
+                                  ...activityForm,
+                                  responsaveis: on
+                                    ? activityForm.responsaveis.filter((r) => r !== k)
+                                    : [...activityForm.responsaveis, k]
+                                })
+                              }
+                              className={`px-2.5 py-1 rounded-full border text-[11px] font-semibold ${
+                                on ? "bg-blue-700 border-blue-700 text-white" : "bg-white border-slate-300 text-slate-700"
+                              }`}
+                            >
+                              {v}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                    <label className="text-xs text-slate-600">
+                      Recursos
+                      <input
+                        value={activityForm.recursos}
+                        onChange={(e) => setActivityForm({ ...activityForm, recursos: e.target.value })}
+                        className="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </label>
+                    <label className="text-xs text-slate-600">
+                      Verificação
+                      <input
+                        value={activityForm.verificacao}
+                        onChange={(e) => setActivityForm({ ...activityForm, verificacao: e.target.value })}
+                        className="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </label>
+                    <label className="text-xs text-slate-600 md:col-span-2">
+                      Descrição para o docente
+                      <textarea
+                        rows={3}
+                        value={activityForm.descricao}
+                        onChange={(e) => setActivityForm({ ...activityForm, descricao: e.target.value })}
+                        className="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                      />
+                    </label>
+                    <div className="md:col-span-2 flex flex-wrap gap-2">
+                      <button type="submit" className="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold">
+                        Guardar
+                      </button>
                       <button
                         type="button"
-                        onClick={() =>
-                          setTaskForm({ id: null, title: "", category: "", duration: "", summary: "", details: "" })
-                        }
+                        onClick={() => setActivityForm(null)}
                         className="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm font-medium"
                       >
                         Cancelar
                       </button>
-                    )}
-                  </div>
-                </form>
-              </div>
+                      <button
+                        type="button"
+                        onClick={() => handleResetActivity(activityForm.id)}
+                        className="px-4 py-2 rounded-xl text-red-700 hover:bg-red-50 text-sm font-medium"
+                      >
+                        Repor texto do plano
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
 
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
-                <h3 className="font-bold text-slate-900">Passos Atuais ({tasks.length})</h3>
-                {tasks.map((t) => (
-                  <div
-                    key={t.id}
-                    className="p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4"
-                  >
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-2">
+                <h3 className="font-bold text-slate-900">Atividades do percurso ({activities.length})</h3>
+                <p className="text-xs text-slate-500 mb-2">
+                  As fases e os códigos seguem o plano escrito. Podes ajustar os textos, os responsáveis e os recursos.
+                </p>
+                {activities.map((a) => (
+                  <div key={a.id} className="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-4">
                     <div>
-                      <p className="font-semibold text-slate-900 text-sm">{t.title}</p>
-                      <p className="text-xs text-slate-500">{t.summary}</p>
+                      <p className="font-semibold text-slate-900 text-sm">
+                        <span className="text-blue-800">{a.id}</span> · {a.titulo}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        Fase {a.fase} · {a.quando} · {a.responsaveis.map((r) => ROLES[r] || r).join(" / ")}
+                      </p>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        onClick={() => setTaskForm(t)}
-                        className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
-                        title="Editar"
-                      >
-                        <Edit3 className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteTask(t.id)}
-                        className="p-2 rounded-lg text-red-600 hover:bg-red-50"
-                        title="Eliminar"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
+                    <button
+                      onClick={() => setActivityForm({ ...a })}
+                      className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 shrink-0"
+                      title="Editar"
+                      aria-label={`Editar ${a.id}`}
+                    >
+                      <Edit3 className="w-4 h-4" />
+                    </button>
                   </div>
                 ))}
               </div>
@@ -1296,7 +1375,7 @@ export default function App() {
                   <input
                     type="email"
                     required
-                    placeholder="E-mail (@umo.pt)"
+                    placeholder="E-mail (@umo.exemplo)"
                     value={contactForm.email}
                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
                     className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
@@ -1456,7 +1535,7 @@ export default function App() {
               </div>
               <div>
                 <span className="font-bold text-base tracking-tight block leading-none">
-                  UMO - Portal do Docente
+                  DOCENTE 90 · Portal do Docente
                 </span>
                 <span className="text-[11px] text-teal-100">Universidade Mundial Online</span>
               </div>
@@ -1501,7 +1580,7 @@ export default function App() {
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs transition shadow"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              Teacher Buddy
+              Assistente
             </button>
             <button
               onClick={() => setRole("select")}
@@ -1549,10 +1628,10 @@ export default function App() {
             <section className="bg-gradient-to-br from-teal-500 via-cyan-600 to-blue-800 text-white pt-10 pb-24 px-4 sm:px-6 relative overflow-hidden">
               <div className="max-w-5xl mx-auto text-center relative z-10">
                 <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                  UMO - Portal do Docente
+                  DOCENTE 90
                 </h1>
                 <p className="text-teal-50 mt-2 text-sm sm:text-base max-w-2xl mx-auto">
-                  Bem-vindo(a) à Universidade Mundial Online. Preparamos um percurso estruturado para apoiar os teus primeiros passos na instituição.
+                  Bem-vindo(a) à Universidade Mundial Online. Preparámos o DOCENTE 90, um percurso de 90 dias em cinco fases, da pré-entrada à avaliação final.
                 </p>
 
                 {/* 3 Cartões Principais Sobrepostos */}
@@ -1567,9 +1646,9 @@ export default function App() {
                     <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4 group-hover:bg-blue-700 group-hover:text-white transition-colors">
                       <CheckSquare className="w-7 h-7" />
                     </div>
-                    <h3 className="font-bold text-base text-slate-900">1. Guia de Onboarding</h3>
+                    <h3 className="font-bold text-base text-slate-900">1. Percurso de 90 dias</h3>
                     <p className="text-xs text-slate-500 mt-1">
-                      Checklist interativa de 8 passos essenciais
+                      26 atividades em 5 fases, com responsáveis e prazos
                     </p>
                   </button>
 
@@ -1580,9 +1659,9 @@ export default function App() {
                     <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors">
                       <Sparkles className="w-7 h-7" />
                     </div>
-                    <h3 className="font-bold text-base text-slate-900">2. Teacher Buddy</h3>
+                    <h3 className="font-bold text-base text-slate-900">2. Assistente</h3>
                     <p className="text-xs text-slate-500 mt-1">
-                      Mentoria com Rui Martins e suporte 24/7
+                      Respostas rápidas às perguntas frequentes
                     </p>
                   </button>
 
@@ -1593,9 +1672,9 @@ export default function App() {
                     <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4 group-hover:bg-indigo-700 group-hover:text-white transition-colors">
                       <Calendar className="w-7 h-7" />
                     </div>
-                    <h3 className="font-bold text-base text-slate-900">3. Agenda de Integração</h3>
+                    <h3 className="font-bold text-base text-slate-900">3. Agenda e balanços</h3>
                     <p className="text-xs text-slate-500 mt-1">
-                      Cronograma completo e mini-inquérito
+                      Programa do dia 1 e inquéritos aos 30, 60 e 90 dias
                     </p>
                   </button>
                 </div>
@@ -1617,6 +1696,11 @@ export default function App() {
 
             {/* Área Inferior do Dashboard: Vídeo + Progresso + Próximo Evento */}
             <section className="max-w-5xl mx-auto px-4 sm:px-6 -mt-12 pb-12 space-y-6 relative z-20">
+              <JourneyBar
+                dia={journeyDay}
+                dataEntrada={progress.dataEntrada}
+                onSetDataEntrada={handleSetDataEntrada}
+              />
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Vídeo de Boas-Vindas */}
                 <div className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-md border border-slate-100">
@@ -1651,7 +1735,7 @@ export default function App() {
                       />
                     </div>
                     <p className="text-xs text-slate-500 mt-3">
-                      {completedTaskIds.length} de {tasks.length} etapas concluídas.
+                      {concluidas} de {activities.length} atividades concluídas.
                     </p>
                     <button
                       onClick={() => setActiveTab("percurso")}
@@ -1661,29 +1745,8 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* Card Próximo Evento */}
-                  <div className="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                      Próximo Evento na Agenda
-                    </span>
-                    {agenda[0] ? (
-                      <div className="mt-2">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-teal-700">
-                          <Clock className="w-3.5 h-3.5" />
-                          {agenda[0].hora} ({agenda[0].duracao})
-                        </div>
-                        <p className="text-sm font-semibold text-slate-900 mt-1">{agenda[0].acao}</p>
-                      </div>
-                    ) : (
-                      <p className="text-xs text-slate-500 mt-2">Sem eventos agendados.</p>
-                    )}
-                    <button
-                      onClick={() => setActiveTab("agenda")}
-                      className="mt-4 w-full py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold text-xs transition"
-                    >
-                      Ver Agenda Completa
-                    </button>
-                  </div>
+                  <NextActivities activities={activities} progress={progress} dia={journeyDay} onOpen={openActivity} />
+
                 </div>
               </div>
             </section>
@@ -1695,139 +1758,18 @@ export default function App() {
            ================================================================ */}
         {activeTab === "percurso" && (
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-            {/* VISTA DE DETALHE DA TAREFA SELECIONADA */}
-            {selectedTask ? (
-              <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                  <span className="px-3 py-1 rounded-full bg-teal-50 text-teal-700 font-semibold text-xs">
-                    {selectedTask.category}
-                  </span>
-                  <span className="text-xs text-slate-500 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" /> Duração estimada: {selectedTask.duration}
-                  </span>
-                </div>
-
-                <h2 className="text-2xl font-bold text-slate-900 mt-5">{selectedTask.title}</h2>
-                <p className="text-sm font-medium text-blue-800 mt-1">{selectedTask.summary}</p>
-
-                <div className="mt-6 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-700 text-sm leading-relaxed">
-                  {selectedTask.details}
-                </div>
-
-                {/* Botões de Ação: Voltar sem alterar + Marcar/Desmarcar Concluída */}
-                <div className="mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <button
-                    onClick={() => setSelectedTaskId(null)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    Voltar
-                  </button>
-
-                  <button
-                    onClick={() => toggleTaskCompletionAndReturn(selectedTask.id)}
-                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-sm text-white shadow transition ${
-                      completedTaskIds.includes(selectedTask.id)
-                        ? "bg-amber-600 hover:bg-amber-700"
-                        : "bg-blue-700 hover:bg-blue-800"
-                    }`}
-                  >
-                    <CheckCircle2 className="w-4 h-4" />
-                    {completedTaskIds.includes(selectedTask.id)
-                      ? "Desmarcar como Concluída"
-                      : "Marcar como Concluída"}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              /* LISTA COMPLETA DO PERCURSO */
-              <div className="space-y-6">
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <h2 className="text-2xl font-bold text-slate-900">O Meu Percurso de Onboarding</h2>
-                    <p className="text-sm text-slate-500 mt-1">
-                      Clica em cada atividade para consultar as orientações e registar o teu progresso.
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <span className="text-2xl font-extrabold text-blue-800">{progressPercent}%</span>
-                    <p className="text-xs text-slate-500">
-                      {completedTaskIds.length}/{tasks.length} concluídas
-                    </p>
-                  </div>
-                </div>
-
-                {/* Espaço Dedicado ao Mentor Docente */}
-                <div className="bg-gradient-to-r from-teal-50 to-blue-50 border border-teal-200/70 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white font-bold flex items-center justify-center shrink-0">
-                      RM
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
-                        O Teu Mentor Docente (Teacher Buddy)
-                      </span>
-                      <h3 className="font-bold text-slate-900">Prof. Rui Martins</h3>
-                      <p className="text-xs text-slate-600">
-                        Disponível para acompanhar a tua integração pedagógica e técnica nos primeiros 30 dias.
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href="mailto:rui.martins@umo.pt"
-                    className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-blue-800 font-semibold text-xs shrink-0 transition"
-                  >
-                    Contactar Mentor
-                  </a>
-                </div>
-
-                {/* Lista de Tarefas */}
-                <div className="space-y-3">
-                  {tasks.map((task) => {
-                    const isDone = completedTaskIds.includes(task.id);
-                    return (
-                      <div
-                        key={task.id}
-                        onClick={() => setSelectedTaskId(task.id)}
-                        className={`cursor-pointer bg-white rounded-2xl p-5 border transition-all flex items-center justify-between gap-4 hover:shadow-md ${
-                          isDone ? "border-teal-200 bg-teal-50/20" : "border-slate-200 hover:border-blue-300"
-                        }`}
-                      >
-                        <div className="flex items-start gap-4">
-                          <div className="mt-0.5 shrink-0">
-                            {isDone ? (
-                              <CheckCircle2 className="w-6 h-6 text-teal-600" />
-                            ) : (
-                              <Circle className="w-6 h-6 text-slate-300" />
-                            )}
-                          </div>
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h3
-                                className={`font-bold text-base ${
-                                  isDone ? "line-through text-slate-400" : "text-slate-900"
-                                }`}
-                              >
-                                {task.title}
-                              </h3>
-                              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">
-                                {task.category}
-                              </span>
-                            </div>
-                            <p className="text-xs text-slate-500 mt-1">{task.summary}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3 shrink-0">
-                          <span className="hidden sm:inline text-xs text-slate-400">{task.duration}</span>
-                          <ChevronRight className="w-5 h-5 text-slate-400" />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+            <Percurso
+              activities={activities}
+              progress={progress}
+              dia={journeyDay}
+              selectedId={selectedTaskId}
+              onSelect={setSelectedTaskId}
+              onSaveActivity={handleSaveActivity}
+              onSetDataEntrada={handleSetDataEntrada}
+              onAddDificuldade={handleAddDificuldade}
+              onToggleDificuldade={handleToggleDificuldade}
+              mentor={mentor}
+            />
           </div>
         )}
 
@@ -1875,20 +1817,45 @@ export default function App() {
               ))}
             </div>
 
-            {/* MINI-INQUÉRITO FINAL (3 PERGUNTAS, ESCALA DE 1 A 5) */}
+            {/* INQUÉRITO DE BALANÇO (DIA 1, 30, 60, 90 · ESCALA DE 1 A 5) */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-blue-100">
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
                   <Award className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">
-                    Mini-inquérito final (Balanço do Dia)
-                  </h3>
+                  <h3 className="text-lg font-bold text-slate-900">Inquérito de balanço</h3>
                   <p className="text-xs text-slate-500">
-                    Avalia a tua experiência de hoje numa escala de 1 (Discordo totalmente) a 5 (Concordo totalmente).
+                    Responde no fim do dia 1 e aos 30, 60 e 90 dias, numa escala de 1 (Discordo totalmente) a 5 (Concordo totalmente). Alimenta os indicadores do Painel RH.
                   </p>
                 </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Momento do balanço">
+                {SURVEY_MOMENTS.map((m) => {
+                  const feito = Boolean(progress.balancos?.[m.id]);
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={surveyMoment === m.id}
+                      onClick={() => {
+                        setSurveyMoment(m.id);
+                        const prev = progress.balancos?.[m.id];
+                        setSurveyAnswers(prev ? { q1: prev.q1, q2: prev.q2, q3: prev.q3, q4: prev.q4 || 0 } : { q1: 0, q2: 0, q3: 0, q4: 0 });
+                        setSurveyComment(prev?.comentario || "");
+                        setSurveySubmitted(false);
+                      }}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+                        surveyMoment === m.id ? "bg-blue-700 border-blue-700 text-white" : "bg-white border-slate-300 text-slate-700"
+                      }`}
+                    >
+                      {m.label}
+                      {feito ? " ✓" : ""}
+                    </button>
+                  );
+                })}
               </div>
 
               {surveySubmitted ? (
@@ -1908,21 +1875,21 @@ export default function App() {
                 </div>
               ) : (
                 <form onSubmit={handleSurveySubmit} className="mt-6 space-y-5">
-                  {[
-                    { key: "q1", label: "1. Senti-me bem-vindo/a hoje." },
-                    { key: "q2", label: "2. Sei o que se espera de mim nas próximas semanas." },
-                    { key: "q3", label: "3. Sei a quem recorrer quando tiver dúvidas." }
-                  ].map((q) => (
+                  {SURVEY_QUESTIONS.map((q, idx) => (
                     <div
                       key={q.key}
                       className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
-                      <span className="text-sm font-semibold text-slate-800">{q.label}</span>
+                      <span className="text-sm font-semibold text-slate-800">
+                        {idx + 1}. {q.label}
+                      </span>
                       <div className="flex items-center gap-2">
                         {[1, 2, 3, 4, 5].map((num) => (
                           <button
                             key={num}
                             type="button"
+                            aria-pressed={surveyAnswers[q.key] === num}
+                            aria-label={`${q.label} ${num} de 5`}
                             onClick={() => setSurveyAnswers({ ...surveyAnswers, [q.key]: num })}
                             className={`w-9 h-9 rounded-xl font-bold text-sm transition ${
                               surveyAnswers[q.key] === num
@@ -1937,12 +1904,23 @@ export default function App() {
                     </div>
                   ))}
 
+                  <label className="block text-xs text-slate-600">
+                    Comentário (opcional)
+                    <textarea
+                      rows={2}
+                      value={surveyComment}
+                      onChange={(e) => setSurveyComment(e.target.value)}
+                      className="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
+                      placeholder="O que poderia ter corrido melhor?"
+                    />
+                  </label>
+
                   <button
                     type="submit"
-                    disabled={!surveyAnswers.q1 || !surveyAnswers.q2 || !surveyAnswers.q3}
+                    disabled={SURVEY_QUESTIONS.some((q) => !surveyAnswers[q.key])}
                     className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-40 text-white font-semibold text-sm transition"
                   >
-                    Submeter Avaliação
+                    Submeter balanço
                   </button>
                 </form>
               )}
@@ -2057,6 +2035,10 @@ export default function App() {
         )}
       </main>
 
+      <footer className="border-t border-slate-200 bg-white py-4 px-4 text-center text-[11px] text-slate-500">
+        Protótipo académico do programa DOCENTE 90 · Universidade Mundial Online (instituição fictícia) · nomes, contactos e documentos fictícios.
+      </footer>
+
       {/* ====================================================================
           BOTÃO FLUTUANTE E JANELA DO ASSISTENTE VIRTUAL: TEACHER BUDDY
          ==================================================================== */}
@@ -2066,7 +2048,7 @@ export default function App() {
           className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-teal-600 to-blue-800 text-white font-semibold text-sm shadow-xl hover:scale-105 transition-transform"
         >
           <MessageSquare className="w-5 h-5" />
-          <span>Teacher Buddy</span>
+          <span>Assistente</span>
         </button>
       )}
 
@@ -2078,8 +2060,8 @@ export default function App() {
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <p className="font-bold text-sm leading-none">Teacher Buddy UMO</p>
-                <p className="text-[11px] text-teal-100 mt-0.5">Suporte Contínuo 24/7</p>
+                <p className="font-bold text-sm leading-none">Assistente DOCENTE 90</p>
+                <p className="text-[11px] text-teal-100 mt-0.5">Respostas automáticas · para o resto, fala com o mentor</p>
               </div>
             </div>
             <button onClick={() => setBuddyOpen(false)} className="p-1 rounded-lg hover:bg-white/15">
