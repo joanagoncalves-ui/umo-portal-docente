@@ -245,8 +245,17 @@ function ActivityDetail({ activity, registo, dataEntrada, dia, onBack, onSave })
     { icon: User, label: "Responsável", value: roleLabel(activity.responsaveis) },
     {
       icon: Target,
-      label: "Objetivo",
-      value: activity.objetivos.map((o) => `${o} – ${OBJECTIVES[o]?.label || ""}`).join("; ")
+      label: "Para quê",
+      value:
+        activity.objetivos.length >= Object.keys(OBJECTIVES).length ? (
+          "Fazer o balanço de todos os objetivos do percurso."
+        ) : (
+          <ul className="list-disc pl-4 space-y-0.5">
+            {activity.objetivos.map((o) => (
+              <li key={o}>{OBJECTIVES[o]?.label || o}</li>
+            ))}
+          </ul>
+        )
     },
     { icon: Package, label: "Recursos", value: activity.recursos },
     { icon: ClipboardCheck, label: "Verificação", value: activity.verificacao }
@@ -507,7 +516,7 @@ export default function Percurso({
                                 <span className="font-semibold text-sm text-slate-900">{a.titulo}</span>
                               </div>
                               <p className="text-xs text-slate-500 mt-0.5">
-                                {a.quando} · {roleLabel(a.responsaveis)} · {a.objetivos.join(", ")}
+                                {a.quando} · {roleLabel(a.responsaveis)}
                               </p>
                             </div>
                           </div>
