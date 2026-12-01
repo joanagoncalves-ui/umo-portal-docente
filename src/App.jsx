@@ -889,7 +889,7 @@ export default function App() {
   // ==========================================================================
   if (role === "select") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-700 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-blue-900 flex items-center justify-center p-6">
         <div className="max-w-3xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
           <div className="p-8 md:p-12 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 text-teal-700 font-semibold text-xs uppercase tracking-wider mb-4">
@@ -919,7 +919,7 @@ export default function App() {
                 className="group p-6 rounded-2xl border-2 border-slate-100 hover:border-teal-500 bg-slate-50/50 hover:bg-white shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-800 text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                     <UserCheck className="w-6 h-6" />
                   </div>
                   <h2 className="text-xl font-bold text-slate-900">Portal do Docente</h2>
@@ -1019,10 +1019,10 @@ export default function App() {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
         {/* Menu Lateral Backoffice */}
-        <aside className="w-full md:w-64 bg-slate-900 text-white flex flex-col justify-between p-5 shrink-0">
+        <aside className="w-full md:w-64 bg-blue-950 text-white flex flex-col justify-between p-5 shrink-0">
           <div>
-            <div className="flex items-center gap-3 pb-6 border-b border-slate-800">
-              <div className="w-9 h-9 rounded-xl bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center">
+            <div className="flex items-center gap-3 pb-6 border-b border-blue-800">
+              <div className="w-9 h-9 rounded-xl bg-cyan-400 text-blue-950 font-extrabold flex items-center justify-center">
                 UMO
               </div>
               <div>
@@ -1048,8 +1048,8 @@ export default function App() {
                     onClick={() => setAdminTab(item.id)}
                     className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                       active
-                        ? "bg-teal-500 text-slate-950 font-semibold"
-                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "bg-cyan-400 text-blue-950 font-semibold"
+                        : "text-slate-300 hover:bg-blue-900 hover:text-white"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -1060,10 +1060,10 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-slate-800 space-y-2">
+          <div className="pt-6 border-t border-blue-800 space-y-2">
             <button
               onClick={handleSeedDatabase}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-semibold transition"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-cyan-300 text-xs font-semibold transition"
             >
               <Database className="w-4 h-4" />
               Inicializar Dados Padrão
@@ -1520,7 +1520,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Barra Superior */}
-      <header className="bg-gradient-to-r from-blue-950 via-blue-800 to-cyan-800 text-white shadow-md sticky top-0 z-30">
+      <header className="bg-blue-900 border-b-2 border-cyan-400 text-white shadow-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -1577,7 +1577,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setBuddyOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-semibold text-xs transition shadow"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-blue-950 font-semibold text-xs transition shadow"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Assistente
@@ -1625,11 +1625,9 @@ export default function App() {
         {activeTab === "inicio" && (
           <div>
             {/* Hero Gradiente inspirado na imagem de referência */}
-            <section className="bg-gradient-to-br from-blue-900 via-blue-700 to-cyan-600 text-white pt-12 pb-28 px-4 sm:px-6 relative overflow-hidden">
-              <div aria-hidden="true" className="absolute -top-24 -left-16 w-80 h-80 rounded-full bg-teal-400/30 blur-3xl" />
-              <div aria-hidden="true" className="absolute -bottom-32 right-0 w-96 h-96 rounded-full bg-cyan-400/30 blur-3xl" />
+            <section className="bg-blue-900 text-white pt-12 pb-28 px-4 sm:px-6 relative overflow-hidden">
               <div className="max-w-5xl mx-auto text-center relative z-10">
-                <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold uppercase tracking-widest text-blue-50">
+                <span className="inline-block px-3 py-1 rounded-full border border-cyan-400/60 text-[11px] font-semibold uppercase tracking-widest text-cyan-300">
                   Programa de onboarding · 90 dias
                 </span>
                 <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight">
@@ -1691,7 +1689,7 @@ export default function App() {
                       setActiveTab("percurso");
                       setSelectedTaskId(null);
                     }}
-                    className="px-8 py-3.5 rounded-full bg-blue-900 hover:bg-blue-950 text-white font-semibold text-sm shadow-lg hover:shadow-xl transition"
+                    className="px-8 py-3.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-blue-950 font-semibold text-sm shadow-lg hover:shadow-xl transition"
                   >
                     Iniciar Onboarding
                   </button>
@@ -1735,7 +1733,7 @@ export default function App() {
                     </div>
                     <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full transition-all duration-500"
+                        className="h-full bg-blue-700 rounded-full transition-all duration-500"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
@@ -1962,7 +1960,7 @@ export default function App() {
                   className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white font-bold flex items-center justify-center text-sm mb-4">
+                    <div className="w-11 h-11 rounded-2xl bg-blue-800 text-white font-bold flex items-center justify-center text-sm mb-4">
                       {person.nome
                         .split(" ")
                         .map((n) => n[0])
@@ -2050,7 +2048,7 @@ export default function App() {
       {!buddyOpen && (
         <button
           onClick={() => setBuddyOpen(true)}
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-blue-700 to-cyan-600 text-white font-semibold text-sm shadow-xl hover:scale-105 transition-transform"
+          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm shadow-xl hover:scale-105 transition-transform"
         >
           <MessageSquare className="w-5 h-5" />
           <span>Assistente</span>
@@ -2059,7 +2057,7 @@ export default function App() {
 
       {buddyOpen && (
         <div className="fixed bottom-6 right-6 z-50 w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-          <div className="bg-gradient-to-r from-blue-700 to-cyan-600 text-white p-4 flex items-center justify-between">
+          <div className="bg-blue-900 border-b-2 border-cyan-400 text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
                 <Sparkles className="w-4 h-4" />
