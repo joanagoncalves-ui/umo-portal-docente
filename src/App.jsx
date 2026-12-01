@@ -332,17 +332,17 @@ function SmartVideoPlayer({ url, title = "Vídeo de Boas-Vindas UMO" }) {
 
   if (hasError) {
     return (
-      <div className="aspect-video w-full rounded-xl bg-blue-950 text-white flex flex-col items-center justify-center p-6 text-center">
+      <div className="aspect-video w-full rounded-xl bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center">
         <AlertCircle className="w-10 h-10 text-teal-400 mb-3" />
         <p className="font-semibold text-base">Não foi possível incorporar este vídeo diretamente</p>
-        <p className="text-xs text-slate-600 max-w-md mt-1 mb-4">
+        <p className="text-xs text-slate-300 max-w-md mt-1 mb-4">
           O servidor onde o vídeo está alojado pode bloquear a reprodução incorporada ou exigir autenticação.
         </p>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-500 hover:bg-teal-400 text-blue-950 font-semibold text-sm transition"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-sm transition"
         >
           Abrir Vídeo numa Nova Janela <ExternalLink className="w-4 h-4" />
         </a>
@@ -351,7 +351,7 @@ function SmartVideoPlayer({ url, title = "Vídeo de Boas-Vindas UMO" }) {
   }
 
   return (
-    <div className="aspect-video w-full rounded-xl overflow-hidden bg-blue-950 shadow-inner border border-slate-200 relative">
+    <div className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 shadow-inner border border-slate-200 relative">
       {parsed.type === "iframe" ? (
         <iframe
           src={parsed.embedUrl}
@@ -927,7 +927,7 @@ export default function App() {
                     Acede ao vídeo de boas-vindas, checklist de integração, percurso DOCENTE 90 de 90 dias, agenda do dia 1, balanços, contactos e recursos.
                   </p>
                 </div>
-                <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 group-hover:translate-x-1 transition-transform">
+                <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 group-hover:translate-x-1 transition-transform">
                   Entrar como Docente <ChevronRight className="w-4 h-4" />
                 </div>
               </button>
@@ -940,7 +940,7 @@ export default function App() {
                 className="group p-6 rounded-2xl border-2 border-slate-100 hover:border-blue-600 bg-slate-50/50 hover:bg-white shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-cyan-400 text-blue-950 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl umo-bar text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                     <Shield className="w-6 h-6" />
                   </div>
                   <h2 className="text-xl font-bold text-slate-900">Backoffice RH</h2>
@@ -978,7 +978,7 @@ export default function App() {
           }}
           className="w-full max-w-sm bg-white rounded-2xl p-6 shadow-lg border border-slate-200"
         >
-          <div className="w-11 h-11 rounded-xl bg-blue-950 text-white flex items-center justify-center mb-4">
+          <div className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center mb-4">
             <Lock className="w-5 h-5" />
           </div>
           <h1 className="text-lg font-bold text-slate-900">Acesso reservado ao RH</h1>
@@ -1019,15 +1019,15 @@ export default function App() {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col md:flex-row">
         {/* Menu Lateral Backoffice */}
-        <aside className="w-full md:w-64 bg-blue-950/80 backdrop-blur-md border-r border-white/10 text-white flex flex-col justify-between p-5 shrink-0">
+        <aside className="w-full md:w-64 umo-side text-white flex flex-col justify-between p-5 shrink-0">
           <div>
-            <div className="flex items-center gap-3 pb-6 border-b border-blue-800">
-              <div className="w-9 h-9 rounded-xl bg-cyan-400 text-blue-950 font-extrabold flex items-center justify-center">
+            <div className="flex items-center gap-3 pb-6 border-b border-white/20">
+              <div className="w-9 h-9 rounded-xl bg-white text-blue-700 font-extrabold flex items-center justify-center">
                 UMO
               </div>
               <div>
                 <p className="font-bold text-sm leading-tight">Backoffice RH</p>
-                <p className="text-xs text-slate-400">DOCENTE 90</p>
+                <p className="text-xs text-blue-100">DOCENTE 90</p>
               </div>
             </div>
 
@@ -1048,8 +1048,8 @@ export default function App() {
                     onClick={() => setAdminTab(item.id)}
                     className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                       active
-                        ? "bg-cyan-400 text-blue-950 font-semibold"
-                        : "text-slate-600 hover:bg-blue-900 hover:text-white"
+                        ? "bg-white text-blue-700 font-semibold shadow-sm"
+                        : "text-blue-50 hover:bg-white/15 hover:text-white"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -1060,10 +1060,10 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-blue-800 space-y-2">
+          <div className="pt-6 border-t border-white/20 space-y-2">
             <button
               onClick={handleSeedDatabase}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-cyan-300 text-xs font-semibold transition"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition"
             >
               <Database className="w-4 h-4" />
               Inicializar Dados Padrão
@@ -1248,7 +1248,7 @@ export default function App() {
                   <div key={a.id} className="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-4">
                     <div>
                       <p className="font-semibold text-slate-900 text-sm">
-                        <span className="text-indigo-300">{a.id}</span> · {a.titulo}
+                        <span className="text-blue-800">{a.id}</span> · {a.titulo}
                       </p>
                       <p className="text-xs text-slate-500">
                         Fase {a.fase} · {a.quando} · {a.responsaveis.map((r) => ROLES[r] || r).join(" / ")}
@@ -1256,7 +1256,7 @@ export default function App() {
                     </div>
                     <button
                       onClick={() => setActivityForm({ ...a })}
-                      className="p-2 rounded-lg text-indigo-300 hover:bg-blue-50 shrink-0"
+                      className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 shrink-0"
                       title="Editar"
                       aria-label={`Editar ${a.id}`}
                     >
@@ -1323,7 +1323,7 @@ export default function App() {
                     className="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-4">
-                      <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-indigo-300 font-bold text-xs">
+                      <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 font-bold text-xs">
                         {item.hora} ({item.duracao})
                       </span>
                       <span className="text-sm text-slate-800">{item.acao}</span>
@@ -1331,7 +1331,7 @@ export default function App() {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={() => setAgendaForm(item)}
-                        className="p-2 rounded-lg text-indigo-300 hover:bg-blue-50"
+                        className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>
@@ -1412,7 +1412,7 @@ export default function App() {
                     <div className="flex gap-1">
                       <button
                         onClick={() => setContactForm(c)}
-                        className="p-1.5 rounded-lg text-indigo-300 hover:bg-blue-50"
+                        className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>
@@ -1493,7 +1493,7 @@ export default function App() {
                     <div className="flex gap-1 shrink-0">
                       <button
                         onClick={() => setResourceForm(r)}
-                        className="p-1.5 rounded-lg text-indigo-300 hover:bg-blue-50"
+                        className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50"
                       >
                         <Edit3 className="w-4 h-4" />
                       </button>
@@ -1520,7 +1520,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Barra Superior */}
-      <header className="bg-blue-950/80 backdrop-blur-md text-white shadow-md sticky top-0 z-30">
+      <header className="bg-white/85 backdrop-blur-md text-slate-900 shadow-sm sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -1530,20 +1530,20 @@ export default function App() {
               }}
               className="flex items-center gap-2.5 text-left"
             >
-              <div className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center font-extrabold text-sm border border-white/25">
+              <div className="w-9 h-9 rounded-xl umo-bar text-white flex items-center justify-center font-extrabold text-sm">
                 UMO
               </div>
               <div>
                 <span className="font-bold text-base tracking-tight block leading-none">
                   DOCENTE 90 · Portal do Docente
                 </span>
-                <span className="text-[11px] text-indigo-200">Universidade Mundial Online</span>
+                <span className="text-[11px] text-slate-500">Universidade Mundial Online</span>
               </div>
             </button>
           </div>
 
           {/* Navegação Principal */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/10 p-1 rounded-full backdrop-blur-sm">
+          <nav className="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-full">
             {[
               { id: "inicio", label: "Início", icon: Home },
               { id: "percurso", label: "O Meu Percurso", icon: CheckSquare },
@@ -1562,8 +1562,8 @@ export default function App() {
                   }}
                   className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition ${
                     isActive
-                      ? "bg-cyan-400 text-blue-950 shadow-sm font-semibold"
-                      : "text-white/90 hover:bg-white/10"
+                      ? "umo-cta text-white font-semibold"
+                      : "text-slate-600 hover:bg-white hover:text-slate-900"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -1584,7 +1584,7 @@ export default function App() {
             </button>
             <button
               onClick={() => setRole("select")}
-              className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium transition"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
               title="Mudar de perfil"
             >
               Perfis
@@ -1608,7 +1608,7 @@ export default function App() {
                 setSelectedTaskId(null);
               }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${
-                activeTab === tab.id ? "bg-cyan-400 text-blue-950" : "bg-white/15 text-white"
+                activeTab === tab.id ? "umo-cta text-white" : "bg-slate-100 text-slate-700"
               }`}
             >
               {tab.label}
@@ -1626,16 +1626,16 @@ export default function App() {
         {activeTab === "inicio" && (
           <div>
             {/* Hero Gradiente inspirado na imagem de referência */}
-            <section className="text-white pt-12 pb-28 px-4 sm:px-6 relative overflow-hidden">
+            <section className="text-slate-900 pt-12 pb-28 px-4 sm:px-6 relative overflow-hidden">
               <div className="max-w-5xl mx-auto text-center relative z-10">
-                <span className="inline-block px-3 py-1 rounded-full border border-cyan-400/60 text-[11px] font-semibold uppercase tracking-widest text-cyan-300">
+                <span className="inline-block px-3 py-1 rounded-full border border-blue-200 bg-white/70 text-[11px] font-semibold uppercase tracking-widest text-blue-700">
                   Programa de onboarding · 90 dias
                 </span>
                 <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight umo-gradient-text">
                   DOCENTE 90
                 </h1>
                 <div className="umo-wave w-24 mx-auto mt-3 rounded-full" />
-                <p className="text-indigo-200 mt-2 text-sm sm:text-base max-w-2xl mx-auto">
+                <p className="text-slate-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
                   Bem-vindo(a) à Universidade Mundial Online. Preparámos o DOCENTE 90, um percurso de 90 dias em cinco fases, da pré-entrada à avaliação final.
                 </p>
 
@@ -1648,7 +1648,7 @@ export default function App() {
                     }}
                     className="bg-white text-slate-800 rounded-2xl p-6 shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center text-center group"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-blue-50 text-indigo-300 flex items-center justify-center mb-4 group-hover:bg-blue-700 group-hover:text-white transition-colors">
+                    <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4 group-hover:bg-blue-700 group-hover:text-white transition-colors">
                       <CheckSquare className="w-7 h-7" />
                     </div>
                     <h3 className="font-bold text-base text-slate-900">1. Percurso de 90 dias</h3>
@@ -1674,7 +1674,7 @@ export default function App() {
                     onClick={() => setActiveTab("agenda")}
                     className="bg-white text-slate-800 rounded-2xl p-6 shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center text-center group"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-300 flex items-center justify-center mb-4 group-hover:bg-indigo-700 group-hover:text-white transition-colors">
+                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4 group-hover:bg-indigo-700 group-hover:text-white transition-colors">
                       <Calendar className="w-7 h-7" />
                     </div>
                     <h3 className="font-bold text-base text-slate-900">3. Agenda e balanços</h3>
@@ -1731,7 +1731,7 @@ export default function App() {
                   <div className="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-bold text-slate-900 text-sm">O Teu Progresso</h3>
-                      <span className="text-sm font-extrabold text-indigo-300">{progressPercent}%</span>
+                      <span className="text-sm font-extrabold text-blue-700">{progressPercent}%</span>
                     </div>
                     <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                       <div
@@ -1807,7 +1807,7 @@ export default function App() {
                   className="p-5 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-slate-50/80 transition"
                 >
                   <div className="sm:w-44 shrink-0 flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-lg bg-blue-50 text-indigo-300 font-bold text-sm">
+                    <span className="px-3 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold text-sm">
                       {item.hora}
                     </span>
                     <span className="text-xs font-medium text-slate-500">({item.duracao})</span>
@@ -1923,7 +1923,7 @@ export default function App() {
                   <button
                     type="submit"
                     disabled={SURVEY_QUESTIONS.some((q) => !surveyAnswers[q.key])}
-                    className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-40 text-white font-semibold text-sm transition"
+                    className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-40 text-white font-semibold text-sm transition"
                   >
                     Submeter balanço
                   </button>
@@ -1976,7 +1976,7 @@ export default function App() {
 
                   <a
                     href={`mailto:${person.email}`}
-                    className="mt-5 pt-4 border-t border-slate-100 inline-flex items-center gap-2 text-xs font-semibold text-indigo-300 hover:text-cyan-300"
+                    className="mt-5 pt-4 border-t border-slate-100 inline-flex items-center gap-2 text-xs font-semibold text-blue-700 hover:text-blue-900"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     {person.email}
@@ -2018,7 +2018,7 @@ export default function App() {
                   className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-indigo-300">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800">
                       {res.categoria}
                     </span>
                     <h3 className="font-bold text-slate-900 text-base mt-3">{res.titulo}</h3>
@@ -2059,14 +2059,14 @@ export default function App() {
 
       {buddyOpen && (
         <div className="fixed bottom-6 right-6 z-50 w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-          <div className="bg-blue-950 border-b border-white/10 text-white p-4 flex items-center justify-between">
+          <div className="umo-bar text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
                 <p className="font-bold text-sm leading-none">Assistente DOCENTE 90</p>
-                <p className="text-[11px] text-indigo-200 mt-0.5">Respostas automáticas · para o resto, fala com o mentor</p>
+                <p className="text-[11px] text-blue-100 mt-0.5">Respostas automáticas · para o resto, fala com o mentor</p>
               </div>
             </div>
             <button onClick={() => setBuddyOpen(false)} className="p-1 rounded-lg hover:bg-white/15">
@@ -2103,7 +2103,7 @@ export default function App() {
             />
             <button
               type="submit"
-              className="p-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white transition"
+              className="p-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition"
             >
               <Send className="w-4 h-4" />
             </button>

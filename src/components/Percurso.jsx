@@ -75,7 +75,7 @@ export function JourneyBar({ dia, dataEntrada, onSetDataEntrada, compact = false
             />
             <p
               className={`mt-1.5 text-[10px] sm:text-[11px] leading-tight ${
-                p.id === fase.id ? "font-bold text-indigo-300" : "text-slate-500"
+                p.id === fase.id ? "font-bold text-blue-900" : "text-slate-500"
               }`}
             >
               {p.verbo}
@@ -98,7 +98,7 @@ export function NextActivities({ activities, progress, dia, onOpen, limit = 3 })
 
   return (
     <div className="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
-      <span className="text-xs font-bold uppercase tracking-wider text-indigo-300">Próximas tarefas</span>
+      <span className="text-xs font-bold uppercase tracking-wider text-blue-700">Próximas tarefas</span>
       {pending.length === 0 ? (
         <p className="text-xs text-slate-500 mt-2">Todas as atividades estão concluídas.</p>
       ) : (
@@ -110,8 +110,8 @@ export function NextActivities({ activities, progress, dia, onOpen, limit = 3 })
               <li key={a.id}>
                 <button onClick={() => onOpen(a.id)} className="w-full text-left group">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-indigo-300 bg-blue-50 px-1.5 py-0.5 rounded">{a.id}</span>
-                    <span className="text-sm font-semibold text-slate-900 group-hover:text-cyan-300">{a.titulo}</span>
+                    <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">{a.id}</span>
+                    <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-800">{a.titulo}</span>
                   </div>
                   <p className={`text-xs mt-0.5 ${late ? "text-red-700 font-semibold" : "text-slate-500"}`}>
                     {late ? "Em atraso · " : ""}
@@ -193,7 +193,7 @@ function DificuldadesPanel({ dificuldades = [], onAdd, onToggle }) {
             className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
             aria-label="Prazo"
           />
-          <button type="submit" className="sm:col-span-2 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold">
+          <button type="submit" className="sm:col-span-2 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">
             Guardar dificuldade
           </button>
         </form>
@@ -264,7 +264,7 @@ function ActivityDetail({ activity, registo, dataEntrada, dia, onBack, onSave })
   return (
     <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
       <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-slate-100">
-        <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-indigo-300 font-bold text-xs">{activity.id}</span>
+        <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold text-xs">{activity.id}</span>
         <span className="px-3 py-1 rounded-full bg-teal-50 text-teal-700 font-semibold text-xs">
           Fase {activity.fase} · {PHASES.find((p) => p.id === activity.fase)?.verbo}
         </span>
@@ -406,7 +406,7 @@ export default function Percurso({
           </p>
         </div>
         <div className="text-right shrink-0">
-          <span className="text-2xl font-extrabold text-indigo-300">{pct}%</span>
+          <span className="text-2xl font-extrabold text-blue-800">{pct}%</span>
           <p className="text-xs text-slate-500">
             {concluidas}/{activities.length} concluídas
           </p>
@@ -432,7 +432,7 @@ export default function Percurso({
         </div>
         <a
           href={`mailto:${mentor.email}`}
-          className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-indigo-300 font-semibold text-xs shrink-0 transition"
+          className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-blue-800 font-semibold text-xs shrink-0 transition"
         >
           Contactar mentor
         </a>
@@ -507,12 +507,12 @@ export default function Percurso({
                               {estado === "concluido" ? (
                                 <CheckCircle2 className="w-5 h-5 text-teal-600" />
                               ) : (
-                                <Circle className={`w-5 h-5 ${estado === "em_curso" ? "text-amber-500" : "text-slate-600"}`} />
+                                <Circle className={`w-5 h-5 ${estado === "em_curso" ? "text-amber-500" : "text-slate-300"}`} />
                               )}
                             </div>
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[11px] font-bold text-indigo-300 bg-blue-50 px-1.5 py-0.5 rounded">{a.id}</span>
+                                <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">{a.id}</span>
                                 <span className="font-semibold text-sm text-slate-900">{a.titulo}</span>
                               </div>
                               <p className="text-xs text-slate-500 mt-0.5">

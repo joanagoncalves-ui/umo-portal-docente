@@ -1,10 +1,10 @@
 /** @type {import('tailwindcss').Config} */
-// Identidade visual DOCENTE 90 — cores do vídeo institucional UMO (modo escuro)
-// blue   = azul-marinho/índigo (superfícies) e azul-violeta (botões principais)
-// indigo = violeta-azulado (acentos)
+// Identidade visual DOCENTE 90 — cores do vídeo institucional UMO, versão clara
+// blue   = azul-violeta (cor principal, botões)
+// indigo = índigo (acentos)
 // cyan   = ciano luminoso (destaques)
-// teal   = turquesa (cartões de vidro, sucesso)
-// slate  = neutros invertidos para fundo escuro (50 = escuro, 900 = claro)
+// teal   = verde-água (sucesso, conclusão)
+// slate  = neutros frios com toque lilás
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
@@ -14,31 +14,31 @@ export default {
       },
       colors: {
         blue: {
-          50: "#1b2259", 100: "#252d70", 200: "#323b8c", 300: "#4450b3", 400: "#5a63d6",
-          500: "#6a5cf6", 600: "#5d4ff2", 700: "#5446e8", 800: "#4337c9", 900: "#0f1642", 950: "#090d2c"
+          50: "#f3f2ff", 100: "#e8e6ff", 200: "#d3cfff", 300: "#b3acff", 400: "#8f84ff",
+          500: "#7364fb", 600: "#5d4ff2", 700: "#5143e0", 800: "#4337bf", 900: "#382e9a", 950: "#221c5e"
         },
         indigo: {
-          50: "#1f1c5e", 100: "#2a2679", 200: "#c6c0ff", 300: "#aaa2ff", 400: "#8a7bff",
-          500: "#6d5dfc", 600: "#5b4cf5", 700: "#4c3ddb", 800: "#3e32b0", 900: "#2f2785", 950: "#1c1650"
+          50: "#eef0ff", 100: "#e0e3ff", 200: "#c7cbfe", 300: "#a5a9fc", 400: "#8183f8",
+          500: "#6366f1", 600: "#5450e6", 700: "#4740cb", 800: "#3b35a4", 900: "#343282", 950: "#1f1d4c"
         },
         cyan: {
-          50: "#e8fcfd", 100: "#c6f6f9", 200: "#9cf0f5", 300: "#6fe6ef", 400: "#2fd0de",
-          500: "#16b3c3", 600: "#128fa0", 700: "#147282", 800: "#185d6a", 900: "#194e5a", 950: "#0a323c"
+          50: "#ecfeff", 100: "#cffafe", 200: "#a5f3fc", 300: "#67e8f9", 400: "#2fd0de",
+          500: "#12b5c6", 600: "#0b91a6", 700: "#0f7487", 800: "#155e6e", 900: "#164e5c", 950: "#083344"
         },
         teal: {
-          50: "#0d2c3a", 100: "#0f3d4b", 200: "#155a68", 300: "#7ce6e0", 400: "#3fd3cf",
-          500: "#1fb8b8", 600: "#13999d", 700: "#5ee3dd", 800: "#a6f1ec", 900: "#d2f9f6", 950: "#eafcfb"
+          50: "#effdf9", 100: "#c9f8ea", 200: "#95efd6", 300: "#5ce0be", 400: "#2bc9a3",
+          500: "#12ad8a", 600: "#0a8c72", 700: "#0c705d", 800: "#0f594b", 900: "#114a3f", 950: "#032b25"
         },
         slate: {
-          50: "#131a44", 100: "#1a2253", 200: "#263066", 300: "#34407c", 400: "#8590c4",
-          500: "#a1aad6", 600: "#bcc3e5", 700: "#d2d7f0", 800: "#e3e6f7", 900: "#f1f3fc", 950: "#ffffff"
+          50: "#f7f7fc", 100: "#eff0f8", 200: "#e2e4f0", 300: "#cdd0e2", 400: "#9a9fbd",
+          500: "#6c7193", 600: "#535878", 700: "#41455f", 800: "#2c2f45", 900: "#1c1e33", 950: "#10111f"
         }
       },
       boxShadow: {
-        sm: "0 1px 2px rgba(3, 6, 25, 0.35)",
-        md: "0 6px 18px -6px rgba(3, 6, 25, 0.55)",
-        lg: "0 12px 30px -10px rgba(3, 6, 25, 0.6), 0 0 0 1px rgba(47, 208, 222, 0.06)",
-        xl: "0 18px 44px -12px rgba(3, 6, 25, 0.7), 0 0 24px -6px rgba(47, 208, 222, 0.25)"
+        sm: "0 1px 2px rgba(56, 46, 154, 0.06)",
+        md: "0 4px 14px -4px rgba(56, 46, 154, 0.12)",
+        lg: "0 10px 26px -8px rgba(56, 46, 154, 0.16)",
+        xl: "0 16px 38px -12px rgba(56, 46, 154, 0.22)"
       }
     }
   },
