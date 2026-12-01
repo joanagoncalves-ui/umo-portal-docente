@@ -1,0 +1,50 @@
+# DOCENTE 90 · Portal do Docente (UMO)
+
+Protótipo académico do programa de onboarding DOCENTE 90 para novos docentes da Universidade Mundial Online (instituição fictícia).
+
+## O que a aplicação mostra
+
+- **O Meu Percurso**: as 26 atividades do plano (P1–C7) organizadas nas 5 fases, cada uma com quando, responsável, objetivo (O1–O7), recursos e verificação. A checklist regista o estado (Por fazer, Em curso, Concluído), a data e a evidência, assinala atrasos e filtra por responsável.
+- **Dia X de 90**: a partir da data de entrada, o portal mostra o dia do percurso, a fase atual e as próximas tarefas.
+- **Registo de dificuldades**: dificuldade, ação, responsável e prazo (mentoria M4/C1).
+- **Inquérito de balanço**: Dia 1, 30, 60 e 90, escala 1–5.
+- **Backoffice RH** (com código de acesso): Painel RH com os 8 indicadores do plano, metas e estado; edição dos textos das atividades; agenda, contactos e recursos.
+
+Os dados do plano estão em `src/data/docente90.js` e os indicadores em `src/data/indicadores.js`.
+
+## Demonstração
+
+No Backoffice RH, o botão **Carregar docente de demonstração (dia 35)** preenche um percurso realista (Prof.ª Sara Almeida) para mostrar o painel com dados.
+
+## Código de acesso ao Backoffice
+
+Por omissão é `docente90`. Para o alterar, definir a variável `VITE_ADMIN_CODE` nas definições do projeto na Vercel.
+
+O código só impede o acesso pela interface. Para proteger os dados, as regras do Firestore devem limitar a escrita, por exemplo:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /umo_progress/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /umo_surveys/{id} {
+      allow create: if request.auth != null;
+    }
+    match /{col}/{id} {
+      allow read: if true;
+      allow write: if false; // conteúdos geridos apenas a partir da consola
+    }
+  }
+}
+```
+
+Com esta regra, as edições feitas no Backoffice deixam de ser gravadas na nuvem. Para a apresentação, convém decidir se preferem proteger os dados ou manter a edição ao vivo.
+
+## Desenvolvimento
+
+```
+npm install
+npm run dev
+```
