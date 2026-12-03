@@ -10,7 +10,10 @@ import {
   User,
   Package,
   ClipboardCheck,
-  Plus
+  Plus,
+  Square,
+  CheckSquare,
+  Flag
 } from "lucide-react";
 import {
   PHASES,
@@ -19,6 +22,8 @@ import {
   STATUSES,
   getPhaseForDay,
   isOverdue,
+  isConfirmacao,
+  estadoFromChecklist,
   toISODate,
   formatDatePT,
   dateForDay
@@ -111,10 +116,12 @@ export function NextActivities({ activities, progress, dia, onOpen, limit = 3 })
                 <button onClick={() => onOpen(a.id)} className="w-full text-left group">
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">{a.id}</span>
-                    <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-800">{a.titulo}</span>
+                    <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-800">
+                      {isConfirmacao(a) ? `Confirmar: ${a.titulo}` : a.titulo}
+                    </span>
                   </div>
                   <p className={`text-xs mt-0.5 ${late ? "text-red-700 font-semibold" : "text-slate-500"}`}>
-                    {late ? "Em atraso · " : ""}
+                    {late ? (isConfirmacao(a) ? "Por confirmar · " : "Em atraso · ") : ""}
                     {a.quando} · {roleLabel(a.responsaveis)}
                   </p>
                 </button>
@@ -231,9 +238,144 @@ function DificuldadesPanel({ dificuldades = [], onAdd, onToggle }) {
 }
 
 // ---------------------------------------------------------------------------
+// Checklist de confirmação (fases 1 e 2): a instituição assegura, o docente confirma
+// ---------------------------------------------------------------------------
+function ChecklistConfirmacao({ activity, registo, onSave, onAddDificuldade }) {
+  const itens = registo?.itens || {};
+  const reportados = registo?.reportados || {};
+
+  const guardar = (novosItens, novosReportados = reportados) => {
+    const estado = estadoFromChecklist(activity, novosItens);
+    onSave(activity.id, {
+      ...(registo || {}),
+      estado,
+      data: estado === "concluido" ? registo?.data || toISODate(new Date()) : "",
+      evidencia: estado === "concluido" ? "Confirmado pelo docente" : "",
+      itens: novosItens,
+      reportados: novosReportados
+    });
+  };
+
+  const reportar = (i, item) => {
+    onAddDificuldade?.({
+      id: `dif-${Date.now()}`,
+      texto: `Em falta (${activity.id}): ${item}`,
+      acao: "",
+      responsavel: activity.responsaveis[0],
+      prazo: "",
+      estado: "aberta",
+      criadaEm: toISODate(new Date())
+    });
+    guardar(itens, { ...reportados, [i]: true });
+  };
+
+  return (
+    <ul className="space-y-1.5">
+      {activity.checklist.map((item, i) => {
+        const ok = Boolean(itens[i]);
+        return (
+          <li key={i} className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              role="checkbox"
+              aria-checked={ok}
+              onClick={() => guardar({ ...itens, [i]: !ok })}
+              className="flex items-start gap-2.5 text-left group"
+            >
+              {ok ? (
+                <CheckSquare className="w-5 h-5 text-teal-600 shrink-0" />
+              ) : (
+                <Square className="w-5 h-5 text-slate-300 group-hover:text-blue-500 shrink-0" />
+              )}
+              <span className={`text-sm ${ok ? "text-slate-500" : "text-slate-800"}`}>{item}</span>
+            </button>
+            {!ok &&
+              (reportados[i] ? (
+                <span className="shrink-0 text-[11px] font-semibold text-amber-700">Reportado</span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => reportar(i, item)}
+                  className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-red-700"
+                  title={`Avisar ${roleLabel(activity.responsaveis)} de que isto está em falta`}
+                >
+                  <Flag className="w-3 h-3" /> Em falta
+                </button>
+              ))}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Vista de detalhe de uma atividade
 // ---------------------------------------------------------------------------
-function ActivityDetail({ activity, registo, dataEntrada, dia, onBack, onSave }) {
+function ActivityDetail({ activity, registo, dataEntrada, dia, onBack, onSave, onAddDificuldade }) {
+  if (isConfirmacao(activity)) {
+    return (
+      <ConfirmDetail
+        activity={activity}
+        registo={registo}
+        dataEntrada={dataEntrada}
+        onBack={onBack}
+        onSave={onSave}
+        onAddDificuldade={onAddDificuldade}
+      />
+    );
+  }
+  return <TaskDetail activity={activity} registo={registo} dataEntrada={dataEntrada} dia={dia} onBack={onBack} onSave={onSave} />;
+}
+
+function ConfirmDetail({ activity, registo, dataEntrada, onBack, onSave, onAddDificuldade }) {
+  const prazo = dateForDay(dataEntrada, activity.diaFim);
+  return (
+    <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
+      <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-slate-100">
+        <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-bold text-xs">{activity.id}</span>
+        <span className="px-3 py-1 rounded-full bg-teal-50 text-teal-700 font-semibold text-xs">
+          Fase {activity.fase} · {PHASES.find((p) => p.id === activity.fase)?.verbo} · checklist
+        </span>
+      </div>
+      <h2 className="text-2xl font-bold text-slate-900 mt-5">{activity.titulo}</h2>
+      {activity.descricao && <p className="text-sm text-slate-600 mt-2 leading-relaxed">{activity.descricao}</p>}
+      <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="flex gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <Clock className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Quando</p>
+            <p className="text-sm text-slate-800">{activity.quando}{prazo ? ` · até ${formatDatePT(prazo)}` : ""}</p>
+          </div>
+        </div>
+        <div className="flex gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <User className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Quem trata disto</p>
+            <p className="text-sm text-slate-800">{roleLabel(activity.responsaveis)}</p>
+          </div>
+        </div>
+      </div>
+      <div className="mt-6 p-5 rounded-2xl border border-blue-100 bg-blue-50/40">
+        <h3 className="font-bold text-slate-900 text-sm">Confirma que tens tudo</h3>
+        <p className="text-xs text-slate-500 mb-3">
+          Não tens de fazer nada nesta etapa. Marca o que já recebeste. Se faltar alguma coisa, carrega em "Em falta" para avisar quem é responsável.
+        </p>
+        <ChecklistConfirmacao activity={activity} registo={registo} onSave={onSave} onAddDificuldade={onAddDificuldade} />
+      </div>
+      <div className="mt-6 pt-5 border-t border-slate-100">
+        <button
+          onClick={onBack}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
+        >
+          <ArrowLeft className="w-4 h-4" /> Voltar
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function TaskDetail({ activity, registo, dataEntrada, dia, onBack, onSave }) {
   const [estado, setEstado] = useState(registo?.estado || "por_fazer");
   const [data, setData] = useState(registo?.data || "");
   const [evidencia, setEvidencia] = useState(registo?.evidencia || "");
@@ -380,9 +522,10 @@ export default function Percurso({
         dataEntrada={progress.dataEntrada}
         dia={dia}
         onBack={() => onSelect(null)}
+        onAddDificuldade={onAddDificuldade}
         onSave={(id, reg) => {
           onSaveActivity(id, reg);
-          onSelect(null);
+          if (!isConfirmacao(selected)) onSelect(null);
         }}
       />
     );
@@ -402,7 +545,7 @@ export default function Percurso({
         <div>
           <h2 className="text-2xl font-bold text-slate-900">O Meu Percurso DOCENTE 90</h2>
           <p className="text-sm text-slate-500 mt-1">
-            26 atividades em 5 fases, da pré-entrada ao dia 90. Abre cada atividade para ver o responsável, o objetivo e como é verificada.
+            26 atividades em 5 fases, da pré-entrada ao dia 90. Nas fases 1 e 2 a UMO prepara tudo e tu só confirmas, numa checklist, que recebeste o que está previsto. A partir da fase 3 registas as tuas atividades.
           </p>
         </div>
         <div className="text-right shrink-0">
@@ -482,6 +625,9 @@ export default function Percurso({
                   <h3 className="font-bold text-slate-900 text-lg">
                     {fase.nome} — {fase.verbo}
                   </h3>
+                  {fase.confirmacao && (
+                    <p className="text-xs text-slate-500 mt-0.5">Checklist · a UMO trata de tudo, tu confirmas que recebeste</p>
+                  )}
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <span className="text-xs font-semibold text-slate-600">
@@ -491,7 +637,47 @@ export default function Percurso({
                 </div>
               </button>
 
-              {aberta && (
+              {aberta && fase.confirmacao && (
+                <ul className="border-t border-slate-100 divide-y divide-slate-100">
+                  {lista.map((a) => {
+                    const estado = estadoDe(a.id);
+                    const late = isOverdue(a, estado, dia);
+                    return (
+                      <li key={a.id} className="p-4 sm:px-5">
+                        <div className="flex items-start justify-between gap-3 mb-2.5">
+                          <button onClick={() => onSelect(a.id)} className="text-left group">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">{a.id}</span>
+                              <span className="font-semibold text-sm text-slate-900 group-hover:text-blue-800">{a.titulo}</span>
+                            </div>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              {a.quando} · tratado por {roleLabel(a.responsaveis)}
+                            </p>
+                          </button>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {late && (
+                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-800">Por confirmar</span>
+                            )}
+                            {estado === "concluido" && (
+                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">Tudo recebido</span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="pl-1">
+                          <ChecklistConfirmacao
+                            activity={a}
+                            registo={progress.atividades?.[a.id]}
+                            onSave={onSaveActivity}
+                            onAddDificuldade={onAddDificuldade}
+                          />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              {aberta && !fase.confirmacao && (
                 <ul className="border-t border-slate-100 divide-y divide-slate-100">
                   {lista.map((a) => {
                     const estado = estadoDe(a.id);

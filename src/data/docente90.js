@@ -28,9 +28,11 @@ export const ROLES = {
 };
 
 // As cinco fases. Os dias contam a partir da data de entrada (dia 1 = primeiro dia).
+// Nas fases com confirmacao: true, as atividades são asseguradas pela instituição:
+// o docente não as executa, apenas confirma na checklist que recebeu tudo o que está previsto.
 export const PHASES = [
-  { id: 1, nome: "Pré-entrada", verbo: "Preparar", periodo: "Antes do dia 1", diaInicio: -30, diaFim: 0 },
-  { id: 2, nome: "Primeiro dia", verbo: "Acolher", periodo: "Dia 1", diaInicio: 1, diaFim: 1 },
+  { id: 1, nome: "Pré-entrada", verbo: "Preparar", periodo: "Antes do dia 1", diaInicio: -30, diaFim: 0, confirmacao: true },
+  { id: 2, nome: "Primeiro dia", verbo: "Acolher", periodo: "Dia 1", diaInicio: 1, diaFim: 1, confirmacao: true },
   { id: 3, nome: "Primeira semana", verbo: "Capacitar", periodo: "Dias 2–7", diaInicio: 2, diaFim: 7 },
   { id: 4, nome: "Primeiro mês", verbo: "Acompanhar", periodo: "Dias 8–30", diaInicio: 8, diaFim: 30 },
   { id: 5, nome: "Segundo e terceiro meses", verbo: "Consolidar e avaliar", periodo: "Dias 31–90", diaInicio: 31, diaFim: 90 }
@@ -47,6 +49,12 @@ export const ACTIVITIES = [
     responsaveis: ["RH"], objetivos: ["O2", "O7"],
     recursos: "Modelo de e-mail; calendário",
     verificacao: "Envio confirmado; contacto identificado.",
+    checklist: [
+      "Recebi o e-mail de boas-vindas",
+      "Tenho a agenda do primeiro dia",
+      "Recebi as credenciais temporárias",
+      "Tenho o contacto do mentor"
+    ],
     descricao: "O RH envia o e-mail de boas-vindas com a agenda do primeiro dia, as credenciais temporárias e o contacto do mentor."
   },
   {
@@ -56,6 +64,12 @@ export const ACTIVITIES = [
     responsaveis: ["RH", "COORD"], objetivos: ["O1", "O7"],
     recursos: "Manual de acolhimento, vídeo institucional, FAQ, guia de contactos",
     verificacao: "Materiais acessíveis; dúvidas registadas.",
+    checklist: [
+      "Tenho acesso ao manual de acolhimento",
+      "Tenho acesso ao vídeo institucional",
+      "Tenho acesso às perguntas frequentes (FAQ)",
+      "Tenho o guia de contactos"
+    ],
     descricao: "O docente consulta, de forma facultativa, o manual, o vídeo da Reitoria, as perguntas frequentes e o guia de contactos neste portal."
   },
   {
@@ -65,6 +79,12 @@ export const ACTIVITIES = [
     responsaveis: ["TEC"], objetivos: ["O4"],
     recursos: "LMS, e-mail institucional, videoconferência",
     verificacao: "Contas provisionadas; teste agendado para o dia 1.",
+    checklist: [
+      "O meu e-mail institucional está criado",
+      "Tenho acesso ao LMS",
+      "Tenho acesso à videoconferência",
+      "A sala-modelo da unidade curricular está disponível"
+    ],
     descricao: "O apoio técnico cria o e-mail institucional, o acesso ao LMS e à videoconferência e uma sala-modelo da unidade curricular para treino."
   },
   {
@@ -74,6 +94,11 @@ export const ACTIVITIES = [
     responsaveis: ["COORD"], objetivos: ["O2", "O3", "O6"],
     recursos: "Agenda; questionário de perfil",
     verificacao: "Mentor, perfil e horário definidos.",
+    checklist: [
+      "Foi-me atribuído um mentor",
+      "Recebi o questionário de perfil",
+      "Tenho o horário das reuniões com o mentor"
+    ],
     descricao: "A coordenação designa um docente experiente como mentor e envia o questionário de perfil (experiência no ensino online, confiança no LMS de 1 a 5, áreas de apoio)."
   },
 
@@ -85,6 +110,12 @@ export const ACTIVITIES = [
     responsaveis: ["RH", "TEC"], objetivos: ["O4"],
     recursos: "Sala virtual; contas",
     verificacao: "Acessos testados; incidentes encaminhados.",
+    checklist: [
+      "Áudio e vídeo testados",
+      "Consigo entrar no e-mail institucional",
+      "Consigo entrar no LMS",
+      "As falhas detetadas foram encaminhadas (ou não houve falhas)"
+    ],
     descricao: "Verificação de áudio, vídeo, e-mail e LMS. Qualquer falha é registada e encaminhada para o apoio técnico."
   },
   {
@@ -94,6 +125,10 @@ export const ACTIVITIES = [
     responsaveis: ["DIR", "RH"], objetivos: ["O7"],
     recursos: "Apresentação; vídeo institucional",
     verificacao: "Participação e questões registadas.",
+    checklist: [
+      "Participei no acolhimento institucional",
+      "Conheço a missão, os valores e o modelo pedagógico da UMO"
+    ],
     descricao: "Missão, valores e modelo pedagógico online da UMO, apresentados pela Direção."
   },
   {
@@ -103,6 +138,11 @@ export const ACTIVITIES = [
     responsaveis: ["COORD", "MENTOR"], objetivos: ["O3"],
     recursos: "Sala virtual; contactos",
     verificacao: "Apresentações e contactos confirmados.",
+    checklist: [
+      "Conheci a equipa docente",
+      "Conheci o coordenador de curso",
+      "Tenho os contactos da equipa e do mentor"
+    ],
     descricao: "Apresentação da equipa docente e do coordenador de curso, com dinâmica quebra-gelo."
   },
   {
@@ -112,6 +152,11 @@ export const ACTIVITIES = [
     responsaveis: ["TEC"], objetivos: ["O4"],
     recursos: "LMS e sala-modelo",
     verificacao: "Docente entra e localiza os recursos.",
+    checklist: [
+      "Sei onde estão os recursos no LMS",
+      "Sei usar o e-mail, o calendário e a videoconferência",
+      "Tenho acesso à sala-modelo"
+    ],
     descricao: "Visita guiada ao LMS, e-mail, calendário, videoconferência e sala-modelo."
   },
   {
@@ -121,6 +166,11 @@ export const ACTIVITIES = [
     responsaveis: ["COORD", "SEC"], objetivos: ["O1", "O2"],
     recursos: "Calendário académico; regulamentos",
     verificacao: "Confirmação de responsabilidades e dúvidas.",
+    checklist: [
+      "Tenho o calendário académico",
+      "Sei como registar sumários e lançar a avaliação",
+      "Tenho os regulamentos e sei como encaminhar os estudantes"
+    ],
     descricao: "Calendário académico, sumários, avaliação, regulamentos e apoio ao estudante."
   },
   {
@@ -130,6 +180,11 @@ export const ACTIVITIES = [
     responsaveis: ["MENTOR", "RH"], objetivos: ["O3", "O6"],
     recursos: "Plano de 30 dias; inquérito",
     verificacao: "Plano acordado; respostas registadas.",
+    checklist: [
+      "Reuni com o mentor",
+      "Tenho o plano dos primeiros 30 dias",
+      "Respondi ao mini-inquérito do dia 1"
+    ],
     descricao: "Expectativas e plano dos primeiros 30 dias com o mentor, seguido do mini-inquérito de balanço do dia."
   },
 
@@ -350,6 +405,19 @@ export function formatDatePT(d) {
   return new Date(d).toLocaleDateString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
+// Fases de confirmação: o estado da atividade resulta dos itens confirmados pelo docente
+export function isConfirmacao(activity) {
+  const fase = PHASES.find((p) => p.id === activity.fase);
+  return Boolean(fase?.confirmacao && activity.checklist?.length);
+}
+
+export function estadoFromChecklist(activity, itens = {}) {
+  const total = activity.checklist?.length || 0;
+  const n = (activity.checklist || []).filter((_, i) => itens[i]).length;
+  if (total && n === total) return "concluido";
+  return n > 0 ? "em_curso" : "por_fazer";
+}
+
 export function isOverdue(activity, estado, dia) {
   if (dia === null || dia === undefined) return false;
   return estado !== "concluido" && activity.diaFim < dia;
@@ -366,7 +434,9 @@ export function buildDemoProgress() {
   ACTIVITIES.forEach((a) => {
     const d = dateForDay(dataEntrada, Math.max(a.diaFim, -14));
     if (done.includes(a.id)) {
-      atividades[a.id] = { estado: "concluido", data: toISODate(d), evidencia: a.verificacao };
+      atividades[a.id] = isConfirmacao(a)
+        ? { estado: "concluido", data: toISODate(d), evidencia: "Confirmado pelo docente", itens: Object.fromEntries(a.checklist.map((_, i) => [i, true])) }
+        : { estado: "concluido", data: toISODate(d), evidencia: a.verificacao };
     }
   });
   atividades.C1 = { estado: "em_curso", data: "", evidencia: "1.ª sessão quinzenal realizada." };
