@@ -8,9 +8,20 @@ Protótipo académico do programa de onboarding DOCENTE 90 para novos docentes d
 - **Dia X de 90**: a partir da data de entrada, o portal mostra o dia do percurso, a fase atual e as próximas tarefas.
 - **Registo de dificuldades**: dificuldade, ação, responsável e prazo (mentoria M4/C1).
 - **Inquérito de balanço**: Dia 1, 30, 60 e 90, escala 1–5.
+- **Conhecer a UMO**: missão, visão e valores, modelo pedagógico, quem é quem, funções do docente, políticas obrigatórias (RGPD, ética, propriedade intelectual, segurança informática), Passaporte Digital e perguntas frequentes.
+- **Sobre o projeto** (rodapé e ecrã inicial): enquadramento nos 4 C de Bauer, construção do plano, referências e identificação do trabalho.
+- **Recursos**: documentos ilustrativos alojados no próprio portal, em `public/recursos/`.
 - **Backoffice RH** (com código de acesso): Painel RH com os 8 indicadores do plano, metas e estado; edição dos textos das atividades; agenda, contactos e recursos.
 
-Os dados do plano estão em `src/data/docente90.js` e os indicadores em `src/data/indicadores.js`.
+Os dados do plano estão em `src/data/docente90.js`, os indicadores em `src/data/indicadores.js` e os conteúdos institucionais, as perguntas frequentes e a fundamentação em `src/data/conteudos.js`.
+
+## Identificação do grupo
+
+Preencher `PROJECT_INFO` em `src/data/conteudos.js` (UC, curso, docente, ano letivo, elementos do grupo). Enquanto estiver vazio, o bloco não aparece na página "Sobre o projeto".
+
+## Repor os dados padrão
+
+A agenda, os contactos e os recursos ficam gravados no Firestore. Depois de alterar os dados iniciais no código, entrar no Backoffice RH e carregar em **Repor Dados Padrão**. Isto substitui a agenda, os contactos, os recursos e os textos das atividades editados no Backoffice pela versão do código, e apaga registos antigos. O vídeo de boas-vindas mantém-se.
 
 ## Demonstração
 

@@ -32,7 +32,10 @@ import {
   LogOut,
   Check,
   BarChart3,
-  Lock
+  Lock,
+  Info,
+  HelpCircle,
+  Landmark
 } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously, onAuthStateChanged } from 'firebase/auth';
@@ -45,7 +48,8 @@ import {
   updateDoc,
   deleteDoc,
   onSnapshot,
-  writeBatch
+  writeBatch,
+  getDocs
 } from 'firebase/firestore';
 import Percurso, { JourneyBar, NextActivities } from './components/Percurso';
 import PainelRH from './components/PainelRH';
@@ -58,6 +62,8 @@ import {
   buildDemoProgress,
   emptyProgress
 } from './data/docente90';
+import ConhecerUMO, { SobreProjeto } from './components/Conhecer';
+import { FAQ } from './data/conteudos';
 
 // Código simples de acesso ao Backoffice (protótipo). Pode ser alterado na Vercel
 // com a variável de ambiente VITE_ADMIN_CODE. A proteção real dos dados deve ser
@@ -141,7 +147,7 @@ const INITIAL_AGENDA = [
     order: 6,
     hora: "12:45",
     duracao: "75 min",
-    acao: "Pausa de almoço, com “café virtual” opcional com o buddy",
+    acao: "Pausa de almoço, com “café virtual” opcional com colegas da equipa",
     tipo: "Intervalo"
   },
   {
@@ -149,7 +155,7 @@ const INITIAL_AGENDA = [
     order: 7,
     hora: "14:00",
     duracao: "60 min",
-    acao: "Processos essenciais: calendário académico, sumários, avaliação, regulamentos, apoio ao estudante",
+    acao: "Funções e distribuição de serviço, calendário académico, sumários, avaliação, regulamentos e políticas obrigatórias (RGPD, ética, propriedade intelectual, segurança)",
     tipo: "Formação"
   },
   {
@@ -173,12 +179,19 @@ const INITIAL_AGENDA = [
     order: 10,
     hora: "16:30",
     duracao: "30 min",
-    acao: "Balanço do dia, mini-inquérito de 3 perguntas e preview do dia 2",
+    acao: "Balanço do dia com o RH, inquérito de balanço (4 perguntas) e antevisão do dia 2",
     tipo: "Encerramento"
   }
 ];
 
 const INITIAL_CONTACTS = [
+  {
+    id: "ct-0",
+    nome: "Inês Carvalho",
+    cargo: "Recursos Humanos",
+    email: "ines.carvalho@umo.exemplo",
+    area: "Contrato e documentação, políticas institucionais e acompanhamento do onboarding até ao dia 90"
+  },
   {
     id: "ct-1",
     nome: "Ana Ferreira",
@@ -191,7 +204,7 @@ const INITIAL_CONTACTS = [
     nome: "Rui Martins",
     cargo: "Mentor Docente",
     email: "rui.martins@umo.exemplo",
-    area: "Acompanhamento pedagógico e integração até ao dia 90"
+    area: "Acompanhamento pedagógico e integração até ao dia 90: semanal no 1.º mês, quinzenal no 2.º e a pedido no 3.º"
   },
   {
     id: "ct-3",
@@ -229,42 +242,70 @@ const INITIAL_RESOURCES = [
     titulo: "Guia rápido do docente",
     categoria: "Onboarding",
     descricao: "Resumo prático com os passos essenciais da primeira semana na UMO.",
-    link: "https://umo.exemplo/recursos/guia-rapido-docente"
+    link: "/recursos/guia-rapido-docente.html"
   },
   {
     id: "res-2",
     titulo: "Ferramentas de ensino digital",
     categoria: "Tecnologia",
     descricao: "Catálogo de ferramentas interativas, quadros colaborativos e gravação de aulas.",
-    link: "https://umo.exemplo/recursos/ferramentas-ensino-digital"
+    link: "/recursos/ferramentas-ensino-digital.html"
   },
   {
     id: "res-3",
     titulo: "Biblioteca e bases de dados",
     categoria: "Investigação",
     descricao: "Acesso remoto a revistas científicas, e-books e normas de citação.",
-    link: "https://umo.exemplo/recursos/biblioteca-digital"
+    link: "/recursos/biblioteca-digital.html"
   },
   {
     id: "res-4",
     titulo: "Modelo de unidade curricular",
     categoria: "Pedagogia",
     descricao: "Template estruturado para organizar conteúdos, atividades e avaliação no LMS.",
-    link: "https://umo.exemplo/recursos/modelo-uc"
+    link: "/recursos/modelo-uc.html"
   },
   {
     id: "res-5",
     titulo: "Regulamento académico",
     categoria: "Normativos",
     descricao: "Regras oficiais de avaliação, assiduidade, épocas de exame e ética académica.",
-    link: "https://umo.exemplo/recursos/regulamento-academico"
+    link: "/recursos/regulamento-academico.html"
   },
   {
     id: "res-6",
     titulo: "Manual do Portal Académico",
     categoria: "Sistemas",
     descricao: "Instruções passo a passo para sumários, horários e lançamento de notas.",
-    link: "https://umo.exemplo/recursos/manual-portal-academico"
+    link: "/recursos/manual-portal-academico.html"
+  },
+  {
+    id: "res-7",
+    titulo: "Políticas institucionais",
+    categoria: "Normativos",
+    descricao: "Proteção de dados (RGPD), código de ética e conduta, propriedade intelectual dos materiais e segurança informática.",
+    link: "/recursos/politicas-institucionais.html"
+  },
+  {
+    id: "res-8",
+    titulo: "Calendário académico",
+    categoria: "Normativos",
+    descricao: "Semestres, épocas de avaliação, prazos de lançamento de notas e pausas letivas.",
+    link: "/recursos/calendario-academico.html"
+  },
+  {
+    id: "res-9",
+    titulo: "Manual de acolhimento",
+    categoria: "Onboarding",
+    descricao: "Apresentação da UMO, do programa DOCENTE 90 e das primeiras semanas do novo docente.",
+    link: "/recursos/manual-acolhimento.html"
+  },
+  {
+    id: "res-10",
+    titulo: "Guia de acessibilidade digital",
+    categoria: "Pedagogia",
+    descricao: "Como criar vídeos, documentos e atividades acessíveis a todos os estudantes.",
+    link: "/recursos/acessibilidade-digital.html"
   }
 ];
 
@@ -382,36 +423,9 @@ function SmartVideoPlayer({ url, title = "Vídeo de Boas-Vindas UMO" }) {
 // ============================================================================
 function getTeacherBuddyReply(question) {
   const q = question.toLowerCase();
-
-  if (q.includes("plataforma") || q.includes("acesso") || q.includes("login") || q.includes("lms") || q.includes("portal")) {
-    return "O acesso ao LMS e ao Portal Académico é feito com o teu e-mail institucional (@umo.exemplo) e a palavra-passe enviada no e-mail de boas-vindas. Se precisares de repor credenciais, contacta o João Lopes (joao.lopes@umo.exemplo).";
-  }
-  if (q.includes("assiduidade") || q.includes("sumário") || q.includes("sumario") || q.includes("presença")) {
-    return "Os sumários e o registo de assiduidade das sessões síncronas devem ser submetidos no Portal Académico até 48 horas após cada aula, selecionando a unidade curricular e a turma respetiva.";
-  }
-  if (q.includes("horário") || q.includes("horario") || q.includes("aula")) {
-    return "Os horários letivos são publicados pela Coordenação de Curso; o programa do primeiro dia está no separador 'Agenda' deste portal. Qualquer pedido de ajuste deve ser articulado previamente com a Coordenação de Curso (Ana Ferreira).";
-  }
-  if (q.includes("nota") || q.includes("classifica") || q.includes("avalia") || q.includes("pauta")) {
-    return "O lançamento de classificações realiza-se no Portal Académico na área 'Pautas e Avaliações'. Os prazos oficiais constam no Calendário Académico disponível nos Recursos.";
-  }
-  if (q.includes("calendário") || q.includes("calendario") || q.includes("feriado") || q.includes("semestre")) {
-    return "O Calendário Académico da UMO está disponível na biblioteca de 'Recursos' e detalha o início e fim de semestres, períodos de avaliação e pausas letivas.";
-  }
-  if (q.includes("técnico") || q.includes("tecnico") || q.includes("erro") || q.includes("câmara") || q.includes("microfone") || q.includes("teams")) {
-    return "Para suporte técnico imediato (LMS, Microsoft Teams, áudio ou vídeo), contacta o João Lopes do Apoio Tecnológico através do e-mail joao.lopes@umo.exemplo.";
-  }
-  if (q.includes("regulamento") || q.includes("norma") || q.includes("regra")) {
-    return "O Regulamento Académico da UMO encontra-se na secção 'Recursos' desta plataforma, onde podes pesquisar diretamente por palavra-chave.";
-  }
-  if (q.includes("contacto") || q.includes("mentor") || q.includes("coordenador") || q.includes("rui") || q.includes("ana")) {
-    return "Todos os contactos principais estão na secção 'Comunidade': Ana Ferreira (Coordenação), Rui Martins (Teu Mentor), Carla Sousa (Serviços Académicos), João Lopes (TI), Marta Reis (Biblioteca) e Tiago Silva (Qualidade).";
-  }
-  if (q.includes("início") || q.includes("inicio") || q.includes("começar") || q.includes("primeiro")) {
-    return "Para iniciares a tua atividade docente: 1) Valida o acesso ao e-mail e LMS; 2) Segue as atividades da fase atual em 'O Meu Percurso'; 3) Participa na sessão de acolhimento da 'Agenda'; 4) Reúne com o teu mentor Rui Martins.";
-  }
-
-  return "Ainda não tenho uma resposta automática detalhada para essa questão específica, mas o teu pedido pode ser encaminhado diretamente para a equipa de apoio ao docente ou para o teu mentor Rui Martins (rui.martins@umo.exemplo) para acompanhamento personalizado.";
+  const item = FAQ.find((f) => f.palavras.some((p) => q.includes(p)));
+  if (item) return item.resposta;
+  return "Ainda não tenho uma resposta automática para essa questão. Consulta as perguntas frequentes em \"Conhecer a UMO\" ou fala com o teu mentor, Rui Martins (rui.martins@umo.exemplo). Para questões de contrato ou políticas, contacta o RH (ines.carvalho@umo.exemplo).";
 }
 
 // ============================================================================
@@ -454,7 +468,7 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState([
     {
       sender: "buddy",
-      text: "Olá! Sou o assistente automático do DOCENTE 90. Respondo a perguntas frequentes sobre acessos, sumários, avaliações, horários ou contactos. Para tudo o resto, fala com o teu mentor. Em que posso ajudar?"
+      text: "Olá! Sou o assistente automático do DOCENTE 90. Respondo a perguntas frequentes sobre acessos, sumários, avaliações, políticas (RGPD, ética), mentoria ou contactos. Para tudo o resto, fala com o teu mentor. Em que posso ajudar?"
     }
   ]);
 
@@ -684,16 +698,34 @@ export default function App() {
       return;
     }
 
+    if (
+      !window.confirm(
+        "Repor a agenda, os contactos, os recursos e os textos das atividades com a versão do plano? As edições feitas no Backoffice são substituídas. O vídeo de boas-vindas mantém-se."
+      )
+    )
+      return;
+
     try {
       const batch = writeBatch(db);
-      batch.set(doc(db, "umo_settings", "general"), { welcomeVideoUrl: DEFAULT_VIDEO_URL });
+      // Remove registos antigos que já não fazem parte dos dados padrão
+      const limpar = async (col, ids) => {
+        const snap = await getDocs(collection(db, col));
+        snap.docs.forEach((d) => {
+          if (!ids.includes(d.id)) batch.delete(d.ref);
+        });
+      };
+      await limpar("umo_agenda", INITIAL_AGENDA.map((a) => a.id));
+      await limpar("umo_contacts", INITIAL_CONTACTS.map((c) => c.id));
+      await limpar("umo_resources", INITIAL_RESOURCES.map((r) => r.id));
+      await limpar("docente90_atividades", []);
 
       INITIAL_AGENDA.forEach((a) => batch.set(doc(db, "umo_agenda", a.id), a));
       INITIAL_CONTACTS.forEach((c) => batch.set(doc(db, "umo_contacts", c.id), c));
       INITIAL_RESOURCES.forEach((r) => batch.set(doc(db, "umo_resources", r.id), r));
 
       await batch.commit();
-      showNotify("Dados iniciais da UMO gravados. As atividades DOCENTE 90 vêm do plano e só os textos editados ficam guardados.");
+      setActivities(ACTIVITIES);
+      showNotify("Dados padrão repostos: agenda, contactos, recursos e textos das atividades seguem o plano.");
     } catch (err) {
       console.error(err);
       showNotify("Erro ao gravar dados no Firebase. Verifica as regras do Firestore.");
@@ -902,6 +934,16 @@ export default function App() {
               DOCENTE 90: programa de onboarding de novos docentes, da pré-entrada ao dia 90.
             </p>
             <p className="text-[11px] text-slate-400 mt-2">Protótipo académico · instituição e dados fictícios</p>
+            <button
+              onClick={() => {
+                setRole("docente");
+                setActiveTab("sobre");
+                setSelectedTaskId(null);
+              }}
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900"
+            >
+              <Info className="w-3.5 h-3.5" /> Sobre o projeto DOCENTE 90
+            </button>
 
             {!isFirebaseConfigured && (
               <div className="mt-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs max-w-xl mx-auto">
@@ -1066,7 +1108,7 @@ export default function App() {
               className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition"
             >
               <Database className="w-4 h-4" />
-              Inicializar Dados Padrão
+              Repor Dados Padrão
             </button>
             <button
               onClick={() => setRole("docente")}
@@ -1534,20 +1576,21 @@ export default function App() {
                 UMO
               </div>
               <div>
-                <span className="font-bold text-base tracking-tight block leading-none">
-                  DOCENTE 90 · Portal do Docente
+                <span className="font-bold text-base tracking-tight block leading-none whitespace-nowrap">
+                  DOCENTE 90<span className="md:hidden xl:inline"> · Portal do Docente</span>
                 </span>
-                <span className="text-[11px] text-slate-500">Universidade Mundial Online</span>
+                <span className="text-[11px] text-slate-500 whitespace-nowrap">Universidade Mundial Online</span>
               </div>
             </button>
           </div>
 
           {/* Navegação Principal */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-full">
+          <nav className="hidden md:flex items-center gap-0.5 bg-slate-100 p-1 rounded-full">
             {[
               { id: "inicio", label: "Início", icon: Home },
               { id: "percurso", label: "O Meu Percurso", icon: CheckSquare },
               { id: "agenda", label: "Agenda", icon: Calendar },
+              { id: "conhecer", label: "Conhecer a UMO", icon: Landmark },
               { id: "comunidade", label: "Comunidade", icon: Users },
               { id: "recursos", label: "Recursos", icon: BookOpen }
             ].map((tab) => {
@@ -1560,13 +1603,13 @@ export default function App() {
                     setActiveTab(tab.id);
                     setSelectedTaskId(null);
                   }}
-                  className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition ${
                     isActive
                       ? "umo-cta text-white font-semibold"
                       : "text-slate-600 hover:bg-white hover:text-slate-900"
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4 hidden xl:block" />
                   {tab.label}
                 </button>
               );
@@ -1577,7 +1620,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setBuddyOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full umo-cta text-white font-semibold text-xs transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full umo-cta text-white font-semibold text-xs whitespace-nowrap transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Assistente
@@ -1585,9 +1628,9 @@ export default function App() {
             <button
               onClick={() => setRole("select")}
               className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
-              title="Mudar de perfil"
+              title="Voltar ao ecrã de escolha entre Portal do Docente e Backoffice RH"
             >
-              Perfis
+              Mudar de perfil
             </button>
           </div>
         </div>
@@ -1598,6 +1641,7 @@ export default function App() {
             { id: "inicio", label: "Início" },
             { id: "percurso", label: "O Meu Percurso" },
             { id: "agenda", label: "Agenda" },
+            { id: "conhecer", label: "Conhecer a UMO" },
             { id: "comunidade", label: "Comunidade" },
             { id: "recursos", label: "Recursos" }
           ].map((tab) => (
@@ -1619,7 +1663,7 @@ export default function App() {
       </header>
 
       {/* Conteúdo Principal */}
-      <main className="flex-1">
+      <main className="flex-1 pb-20 sm:pb-0">
         {/* ================================================================
             SECÇÃO 1: INÍCIO (HERO TABLET DESIGN + VÍDEO DE BOAS-VINDAS)
            ================================================================ */}
@@ -1934,6 +1978,24 @@ export default function App() {
         )}
 
         {/* ================================================================
+            SECÇÃO: CONHECER A UMO (CULTURA, FUNÇÕES, POLÍTICAS, PASSAPORTE, FAQ)
+           ================================================================ */}
+        {activeTab === "conhecer" && (
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+            <ConhecerUMO onOpenResources={() => setActiveTab("recursos")} />
+          </div>
+        )}
+
+        {/* ================================================================
+            SECÇÃO: SOBRE O PROJETO DOCENTE 90 (FUNDAMENTAÇÃO DO TRABALHO)
+           ================================================================ */}
+        {activeTab === "sobre" && (
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+            <SobreProjeto />
+          </div>
+        )}
+
+        {/* ================================================================
             SECÇÃO 4: COMUNIDADE & CONTACTOS
            ================================================================ */}
         {activeTab === "comunidade" && (
@@ -1945,14 +2007,10 @@ export default function App() {
                   Equipa de coordenação, mentoria e serviços de apoio ao corpo docente.
                 </p>
               </div>
-              <a
-                href="https://teams.microsoft.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition shrink-0"
-              >
-                Comunidade no Microsoft Teams <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              <div className="shrink-0 px-4 py-2.5 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-800 text-xs max-w-xs">
+                <p className="font-semibold">Equipa “Comunidade DOCENTE 90” no Microsoft Teams</p>
+                <p className="text-indigo-700/80 mt-0.5">O convite chega ao e-mail institucional no dia 1 (D3). Espaço ilustrativo neste protótipo.</p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -2041,7 +2099,17 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 px-4 text-center text-[11px] text-slate-500">
-        Protótipo académico do programa DOCENTE 90 · Universidade Mundial Online (instituição fictícia) · nomes, contactos e documentos fictícios.
+        Protótipo académico do programa DOCENTE 90 · Universidade Mundial Online (instituição fictícia) · nomes, contactos e documentos fictícios ·{" "}
+        <button
+          onClick={() => {
+            setActiveTab("sobre");
+            setSelectedTaskId(null);
+            window.scrollTo(0, 0);
+          }}
+          className="font-semibold text-blue-700 hover:text-blue-900 underline"
+        >
+          Sobre o projeto
+        </button>
       </footer>
 
       {/* ====================================================================
@@ -2050,7 +2118,8 @@ export default function App() {
       {!buddyOpen && (
         <button
           onClick={() => setBuddyOpen(true)}
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full umo-cta text-white font-semibold text-sm hover:scale-105 transition-transform"
+          className="sm:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full umo-cta text-white font-semibold text-sm hover:scale-105 transition-transform"
+          aria-label="Abrir o assistente"
         >
           <MessageSquare className="w-5 h-5" />
           <span>Assistente</span>
@@ -2069,7 +2138,7 @@ export default function App() {
                 <p className="text-[11px] text-blue-100 mt-0.5">Respostas automáticas · para o resto, fala com o mentor</p>
               </div>
             </div>
-            <button onClick={() => setBuddyOpen(false)} className="p-1 rounded-lg hover:bg-white/15">
+            <button onClick={() => setBuddyOpen(false)} className="p-1 rounded-lg hover:bg-white/15" aria-label="Fechar o assistente">
               <X className="w-5 h-5" />
             </button>
           </div>

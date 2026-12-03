@@ -44,48 +44,51 @@ export const ACTIVITIES = [
   // ---------------- FASE I — PRÉ-ENTRADA ----------------
   {
     id: "P1", fase: 1, order: 1,
-    titulo: "E-mail de boas-vindas e agenda",
+    titulo: "Formalização contratual, e-mail de boas-vindas e agenda",
     quando: "Após confirmação da contratação", diaInicio: -14, diaFim: -14,
-    responsaveis: ["RH"], objetivos: ["O2", "O7"],
-    recursos: "Modelo de e-mail; calendário",
-    verificacao: "Envio confirmado; contacto identificado.",
+    responsaveis: ["RH"], objetivos: ["O1", "O2", "O7"],
+    recursos: "Contrato; lista de documentos; modelo de e-mail; calendário",
+    verificacao: "Contrato assinado e processo individual completo; envio confirmado; contacto identificado.",
     checklist: [
+      "Assinei o contrato e entreguei a documentação pedida pelo RH",
       "Recebi o e-mail de boas-vindas",
       "Tenho a agenda do primeiro dia",
       "Recebi as credenciais temporárias",
       "Tenho o contacto do mentor"
     ],
-    descricao: "O RH envia o e-mail de boas-vindas com a agenda do primeiro dia, as credenciais temporárias e o contacto do mentor."
+    descricao: "O RH trata da assinatura do contrato e recolhe a documentação necessária ao processo individual (identificação, dados fiscais e de segurança social, dados bancários para o vencimento). Depois envia o e-mail de boas-vindas com a agenda do primeiro dia, as credenciais temporárias e o contacto do mentor."
   },
   {
     id: "P2", fase: 1, order: 2,
-    titulo: "Disponibilizar o Welcome Kit",
+    titulo: "Disponibilizar o kit de boas-vindas",
     quando: "Antes do dia 1", diaInicio: -7, diaFim: -1,
     responsaveis: ["RH", "COORD"], objetivos: ["O1", "O7"],
-    recursos: "Manual de acolhimento, vídeo institucional, FAQ, guia de contactos",
+    recursos: "Manual de acolhimento, vídeo institucional, perguntas frequentes, guia de contactos, políticas institucionais",
     verificacao: "Materiais acessíveis; dúvidas registadas.",
     checklist: [
       "Tenho acesso ao manual de acolhimento",
       "Tenho acesso ao vídeo institucional",
       "Tenho acesso às perguntas frequentes (FAQ)",
-      "Tenho o guia de contactos"
+      "Tenho o guia de contactos",
+      "Tenho acesso às políticas institucionais (proteção de dados, ética, propriedade intelectual, segurança informática)"
     ],
-    descricao: "O docente consulta, de forma facultativa, o manual, o vídeo da Reitoria, as perguntas frequentes e o guia de contactos neste portal."
+    descricao: "O docente consulta, de forma facultativa, o manual de acolhimento, o vídeo da Reitoria, as perguntas frequentes, o guia de contactos e as políticas institucionais nas secções \"Conhecer a UMO\", \"Comunidade\" e \"Recursos\" deste portal."
   },
   {
     id: "P3", fase: 1, order: 3,
-    titulo: "Preparar contas, acessos e sala-modelo",
+    titulo: "Preparar contas, acessos, equipamento e sala-modelo",
     quando: "Antes do dia 1", diaInicio: -5, diaFim: -1,
     responsaveis: ["TEC"], objetivos: ["O4"],
-    recursos: "LMS, e-mail institucional, videoconferência",
-    verificacao: "Contas provisionadas; teste agendado para o dia 1.",
+    recursos: "LMS, e-mail institucional, videoconferência; requisitos de equipamento",
+    verificacao: "Contas provisionadas; equipamento verificado; teste agendado para o dia 1.",
     checklist: [
       "O meu e-mail institucional está criado",
       "Tenho acesso ao LMS",
       "Tenho acesso à videoconferência",
-      "A sala-modelo da unidade curricular está disponível"
+      "A sala-modelo da unidade curricular está disponível",
+      "Tenho o equipamento necessário (computador, câmara, microfone/auscultadores, ligação estável) ou pedi apoio"
     ],
-    descricao: "O apoio técnico cria o e-mail institucional, o acesso ao LMS e à videoconferência e uma sala-modelo da unidade curricular para treino."
+    descricao: "O apoio técnico cria o e-mail institucional, o acesso ao LMS e à videoconferência e uma sala-modelo da unidade curricular para treino. Confirma também com o docente se tem o equipamento necessário para trabalhar a partir de casa e, se não tiver, articula o empréstimo com o RH."
   },
   {
     id: "P4", fase: 1, order: 4,
@@ -148,7 +151,7 @@ export const ACTIVITIES = [
   {
     id: "D4", fase: 2, order: 8,
     titulo: "Orientação nas plataformas",
-    quando: "Dia 1 · 11h45 (45 min)", diaInicio: 1, diaFim: 1,
+    quando: "Dia 1 · 11h45 (60 min)", diaInicio: 1, diaFim: 1,
     responsaveis: ["TEC"], objetivos: ["O4"],
     recursos: "LMS e sala-modelo",
     verificacao: "Docente entra e localiza os recursos.",
@@ -161,31 +164,33 @@ export const ACTIVITIES = [
   },
   {
     id: "D5", fase: 2, order: 9,
-    titulo: "Procedimentos e expectativas",
+    titulo: "Funções, procedimentos e políticas obrigatórias",
     quando: "Dia 1 · 14h00 (60 min)", diaInicio: 1, diaFim: 1,
-    responsaveis: ["COORD", "SEC"], objetivos: ["O1", "O2"],
-    recursos: "Calendário académico; regulamentos",
-    verificacao: "Confirmação de responsabilidades e dúvidas.",
+    responsaveis: ["COORD", "SEC", "RH"], objetivos: ["O1", "O2"],
+    recursos: "Descrição de funções; calendário académico; regulamentos; políticas institucionais",
+    verificacao: "Responsabilidades confirmadas; declaração de tomada de conhecimento das políticas assinada.",
     checklist: [
+      "Conheço as minhas funções e a minha distribuição de serviço (carga horária)",
       "Tenho o calendário académico",
       "Sei como registar sumários e lançar a avaliação",
-      "Tenho os regulamentos e sei como encaminhar os estudantes"
+      "Tenho os regulamentos e sei como encaminhar os estudantes",
+      "Tomei conhecimento das políticas obrigatórias: proteção de dados (RGPD), código de ética e conduta, propriedade intelectual dos materiais e segurança informática"
     ],
-    descricao: "Calendário académico, sumários, avaliação, regulamentos e apoio ao estudante."
+    descricao: "A coordenação explica as funções do docente, a distribuição de serviço, o calendário académico, os sumários, a avaliação, os regulamentos e o apoio ao estudante. O RH apresenta as políticas obrigatórias e recolhe a declaração de tomada de conhecimento."
   },
   {
     id: "D6", fase: 2, order: 10,
     titulo: "Reunião com o mentor e balanço do dia",
-    quando: "Dia 1 · 15h00 (30 + 15 min)", diaInicio: 1, diaFim: 1,
+    quando: "Dia 1 · 15h00 (45 min) e 16h30 (30 min)", diaInicio: 1, diaFim: 1,
     responsaveis: ["MENTOR", "RH"], objetivos: ["O3", "O6"],
     recursos: "Plano de 30 dias; inquérito",
     verificacao: "Plano acordado; respostas registadas.",
     checklist: [
       "Reuni com o mentor",
       "Tenho o plano dos primeiros 30 dias",
-      "Respondi ao mini-inquérito do dia 1"
+      "Respondi ao inquérito de balanço do dia 1"
     ],
-    descricao: "Expectativas e plano dos primeiros 30 dias com o mentor, seguido do mini-inquérito de balanço do dia."
+    descricao: "Às 15h00, reunião individual com o mentor sobre expectativas e o plano dos primeiros 30 dias. Às 16h30, balanço do dia com o RH e inquérito de balanço (4 perguntas)."
   },
 
   // ---------------- FASE III — PRIMEIRA SEMANA ----------------
@@ -241,9 +246,9 @@ export const ACTIVITIES = [
     titulo: "Boas práticas de docência online",
     quando: "Semana 3 (120 min)", diaInicio: 15, diaFim: 21,
     responsaveis: ["MENTOR"], objetivos: ["O5"],
-    recursos: "Casos práticos; guia pedagógico",
-    verificacao: "Estratégia de interação e exemplo de feedback revistos.",
-    descricao: "Presença docente, moderação de fóruns e feedback aos estudantes, a partir de casos práticos."
+    recursos: "Casos práticos; guia pedagógico; guia de acessibilidade digital",
+    verificacao: "Estratégia de interação, exemplo de feedback e acessibilidade dos materiais revistos.",
+    descricao: "Presença docente, moderação de fóruns, feedback aos estudantes e acessibilidade dos materiais digitais (legendas, texto alternativo, documentos legíveis), a partir de casos práticos."
   },
   {
     id: "M3", fase: 4, order: 17,
@@ -267,10 +272,10 @@ export const ACTIVITIES = [
     id: "M5", fase: 4, order: 19,
     titulo: "Avaliação e check-in do dia 30",
     quando: "Dia 30 (30–45 min)", diaInicio: 30, diaFim: 30,
-    responsaveis: ["COORD", "MENTOR", "DOC"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
-    recursos: "Checklist; passaporte; inquérito",
+    responsaveis: ["COORD", "MENTOR", "RH", "DOC"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
+    recursos: "Checklist; Passaporte Digital; inquérito",
     verificacao: "Competências verificadas e plano para os dias 31–90.",
-    descricao: "Balanço do primeiro mês com o inquérito dos 30 dias e o estado do Passaporte Digital."
+    descricao: "Balanço do primeiro mês com o inquérito dos 30 dias e o estado do Passaporte Digital (a lista das competências digitais e pedagógicas a validar até ao dia 90). O RH revê os resultados do inquérito."
   },
 
   // ---------------- FASE V — SEGUNDO E TERCEIRO MESES ----------------
@@ -281,7 +286,7 @@ export const ACTIVITIES = [
     responsaveis: ["MENTOR"], objetivos: ["O3", "O6"],
     recursos: "Agenda; registo digital",
     verificacao: "Dificuldades e ações acompanhadas.",
-    descricao: "A intensidade do acompanhamento diminui, mantendo-se o apoio disponível."
+    descricao: "No 2.º mês, a mentoria passa de semanal a quinzenal. A intensidade do acompanhamento diminui, mantendo-se o apoio disponível."
   },
   {
     id: "C2", fase: 5, order: 21,
@@ -305,10 +310,10 @@ export const ACTIVITIES = [
     id: "C4", fase: 5, order: 23,
     titulo: "Avaliação intermédia do dia 60",
     quando: "Dia 60 (30 min)", diaInicio: 60, diaFim: 60,
-    responsaveis: ["COORD", "MENTOR"], objetivos: ["O2", "O4", "O5", "O6"],
-    recursos: "Passaporte; checklist; inquérito",
+    responsaveis: ["COORD", "MENTOR", "RH"], objetivos: ["O2", "O4", "O5", "O6"],
+    recursos: "Passaporte Digital; checklist; inquérito",
     verificacao: "Progresso revisto; plano de apoio ajustado.",
-    descricao: "Revisão do progresso com o inquérito dos 60 dias."
+    descricao: "Revisão do progresso com o inquérito dos 60 dias. O RH acompanha os resultados e sinaliza necessidades de apoio."
   },
   {
     id: "C5", fase: 5, order: 24,
@@ -317,25 +322,25 @@ export const ACTIVITIES = [
     responsaveis: ["DOC", "MENTOR"], objetivos: ["O1", "O4", "O5", "O6"],
     recursos: "UC; apoio técnico-pedagógico",
     verificacao: "Evidências de autonomia e resolução de dificuldades.",
-    descricao: "O docente trabalha de forma autónoma; a mentoria passa a quinzenal ou a pedido."
+    descricao: "O docente trabalha de forma autónoma; no 3.º mês a mentoria passa a ser a pedido."
   },
   {
     id: "C6", fase: 5, order: 25,
     titulo: "Verificação final de competências",
     quando: "Dias 75–85", diaInicio: 75, diaFim: 85,
     responsaveis: ["MENTOR", "COORD"], objetivos: ["O1", "O2", "O4", "O5"],
-    recursos: "Passaporte; grelha; materiais da UC",
+    recursos: "Passaporte Digital; grelha; materiais da UC",
     verificacao: "Competências validadas ou ações corretivas definidas.",
     descricao: "Validação das competências do Passaporte Digital e preparação do balanço final."
   },
   {
     id: "C7", fase: 5, order: 26,
-    titulo: "Reunião de follow-up do dia 90",
+    titulo: "Reunião de balanço final do dia 90",
     quando: "Dia 90 (60 min)", diaInicio: 90, diaFim: 90,
-    responsaveis: ["COORD", "DOC", "MENTOR"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
+    responsaveis: ["COORD", "RH", "DOC", "MENTOR"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
     recursos: "Inquérito final; registos; plano individual",
-    verificacao: "Balanço final, feedback e necessidades futuras.",
-    descricao: "Balanço final do percurso, inquérito dos 90 dias e plano de desenvolvimento individual."
+    verificacao: "Balanço final, feedback, necessidades futuras e parecer para a avaliação do período experimental.",
+    descricao: "Balanço final do percurso, inquérito dos 90 dias e plano de desenvolvimento individual. O RH regista o parecer da coordenação e do mentor, que contribui para a avaliação do período experimental."
   }
 ];
 
