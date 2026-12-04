@@ -159,7 +159,7 @@ function DificuldadesPanel({ dificuldades = [], onAdd, onToggle }) {
       <div className="flex items-center justify-between gap-3">
         <div>
           <h3 className="font-bold text-slate-900 text-sm">Registo de dificuldades</h3>
-          <p className="text-xs text-slate-500">Cada dificuldade tem ação, responsável e prazo (M4, C1).</p>
+          <p className="text-xs text-slate-500">Regista o que te está a custar. Cada dificuldade fica com ação, responsável e prazo, e é acompanhada nas sessões de mentoria.</p>
         </div>
         <button
           onClick={() => setOpen((v) => !v)}
@@ -185,6 +185,7 @@ function DificuldadesPanel({ dificuldades = [], onAdd, onToggle }) {
             className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm"
           />
           <select
+            aria-label="Responsável pela ação"
             value={form.responsavel}
             onChange={(e) => setForm({ ...form, responsavel: e.target.value })}
             className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
@@ -569,7 +570,7 @@ export default function Percurso({
             <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">O teu mentor</span>
             <h3 className="font-bold text-slate-900">{mentor.nome}</h3>
             <p className="text-xs text-slate-600">
-              Acompanha a tua integração até ao dia 90: semanal no 1.º mês, quinzenal no 2.º e 3.º meses.
+              Acompanha a tua integração até ao dia 90: semanal no 1.º mês, quinzenal no 2.º mês e a pedido no 3.º mês.
             </p>
           </div>
         </div>
