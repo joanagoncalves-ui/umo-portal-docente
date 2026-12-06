@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Home,
   CheckSquare,
@@ -63,7 +63,7 @@ import {
   emptyProgress
 } from './data/docente90';
 import ConhecerUMO, { SobreProjeto } from './components/Conhecer';
-import { FAQ } from './data/conteudos';
+import { findFaq } from './data/conteudos';
 
 // Código simples de acesso ao Backoffice (protótipo). Pode ser alterado na Vercel
 // com a variável de ambiente VITE_ADMIN_CODE. A proteção real dos dados deve ser
@@ -108,6 +108,7 @@ const INITIAL_AGENDA = [
     hora: "09:30",
     duracao: "30 min",
     acao: "Receção virtual e verificação técnica (áudio, vídeo, acessos ao LMS e e-mail)",
+    responsavel: "D1 · RH / Apoio técnico-pedagógico",
     tipo: "Técnico"
   },
   {
@@ -116,6 +117,7 @@ const INITIAL_AGENDA = [
     hora: "10:00",
     duracao: "45 min",
     acao: "Boas-vindas institucionais: missão, valores e modelo pedagógico online",
+    responsavel: "D2 · Direção / RH",
     tipo: "Institucional"
   },
   {
@@ -132,14 +134,16 @@ const INITIAL_AGENDA = [
     hora: "11:00",
     duracao: "45 min",
     acao: "Apresentação da equipa/pares e do coordenador de curso, com dinâmica quebra-gelo (“cartão de visita”)",
-    tipo: "Networking"
+    responsavel: "D3 · Coordenação / Mentor",
+    tipo: "Equipa"
   },
   {
     id: "ag-5",
     order: 5,
     hora: "11:45",
     duracao: "60 min",
-    acao: "Tour pelas plataformas: LMS, e-mail, calendário, videoconferência e sala-modelo",
+    acao: "Orientação nas plataformas: LMS, e-mail, calendário, videoconferência e sala-modelo",
+    responsavel: "D4 · Apoio técnico-pedagógico",
     tipo: "Formação"
   },
   {
@@ -156,6 +160,7 @@ const INITIAL_AGENDA = [
     hora: "14:00",
     duracao: "60 min",
     acao: "Funções e distribuição de serviço, calendário académico, sumários, avaliação, regulamentos e políticas obrigatórias (RGPD, ética, propriedade intelectual, segurança)",
+    responsavel: "D5 · Coordenação / Secretaria académica / RH",
     tipo: "Formação"
   },
   {
@@ -164,6 +169,7 @@ const INITIAL_AGENDA = [
     hora: "15:00",
     duracao: "45 min",
     acao: "Reunião individual com o mentor: expectativas e plano dos primeiros 30 dias",
+    responsavel: "D6 · Mentor",
     tipo: "Mentoria"
   },
   {
@@ -179,7 +185,8 @@ const INITIAL_AGENDA = [
     order: 10,
     hora: "16:30",
     duracao: "30 min",
-    acao: "Balanço do dia com o RH, inquérito de balanço (4 perguntas) e antevisão do dia 2",
+    acao: "Balanço do dia com o RH, inquérito de balanço (6 perguntas) e antevisão do dia 2",
+    responsavel: "D6 · RH",
     tipo: "Encerramento"
   }
 ];
@@ -209,14 +216,14 @@ const INITIAL_CONTACTS = [
   {
     id: "ct-3",
     nome: "Carla Sousa",
-    cargo: "Serviços Académicos",
+    cargo: "Secretaria académica",
     email: "carla.sousa@umo.exemplo",
     area: "Pautas, lançamento de classificações, horários e calendário letivo"
   },
   {
     id: "ct-4",
     nome: "João Lopes",
-    cargo: "Apoio Tecnológico",
+    cargo: "Apoio técnico-pedagógico",
     email: "joao.lopes@umo.exemplo",
     area: "Credenciais, LMS, salas de videoconferência e suporte técnico"
   },
@@ -262,7 +269,7 @@ const INITIAL_RESOURCES = [
     id: "res-4",
     titulo: "Modelo de unidade curricular",
     categoria: "Pedagogia",
-    descricao: "Template estruturado para organizar conteúdos, atividades e avaliação no LMS.",
+    descricao: "Modelo estruturado para organizar conteúdos, atividades e avaliação no LMS.",
     link: "/recursos/modelo-uc.html"
   },
   {
@@ -423,7 +430,7 @@ function SmartVideoPlayer({ url, title = "Vídeo de Boas-Vindas UMO" }) {
 // ============================================================================
 function getTeacherBuddyReply(question) {
   const q = question.toLowerCase();
-  const item = FAQ.find((f) => f.palavras.some((p) => q.includes(p)));
+  const item = findFaq(q);
   if (item) return item.resposta;
   return "Ainda não tenho uma resposta automática para essa questão. Consulta as perguntas frequentes em \"Conhecer a UMO\" ou fala com o teu mentor, Rui Martins (rui.martins@umo.exemplo). Para questões de contrato ou políticas, contacta o RH (ines.carvalho@umo.exemplo).";
 }
@@ -458,19 +465,26 @@ export default function App() {
 
   // Inquérito de balanço (Dia 1, 30, 60, 90)
   const [surveyMoment, setSurveyMoment] = useState("dia1");
-  const [surveyAnswers, setSurveyAnswers] = useState({ q1: 0, q2: 0, q3: 0, q4: 0 });
+  const emptySurvey = () => Object.fromEntries(SURVEY_QUESTIONS.map((q) => [q.key, 0]));
+  const [surveyAnswers, setSurveyAnswers] = useState(emptySurvey);
   const [surveyComment, setSurveyComment] = useState("");
   const [surveySubmitted, setSurveySubmitted] = useState(false);
 
   // Assistente automático (chat)
   const [buddyOpen, setBuddyOpen] = useState(false);
   const [chatInput, setChatInput] = useState("");
+  const chatBoxRef = useRef(null);
   const [chatMessages, setChatMessages] = useState([
     {
       sender: "buddy",
-      text: "Olá! Sou o assistente automático do DOCENTE 90. Respondo a perguntas frequentes sobre acessos, sumários, avaliações, políticas (RGPD, ética), mentoria ou contactos. Para tudo o resto, fala com o teu mentor. Em que posso ajudar?"
+      text: "Olá! Sou o assistente automático do DOCENTE 90. Respondo a perguntas frequentes sobre acessos, LMS, sumários, avaliações, políticas (RGPD, ética), período experimental, mentoria, bem-estar ou contactos. Para tudo o resto, fala com o teu mentor. Em que posso ajudar?"
     }
   ]);
+
+  // O chat desce sempre até à última mensagem
+  useEffect(() => {
+    if (chatBoxRef.current) chatBoxRef.current.scrollTop = chatBoxRef.current.scrollHeight;
+  }, [chatMessages, buddyOpen]);
 
   // Navegação e formulários do Backoffice
   const [adminTab, setAdminTab] = useState("painel");
@@ -909,7 +923,12 @@ export default function App() {
       .join("")
   };
 
-  const filteredResources = resources.filter(
+  const ORDEM_CATEGORIAS = ["Onboarding", "Normativos", "Pedagogia", "Tecnologia", "Sistemas", "Investigação"];
+  const ordemCat = (c) => {
+    const i = ORDEM_CATEGORIAS.indexOf(c);
+    return i === -1 ? ORDEM_CATEGORIAS.length : i;
+  };
+  const filteredResources = [...resources].sort((a, b) => ordemCat(a.categoria) - ordemCat(b.categoria) || (a.id || "").localeCompare(b.id || "", "pt", { numeric: true })).filter(
     (r) =>
       r.titulo.toLowerCase().includes(resourceSearch.toLowerCase()) ||
       r.categoria.toLowerCase().includes(resourceSearch.toLowerCase()) ||
@@ -1627,7 +1646,7 @@ export default function App() {
             </button>
             <button
               onClick={() => setRole("select")}
-              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition"
+              className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium whitespace-nowrap transition"
               title="Voltar ao ecrã de escolha entre Portal do Docente e Backoffice RH"
             >
               Mudar de perfil
@@ -1663,7 +1682,7 @@ export default function App() {
       </header>
 
       {/* Conteúdo Principal */}
-      <main className="flex-1 pb-20 sm:pb-0">
+      <main className="flex-1">
         {/* ================================================================
             SECÇÃO 1: INÍCIO (HERO TABLET DESIGN + VÍDEO DE BOAS-VINDAS)
            ================================================================ */}
@@ -1831,7 +1850,10 @@ export default function App() {
               <div>
                 <h2 className="text-2xl font-bold text-slate-900">Agenda de Integração (Dia 1)</h2>
                 <p className="text-sm text-slate-500 mt-1">
-                  Programa detalhado de boas-vindas, formação nas plataformas e mentoria.
+                  Programa detalhado de boas-vindas, orientação nas plataformas e mentoria. O primeiro dia serve para garantir acessos e criar relações; o detalhe fica no portal para consulta posterior.
+                </p>
+                <p className="text-xs text-slate-500 mt-2">
+                  Docentes a tempo parcial: o dia 1 pode dividir-se em dois meios-dias (D1 a D4 no primeiro, D5 e D6 no segundo).
                 </p>
               </div>
               <button
@@ -1839,7 +1861,7 @@ export default function App() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition shrink-0"
               >
                 <Download className="w-4 h-4" />
-                Sincronizar com Outlook (.ics)
+                Adicionar ao calendário (.ics)
               </button>
             </div>
 
@@ -1858,6 +1880,7 @@ export default function App() {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-semibold text-slate-900">{item.acao}</p>
+                    {item.responsavel && <p className="text-xs text-slate-500 mt-0.5">{item.responsavel}</p>}
                   </div>
                   <span className="self-start sm:self-center text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700">
                     {item.tipo}
@@ -1892,7 +1915,7 @@ export default function App() {
                       onClick={() => {
                         setSurveyMoment(m.id);
                         const prev = progress.balancos?.[m.id];
-                        setSurveyAnswers(prev ? { q1: prev.q1, q2: prev.q2, q3: prev.q3, q4: prev.q4 || 0 } : { q1: 0, q2: 0, q3: 0, q4: 0 });
+                        setSurveyAnswers(prev ? Object.fromEntries(SURVEY_QUESTIONS.map((q) => [q.key, prev[q.key] || 0])) : emptySurvey());
                         setSurveyComment(prev?.comentario || "");
                         setSurveySubmitted(false);
                       }}
@@ -2098,7 +2121,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4 px-4 text-center text-[11px] text-slate-500">
+      <footer className="border-t border-slate-200 bg-white pt-4 pb-24 sm:pb-4 px-4 text-center text-[11px] text-slate-500">
         Protótipo académico do programa DOCENTE 90 · Universidade Mundial Online (instituição fictícia) · nomes, contactos e documentos fictícios ·{" "}
         <button
           onClick={() => {
@@ -2143,7 +2166,7 @@ export default function App() {
             </button>
           </div>
 
-          <div className="p-4 h-72 overflow-y-auto space-y-3 bg-slate-50">
+          <div ref={chatBoxRef} className="p-4 h-72 overflow-y-auto space-y-3 bg-slate-50" aria-live="polite">
             {chatMessages.map((msg, i) => (
               <div
                 key={i}
@@ -2172,6 +2195,7 @@ export default function App() {
             />
             <button
               type="submit"
+              aria-label="Enviar pergunta"
               className="p-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition"
             >
               <Send className="w-4 h-4" />

@@ -1,5 +1,5 @@
 // ============================================================================
-// INDICADORES DO DOCENTE 90 (secção 6 do plano)
+// INDICADORES DO DOCENTE 90 (secção 7 do plano; o indicador de pré-entrada vem da secção 4.1)
 // As metas são propostas iniciais, a validar num projeto-piloto.
 // ============================================================================
 import { ACTIVITIES, INDICATOR_GROUPS, SURVEY_QUESTIONS } from "./docente90";
@@ -69,6 +69,8 @@ export function computeIndicators(progress, dia) {
   const conclusaoTotal = pctConcluidas(progress, todas);
   const conclusaoDevidas = devidas.length ? pctConcluidas(progress, devidas) : null;
   const autonomia = pctConcluidas(progress, idsDevidas(INDICATOR_GROUPS.autonomiaDigital, dia));
+  const preEntrada = pctConcluidas(progress, INDICATOR_GROUPS.preEntrada);
+  const autoeficacia = ultimoInquerito(progress, ["autoeficacia"]);
   const pedagogica = pctConcluidas(progress, idsDevidas(INDICATOR_GROUPS.competenciaPedagogica, dia));
   const clareza = ultimoInquerito(progress, ["clareza"]);
   const pertenca = mediaInquerito(progress, ["pertenca"]);
@@ -79,6 +81,17 @@ export function computeIndicators(progress, dia) {
   const resolvidas = dificuldades.length - abertas;
 
   return [
+    {
+      id: "preentrada",
+      nome: "Pré-entrada e conformidade",
+      objetivos: "O1, O4",
+      formula: "Tarefas de pré-entrada e de conformidade concluídas ÷ previstas × 100",
+      fonte: "Checklist P1–P4 (contrato, kit, acessos, perfil) e D5 (declaração das políticas)",
+      momento: "Dia 1",
+      meta: "100% no fim do dia 1",
+      valor: preEntrada === null ? "—" : `${preEntrada}%`,
+      estado: semaforoPct(preEntrada)
+    },
     {
       id: "acessos",
       nome: "Acessos operacionais",
@@ -107,10 +120,11 @@ export function computeIndicators(progress, dia) {
       nome: "Autonomia digital",
       objetivos: "O4",
       formula: "Tarefas digitais sem apoio ÷ previstas × 100",
-      fonte: "Passaporte Digital (S2, M1, C5)",
+      fonte: "Passaporte Digital (S2, M1) e inquérito (autoeficácia)",
       momento: "Dias 7, 30, 90",
-      meta: "100% no dia 30",
+      meta: "100% antes da 1.ª aula (S2) e no dia 30 (M1)",
       valor: autonomia === null ? "—" : `${autonomia}%`,
+      detalhe: autoeficacia === null ? null : `Autoeficácia no inquérito: ${autoeficacia.toFixed(1)}/5`,
       estado: semaforoPct(autonomia)
     },
     {
@@ -128,7 +142,7 @@ export function computeIndicators(progress, dia) {
       id: "pertenca",
       nome: "Pertença e cultura",
       objetivos: "O3, O7",
-      formula: "Média dos itens de integração (1–5)",
+      formula: "Média dos itens de integração e conhecimento institucional (1–5)",
       fonte: "Inquérito de balanço",
       momento: "Dias 30 e 90",
       meta: "≥ 4",
@@ -152,7 +166,7 @@ export function computeIndicators(progress, dia) {
       objetivos: "O6",
       formula: "Média das respostas (1–5)",
       fonte: "Inquérito e comentário aberto",
-      momento: "Dias 30, 60, 90",
+      momento: "Dias 1, 30, 60, 90",
       meta: "≥ 4",
       valor: satisfacao === null ? "—" : satisfacao.toFixed(1),
       estado: semaforoEscala(satisfacao)
