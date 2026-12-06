@@ -4,7 +4,7 @@ import { computeIndicators, SEMAFORO } from "../data/indicadores";
 import { ACTIVITIES, ROLES, STATUSES, isOverdue, getPhaseForDay, formatDatePT } from "../data/docente90";
 
 // ---------------------------------------------------------------------------
-// Painel RH: os 8 indicadores do plano (secção 6) + pendências por responsável
+// Painel RH: os indicadores do plano (secção 7) + pendências por responsável
 // ---------------------------------------------------------------------------
 export default function PainelRH({ progress, dia, activities = ACTIVITIES, onLoadDemo }) {
   const indicadores = computeIndicators(progress, dia);

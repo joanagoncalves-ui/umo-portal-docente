@@ -117,7 +117,7 @@ export function NextActivities({ activities, progress, dia, onOpen, limit = 3 })
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold text-blue-800 bg-blue-50 px-1.5 py-0.5 rounded">{a.id}</span>
                     <span className="text-sm font-semibold text-slate-900 group-hover:text-blue-800">
-                      {isConfirmacao(a) ? `Confirmar: ${a.titulo}` : a.titulo}
+                      {a.titulo}
                     </span>
                   </div>
                   <p className={`text-xs mt-0.5 ${late ? "text-red-700 font-semibold" : "text-slate-500"}`}>
@@ -358,9 +358,9 @@ function ConfirmDetail({ activity, registo, dataEntrada, onBack, onSave, onAddDi
         </div>
       </div>
       <div className="mt-6 p-5 rounded-2xl border border-blue-100 bg-blue-50/40">
-        <h3 className="font-bold text-slate-900 text-sm">Confirma que tens tudo</h3>
+        <h3 className="font-bold text-slate-900 text-sm">Confirma o que recebeste e o que fizeste</h3>
         <p className="text-xs text-slate-500 mb-3">
-          Não tens de fazer nada nesta etapa. Marca o que já recebeste. Se faltar alguma coisa, carrega em "Em falta" para avisar quem é responsável.
+          Nesta etapa a UMO prepara quase tudo. As tarefas que são tuas: assinar o contrato e entregar a documentação (P1), responder ao questionário de perfil (P4) e, no dia 1, assinar a declaração das políticas (D5). Marca o que já recebeste ou fizeste. Se faltar alguma coisa, carrega em "Em falta" para avisar quem é responsável.
         </p>
         <ChecklistConfirmacao activity={activity} registo={registo} onSave={onSave} onAddDificuldade={onAddDificuldade} />
       </div>
@@ -546,7 +546,7 @@ export default function Percurso({
         <div>
           <h2 className="text-2xl font-bold text-slate-900">O Meu Percurso DOCENTE 90</h2>
           <p className="text-sm text-slate-500 mt-1">
-            26 atividades em 5 fases, da pré-entrada ao dia 90. Nas fases 1 e 2 a UMO prepara tudo e tu só confirmas, numa checklist, que recebeste o que está previsto. A partir da fase 3 registas as tuas atividades.
+            26 atividades em 5 fases, da pré-entrada ao dia 90. Nas fases 1 e 2 a UMO prepara quase tudo: tu assinas o contrato, respondes ao questionário de perfil e confirmas, numa checklist, o que recebeste. A partir da fase 3 registas as tuas atividades.
           </p>
         </div>
         <div className="text-right shrink-0">
@@ -627,7 +627,7 @@ export default function Percurso({
                     {fase.nome} — {fase.verbo}
                   </h3>
                   {fase.confirmacao && (
-                    <p className="text-xs text-slate-500 mt-0.5">Checklist · a UMO trata de tudo, tu confirmas que recebeste</p>
+                    <p className="text-xs text-slate-500 mt-0.5">Checklist · a UMO prepara, tu confirmas o que recebeste ou fizeste</p>
                   )}
                 </div>
                 <div className="flex items-center gap-3 shrink-0">

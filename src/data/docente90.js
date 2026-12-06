@@ -7,13 +7,13 @@ export const PROGRAM_NAME = "DOCENTE 90";
 
 // Objetivos específicos (secção 2 do plano), articulados com os 4 C's de Bauer (2010)
 export const OBJECTIVES = {
-  O1: { label: "Conhecer os procedimentos e regras essenciais", c: "Compliance" },
-  O2: { label: "Clarificar responsabilidades, carga e expectativas", c: "Clarification" },
-  O3: { label: "Promover relações de apoio e pertença", c: "Connection" },
-  O4: { label: "Desenvolver autonomia nas ferramentas digitais", c: "Clarification" },
-  O5: { label: "Desenvolver competências pedagógicas online", c: "Clarification" },
-  O6: { label: "Garantir apoio e avaliação contínuos", c: "Connection" },
-  O7: { label: "Facilitar o alinhamento com missão, valores e cultura", c: "Culture" }
+  O1: { label: "Garantir o conhecimento das regras e procedimentos académicos", c: "Compliance" },
+  O2: { label: "Clarificar responsabilidades e expectativas", c: "Clarification" },
+  O3: { label: "Promover a integração na equipa e o sentido de pertença", c: "Connection" },
+  O4: { label: "Garantir autonomia nas ferramentas digitais essenciais", c: "Compliance" },
+  O5: { label: "Desenvolver competências pedagógicas para o ensino online", c: "Clarification" },
+  O6: { label: "Assegurar apoio e avaliação ao longo dos 90 dias", c: "Connection" },
+  O7: { label: "Facilitar o alinhamento com a missão, os valores e a cultura", c: "Culture" }
 };
 
 // Responsáveis (secção 3 do plano: Responsabilidades e recursos)
@@ -23,7 +23,7 @@ export const ROLES = {
   TEC: "Apoio técnico-pedagógico",
   MENTOR: "Mentor",
   DIR: "Direção",
-  SEC: "Secretaria",
+  SEC: "Secretaria académica",
   DOC: "Docente"
 };
 
@@ -99,10 +99,11 @@ export const ACTIVITIES = [
     verificacao: "Mentor, perfil e horário definidos.",
     checklist: [
       "Foi-me atribuído um mentor",
-      "Recebi o questionário de perfil",
-      "Tenho o horário das reuniões com o mentor"
+      "Respondi ao questionário de perfil",
+      "Tenho o horário das reuniões com o mentor",
+      "Recebi o meu horário e a distribuição de serviço (UC atribuídas)"
     ],
-    descricao: "A coordenação designa um docente experiente como mentor e envia o questionário de perfil (experiência no ensino online, confiança no LMS de 1 a 5, áreas de apoio)."
+    descricao: "A coordenação designa um docente experiente como mentor, envia o questionário de perfil (experiência no ensino online, confiança no LMS de 1 a 5, áreas em que precisa de apoio) e entrega o horário e a distribuição de serviço. O mentor ajusta o acompanhamento ao perfil do docente."
   },
 
   // ---------------- FASE II — PRIMEIRO DIA ----------------
@@ -190,7 +191,7 @@ export const ACTIVITIES = [
       "Tenho o plano dos primeiros 30 dias",
       "Respondi ao inquérito de balanço do dia 1"
     ],
-    descricao: "Às 15h00, reunião individual com o mentor sobre expectativas e o plano dos primeiros 30 dias. Às 16h30, balanço do dia com o RH e inquérito de balanço (4 perguntas)."
+    descricao: "Às 15h00, reunião individual com o mentor sobre expectativas e o plano dos primeiros 30 dias. Às 16h30, balanço do dia com o RH e inquérito de balanço (6 perguntas)."
   },
 
   // ---------------- FASE III — PRIMEIRA SEMANA ----------------
@@ -266,11 +267,11 @@ export const ACTIVITIES = [
     responsaveis: ["MENTOR"], objetivos: ["O3", "O6"],
     recursos: "Agenda e registo de apoio",
     verificacao: "Dúvidas, decisões e ações de seguimento registadas.",
-    descricao: "Encontro semanal de 30 minutos. As dificuldades ficam registadas no portal, com ação e prazo."
+    descricao: "Sessões semanais de 30 minutos com o mentor. As dificuldades ficam registadas no portal, com ação e prazo. Cada sessão inclui um ponto sobre carga de trabalho, gestão do tempo e bem-estar, para prevenir o isolamento do trabalho remoto."
   },
   {
     id: "M5", fase: 4, order: 19,
-    titulo: "Avaliação e check-in do dia 30",
+    titulo: "Avaliação e reunião de acompanhamento do dia 30",
     quando: "Dia 30 (30–45 min)", diaInicio: 30, diaFim: 30,
     responsaveis: ["COORD", "MENTOR", "RH", "DOC"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
     recursos: "Checklist; Passaporte Digital; inquérito",
@@ -339,8 +340,8 @@ export const ACTIVITIES = [
     quando: "Dia 90 (60 min)", diaInicio: 90, diaFim: 90,
     responsaveis: ["COORD", "RH", "DOC", "MENTOR"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
     recursos: "Inquérito final; registos; plano individual",
-    verificacao: "Balanço final, feedback, necessidades futuras e parecer para a avaliação do período experimental.",
-    descricao: "Balanço final do percurso, inquérito dos 90 dias e plano de desenvolvimento individual. O RH regista o parecer da coordenação e do mentor, que contribui para a avaliação do período experimental."
+    verificacao: "Balanço final, feedback e necessidades futuras.",
+    descricao: "Balanço final do percurso, inquérito dos 90 dias e plano de desenvolvimento individual. O balanço é formativo: não substitui os processos institucionais de avaliação de desempenho nem a avaliação do período experimental, que seguem as regras da UMO e o contrato."
   }
 ];
 
@@ -363,13 +364,16 @@ export const SURVEY_QUESTIONS = [
   { key: "q1", label: "Sinto-me integrado/a na equipa e na UMO.", dim: "pertenca" },
   { key: "q2", label: "Sei o que se espera de mim nas próximas semanas.", dim: "clareza" },
   { key: "q3", label: "Sei a quem recorrer quando tiver dúvidas.", dim: "pertenca" },
-  { key: "q4", label: "Estou satisfeito/a com o acompanhamento recebido.", dim: "satisfacao" }
+  { key: "q4", label: "Estou satisfeito/a com o acompanhamento recebido.", dim: "satisfacao" },
+  { key: "q5", label: "Sinto-me capaz de dar aulas online com autonomia.", dim: "autoeficacia" },
+  { key: "q6", label: "Conheço a missão, os valores e o modelo pedagógico da UMO.", dim: "pertenca" }
 ];
 
 // Grupos de atividades usados pelos indicadores
 export const INDICATOR_GROUPS = {
   acessos: ["P3", "D1"],
-  autonomiaDigital: ["S2", "M1", "C5"],
+  autonomiaDigital: ["S2", "M1"],
+  preEntrada: ["P1", "P2", "P3", "P4", "D5"],
   competenciaPedagogica: ["S3", "M2", "C2", "C6"]
 };
 
@@ -471,8 +475,8 @@ export function buildDemoProgress() {
       }
     ],
     balancos: {
-      dia1: { q1: 5, q2: 3, q3: 4, q4: 5 },
-      dia30: { q1: 4, q2: 4, q3: 5, q4: 4 }
+      dia1: { q1: 5, q2: 3, q3: 4, q4: 5, q5: 3, q6: 4 },
+      dia30: { q1: 4, q2: 4, q3: 5, q4: 4, q5: 4, q6: 5 }
     }
   };
 }

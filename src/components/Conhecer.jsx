@@ -6,12 +6,15 @@ import {
   CARGA_HORARIA,
   POLITICAS,
   PASSAPORTE_DIGITAL,
+  PASSAPORTE_ESTADOS,
+  PRESSUPOSTOS,
   FAQ,
   PROJECT_INFO,
   FUNDAMENTACAO_4C,
   REFERENCIAS
 } from "../data/conteudos";
 import { OBJECTIVES, PHASES, ACTIVITIES } from "../data/docente90";
+import { computeIndicators } from "../data/indicadores";
 
 function Card({ icon: Icon, titulo, subtitulo, children }) {
   return (
@@ -118,25 +121,32 @@ export default function ConhecerUMO({ onOpenResources }) {
         </button>
       </Card>
 
-      <Card icon={Award} titulo="Passaporte Digital" subtitulo="Competências a validar até ao dia 90 (revisto em M5, C4 e C6)">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="text-left text-[11px] uppercase tracking-wider text-slate-500">
-              <tr>
-                <th className="py-2 pr-4">Competência</th>
-                <th className="py-2">Onde se trabalha</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {PASSAPORTE_DIGITAL.map((c) => (
-                <tr key={c.competencia}>
-                  <td className="py-2 pr-4 text-slate-800">{c.competencia}</td>
-                  <td className="py-2 text-slate-500 whitespace-nowrap">{c.atividades}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <Card icon={Award} titulo="Passaporte Digital do Docente" subtitulo="Complementa a checklist: distingue concluir uma atividade de demonstrar uma competência">
+        <p className="text-sm text-slate-600 mb-4">
+          Para cada competência regista-se a evidência, quem valida, a data e o estado:{" "}
+          {PASSAPORTE_ESTADOS.map((e, i) => (
+            <span key={e}>
+              <strong>{e.toLowerCase()}</strong>
+              {i < PASSAPORTE_ESTADOS.length - 2 ? ", " : i === PASSAPORTE_ESTADOS.length - 2 ? " ou " : "."}
+            </span>
+          ))}{" "}
+          É revisto nos balanços dos dias 30 e 60 e fechado na verificação final (C6).
+        </p>
+        <ul className="space-y-2.5">
+          {PASSAPORTE_DIGITAL.map((c) => (
+            <li key={c.competencia} className="p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+              <span className="flex-1 text-sm text-slate-800">{c.competencia}</span>
+              <span className="flex flex-wrap gap-1.5 text-[11px] font-semibold shrink-0">
+                <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-800">{c.tipo}</span>
+                <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">Valida: {c.valida}</span>
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{c.atividades}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-slate-500 mt-4">
+          A validação é formativa e não substitui os processos institucionais de avaliação de desempenho.
+        </p>
       </Card>
 
       <Card icon={HelpCircle} titulo="Perguntas frequentes" subtitulo="As mesmas respostas que o Assistente dá">
@@ -167,66 +177,86 @@ export function SobreProjeto() {
   const info = PROJECT_INFO;
   const temIdentificacao =
     info.unidadeCurricular || info.curso || info.instituicao || info.docente || info.anoLetivo || info.grupo.length > 0;
+  const nIndicadores = computeIndicators({}, null).length;
+  const nObjetivos = Object.keys(OBJECTIVES).length;
 
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">Protótipo académico</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">Protótipo académico · Challenge-Based Learning</span>
         <h2 className="text-2xl font-bold text-slate-900">Sobre o projeto DOCENTE 90</h2>
         <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-          O DOCENTE 90 é uma proposta de programa de onboarding para novos docentes de uma universidade 100% online fictícia, a
-          Universidade Mundial Online (UMO). Este portal mostra o plano em funcionamento: o percurso do docente, a agenda do dia 1, a
-          mentoria, os inquéritos de balanço e o painel de indicadores do RH.
+          O DOCENTE 90 é um programa de onboarding para novos docentes da Universidade Mundial Online (UMO), instituição fictícia de
+          ensino superior a distância, da pré-entrada aos 90 dias na função. O objetivo é que o docente chegue ao primeiro dia com
+          condições para trabalhar, dê a primeira aula com autonomia nas ferramentas digitais e, ao fim de 90 dias, esteja integrado e
+          saiba a quem recorrer. Numa implementação real, o portal seria integrado no LMS ou na intranet já existentes.
         </p>
       </div>
 
-      <Card icon={Info} titulo="Como o plano está construído">
-        <ol className="list-decimal pl-5 space-y-1.5 text-sm text-slate-700">
-          <li>
-            O enquadramento teórico é o modelo dos 4 C de Bauer (2010): Compliance, Clarification, Culture e Connection.
-          </li>
-          <li>
-            Os 4 C traduzem-se em {Object.keys(OBJECTIVES).length} objetivos específicos (O1–O{Object.keys(OBJECTIVES).length}).
-          </li>
-          <li>
-            Os objetivos concretizam-se em {ACTIVITIES.length} atividades distribuídas por {PHASES.length} fases, da pré-entrada ao dia 90,
-            cada uma com prazo, responsável, recursos e critério de verificação.
-          </li>
-          <li>
-            O acompanhamento faz-se com uma checklist com evidências, o registo de dificuldades na mentoria e inquéritos nos dias 1, 30, 60 e
-            90.
-          </li>
-          <li>O RH avalia o programa com 8 indicadores, cada um com fórmula, fonte, momento e meta (Backoffice RH).</li>
-        </ol>
+      <Card icon={Info} titulo="Metodologia e limitações do diagnóstico">
+        <p className="text-sm text-slate-700 leading-relaxed">
+          O diagnóstico assenta em investigação bibliográfica, boas práticas de gestão de recursos humanos e pressupostos, sem recolha de
+          dados junto de docentes. As necessidades identificadas são, por isso, hipóteses de trabalho. O questionário de perfil (P4) é
+          proposto e não foi aplicado.
+        </p>
+        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {PRESSUPOSTOS.map((p) => (
+            <li key={p.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700">
+              <strong className="text-blue-800">{p.id}</strong> · {p.texto}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-slate-700 leading-relaxed mt-4">
+          A norma 1.5 dos ESG (2015) exige que as instituições assegurem as competências dos seus docentes e o Decreto-Lei n.º 133/2019
+          enquadra o ensino a distância. As metas dos indicadores são valores de referência iniciais, a validar num projeto-piloto de um
+          semestre; não representam resultados observados.
+        </p>
       </Card>
 
-      <Card icon={Target} titulo="Os 4 C no DOCENTE 90">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="text-left text-[11px] uppercase tracking-wider text-slate-500">
-              <tr>
-                <th className="py-2 pr-4">Dimensão</th>
-                <th className="py-2 pr-4">Objetivos</th>
-                <th className="py-2 pr-4">Atividades principais</th>
-                <th className="py-2">Foco</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {FUNDAMENTACAO_4C.map((r) => (
-                <tr key={r.c}>
-                  <td className="py-2 pr-4 font-semibold text-slate-900 whitespace-nowrap">{r.c}</td>
-                  <td className="py-2 pr-4 text-slate-600 whitespace-nowrap">{r.objetivos}</td>
-                  <td className="py-2 pr-4 text-slate-600">{r.atividades}</td>
-                  <td className="py-2 text-slate-600">{r.texto}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <Card icon={Target} titulo="Objetivos e os 4 C de Bauer (2010)" subtitulo="Prioritários no contexto online: O3 (pertença) e O4 (autonomia digital)">
+        <ul className="divide-y divide-slate-100 mb-5">
+          {Object.entries(OBJECTIVES).map(([id, o]) => (
+            <li key={id} className="py-2 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 text-sm">
+              <span className="font-bold text-blue-800 w-8 shrink-0">{id}</span>
+              <span className="flex-1 text-slate-800">
+                {o.label}
+                {(id === "O3" || id === "O4") && <span className="ml-2 text-[11px] font-semibold text-teal-700">prioritário</span>}
+              </span>
+              <span className="text-xs text-slate-500 shrink-0">{o.c}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {FUNDAMENTACAO_4C.map((r) => (
+            <div key={r.c} className="p-4 rounded-xl border border-slate-200">
+              <p className="font-semibold text-sm text-slate-900">{r.c}</p>
+              <p className="text-xs text-slate-600 mt-1">{r.texto}</p>
+              <p className="text-xs text-slate-500 mt-2">
+                <strong>Objetivos:</strong> {r.objetivos} · <strong>Atividades:</strong> {r.atividades}
+              </p>
+            </div>
+          ))}
         </div>
       </Card>
 
-      <Card icon={BookOpen} titulo="Referências">
-        <ul className="space-y-2 text-sm text-slate-700">
+      <Card icon={BookOpen} titulo="Como o plano está construído">
+        <ol className="list-decimal pl-5 space-y-1.5 text-sm text-slate-700">
+          <li>As necessidades e os pressupostos PR1–PR4 dão origem a {nObjetivos} objetivos específicos (O1–O{nObjetivos}), ligados aos 4 C.</li>
+          <li>
+            Os objetivos concretizam-se em {ACTIVITIES.length} atividades distribuídas por {PHASES.length} fases, da pré-entrada ao dia 90,
+            cada uma com momento, responsável, recursos e critério de verificação.
+          </li>
+          <li>
+            Bauer et al. (2007) associam a clareza de papel, a autoeficácia e a aceitação social ao ajustamento dos novos colaboradores:
+            é a base da mentoria, da aula experimental e das perguntas do inquérito.
+          </li>
+          <li>O percurso é acompanhado com a checklist, o Passaporte Digital, o registo de dificuldades e inquéritos nos dias 1, 30, 60 e 90.</li>
+          <li>O RH avalia o programa com {nIndicadores} indicadores, cada um com fórmula, fonte, momento e meta (Backoffice RH).</li>
+        </ol>
+      </Card>
+
+      <Card icon={BookOpen} titulo="Bibliografia">
+        <ul className="space-y-2 text-sm text-slate-700 break-words">
           {REFERENCIAS.map((r) => (
             <li key={r} className="pl-6 -indent-6">
               {r}
@@ -237,13 +267,13 @@ export function SobreProjeto() {
 
       {temIdentificacao && (
         <Card icon={Users} titulo="Identificação do trabalho">
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
             {[
-              ["Unidade curricular", info.unidadeCurricular],
               ["Curso", info.curso],
+              ["Unidade curricular", info.unidadeCurricular],
               ["Instituição", info.instituicao],
-              ["Docente", info.docente],
-              ["Ano letivo", info.anoLetivo]
+              ["Docentes", info.docente],
+              ["Data", info.anoLetivo]
             ]
               .filter(([, v]) => v)
               .map(([k, v]) => (
@@ -255,8 +285,8 @@ export function SobreProjeto() {
           </dl>
           {info.grupo.length > 0 && (
             <>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-4">Grupo</p>
-              <ul className="text-sm text-slate-800 mt-1 space-y-0.5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-4">Grupo III</p>
+              <ul className="text-sm text-slate-800 mt-1 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0.5">
                 {info.grupo.map((g) => (
                   <li key={g}>{g}</li>
                 ))}
