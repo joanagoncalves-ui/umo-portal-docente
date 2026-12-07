@@ -79,6 +79,8 @@ export function computeIndicators(progress, dia) {
   const dificuldades = progress?.dificuldades || [];
   const abertas = dificuldades.filter((d) => d.estado !== "resolvida").length;
   const resolvidas = dificuldades.length - abertas;
+  const pctResolvidas = dificuldades.length ? Math.round((resolvidas / dificuldades.length) * 100) : null;
+  const retencao = dia !== null && dia !== undefined && dia >= 90 ? 100 : null;
 
   return [
     {
@@ -108,7 +110,7 @@ export function computeIndicators(progress, dia) {
       nome: "Conclusão do percurso",
       objetivos: "O6",
       formula: "Atividades concluídas ÷ previstas × 100",
-      fonte: "Checklist",
+      fonte: "Checklist de acompanhamento",
       momento: "Dias 30, 60, 90",
       meta: "100% no dia 90",
       valor: conclusaoTotal === null ? "—" : `${conclusaoTotal}%`,
@@ -120,9 +122,9 @@ export function computeIndicators(progress, dia) {
       nome: "Autonomia digital",
       objetivos: "O4",
       formula: "Tarefas digitais sem apoio ÷ previstas × 100",
-      fonte: "Passaporte Digital (S2, M1) e inquérito (autoeficácia)",
+      fonte: "Portal do docente (S2) e inquérito (autoeficácia)",
       momento: "Dias 7, 30, 90",
-      meta: "100% antes da 1.ª aula (S2) e no dia 30 (M1)",
+      meta: "100% antes da 1.ª aula",
       valor: autonomia === null ? "—" : `${autonomia}%`,
       detalhe: autoeficacia === null ? null : `Autoeficácia no inquérito: ${autoeficacia.toFixed(1)}/5`,
       estado: semaforoPct(autonomia)
@@ -133,7 +135,7 @@ export function computeIndicators(progress, dia) {
       objetivos: "O1, O2",
       formula: "Autoavaliação de clareza (escala 1–5)",
       fonte: "Inquérito de balanço",
-      momento: "Dias 1 e 30",
+      momento: "Dias 1, 30",
       meta: "≥ 4",
       valor: clareza === null ? "—" : clareza.toFixed(1),
       estado: semaforoEscala(clareza)
@@ -175,12 +177,25 @@ export function computeIndicators(progress, dia) {
       id: "dificuldades",
       nome: "Dificuldades e resposta",
       objetivos: "O6",
-      formula: "N.º de dificuldades abertas e resolvidas",
-      fonte: "Registo de mentoria",
-      momento: "Semanal",
-      meta: "0 críticas por resolver antes da aula",
-      valor: `${abertas} aberta${abertas === 1 ? "" : "s"} · ${resolvidas} resolvida${resolvidas === 1 ? "" : "s"}`,
-      estado: dificuldades.length === 0 ? "sem_dados" : abertas === 0 ? "ok" : "atencao"
+      formula: "Dificuldades resolvidas ÷ dificuldades identificadas × 100",
+      fonte: "Registo de acompanhamento",
+      momento: "Dias 30, 60, 90",
+      meta: "≥ 90%",
+      valor: pctResolvidas === null ? "—" : `${pctResolvidas}%`,
+      detalhe: dificuldades.length ? `${abertas} aberta${abertas === 1 ? "" : "s"} · ${resolvidas} resolvida${resolvidas === 1 ? "" : "s"}` : null,
+      estado: semaforoPct(pctResolvidas, 90)
+    },
+    {
+      id: "retencao",
+      nome: "Retenção do docente",
+      objetivos: "O3, O6",
+      formula: "Docentes que permanecem em funções ÷ docentes integrados × 100",
+      fonte: "Registos de RH",
+      momento: "Dia 90",
+      meta: "≥ 90%",
+      valor: retencao === null ? "—" : `${retencao}%`,
+      detalhe: "Calculado por coorte nos registos de RH; no protótipo há um só docente.",
+      estado: semaforoPct(retencao, 90)
     }
   ];
 }
