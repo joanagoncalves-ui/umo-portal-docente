@@ -134,7 +134,7 @@ const INITIAL_AGENDA = [
     hora: "11:00",
     duracao: "45 min",
     acao: "Apresentação da equipa/pares e do coordenador de curso, com dinâmica quebra-gelo (“cartão de visita”)",
-    responsavel: "D3 · Coordenação / Mentor",
+    responsavel: "D3 · Coordenação de curso",
     tipo: "Equipa"
   },
   {

@@ -46,7 +46,7 @@ export const ACTIVITIES = [
     id: "P1", fase: 1, order: 1,
     titulo: "Formalização contratual, e-mail de boas-vindas e agenda",
     quando: "Após confirmação da contratação", diaInicio: -14, diaFim: -14,
-    responsaveis: ["RH"], objetivos: ["O1", "O2", "O7"],
+    responsaveis: ["RH"], objetivos: ["O2", "O7"],
     recursos: "Contrato; lista de documentos; modelo de e-mail; calendário",
     verificacao: "Contrato assinado e processo individual completo; envio confirmado; contacto identificado.",
     checklist: [
@@ -137,9 +137,9 @@ export const ACTIVITIES = [
   },
   {
     id: "D3", fase: 2, order: 7,
-    titulo: "Equipa, coordenação e mentor",
+    titulo: "Equipa, pares e coordenação",
     quando: "Dia 1 · 11h00 (45 min)", diaInicio: 1, diaFim: 1,
-    responsaveis: ["COORD", "MENTOR"], objetivos: ["O3"],
+    responsaveis: ["COORD"], objetivos: ["O3"],
     recursos: "Sala virtual; contactos",
     verificacao: "Apresentações e contactos confirmados.",
     checklist: [
@@ -372,7 +372,7 @@ export const SURVEY_QUESTIONS = [
 // Grupos de atividades usados pelos indicadores
 export const INDICATOR_GROUPS = {
   acessos: ["P3", "D1"],
-  autonomiaDigital: ["S2", "M1"],
+  autonomiaDigital: ["S2"],
   preEntrada: ["P1", "P2", "P3", "P4", "D5"],
   competenciaPedagogica: ["S3", "M2", "C2", "C6"]
 };
