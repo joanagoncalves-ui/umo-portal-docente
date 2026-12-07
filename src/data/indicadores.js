@@ -194,7 +194,7 @@ export function computeIndicators(progress, dia) {
       momento: "Dia 90",
       meta: "≥ 90%",
       valor: retencao === null ? "—" : `${retencao}%`,
-      detalhe: "Calculado por coorte nos registos de RH; no protótipo há um só docente.",
+      detalhe: "Calculado por coorte nos registos de RH; no protótipo há um só docente. Quem sai antes do dia 90 tem entrevista de saída com o RH.",
       estado: semaforoPct(retencao, 90)
     }
   ];

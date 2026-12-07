@@ -99,11 +99,11 @@ export const ACTIVITIES = [
     verificacao: "Mentor, perfil e horário definidos.",
     checklist: [
       "Foi-me atribuído um mentor",
-      "Respondi ao questionário de perfil",
+      "Respondi ao questionário de perfil (incluindo se preciso de alguma adaptação)",
       "Tenho o horário das reuniões com o mentor",
       "Recebi o meu horário e a distribuição de serviço (UC atribuídas)"
     ],
-    descricao: "A coordenação designa um docente experiente como mentor, envia o questionário de perfil (experiência no ensino online, confiança no LMS de 1 a 5, áreas em que precisa de apoio) e entrega o horário e a distribuição de serviço. O mentor ajusta o acompanhamento ao perfil do docente."
+    descricao: "A coordenação designa um docente experiente como mentor, envia o questionário de perfil (experiência no ensino online, confiança no LMS de 1 a 5, áreas em que precisa de apoio) e entrega o horário e a distribuição de serviço. O questionário pergunta também se o docente precisa de alguma adaptação (equipamento, horários, formatos). O mentor é escolhido entre docentes com experiência no ensino online e disponibilidade, participa numa sessão de preparação e tem tempo de trabalho atribuído; ajusta o acompanhamento ao perfil do docente."
   },
 
   // ---------------- FASE II — PRIMEIRO DIA ----------------
@@ -184,14 +184,14 @@ export const ACTIVITIES = [
     titulo: "Reunião com o mentor e balanço do dia",
     quando: "Dia 1 · 15h00 (45 min) e 16h30 (30 min)", diaInicio: 1, diaFim: 1,
     responsaveis: ["MENTOR", "RH"], objetivos: ["O3", "O6"],
-    recursos: "Plano de 30 dias; inquérito",
-    verificacao: "Plano acordado; respostas registadas.",
+    recursos: "Plano de 30 dias com objetivos individuais; inquérito",
+    verificacao: "Plano acordado, com 2 ou 3 objetivos individuais; respostas registadas.",
     checklist: [
       "Reuni com o mentor",
-      "Tenho o plano dos primeiros 30 dias",
+      "Tenho o plano dos primeiros 30 dias, com 2 ou 3 objetivos individuais",
       "Respondi ao inquérito de balanço do dia 1"
     ],
-    descricao: "Às 15h00, reunião individual com o mentor sobre expectativas e o plano dos primeiros 30 dias. Às 16h30, balanço do dia com o RH e inquérito de balanço (6 perguntas)."
+    descricao: "Às 15h00, reunião individual com o mentor sobre expectativas e o plano dos primeiros 30 dias, com 2 ou 3 objetivos individuais combinados com a coordenação (por exemplo, \"primeira UC publicada no LMS com todas as atividades configuradas\"). Às 16h30, balanço do dia com o RH e inquérito de balanço (6 perguntas)."
   },
 
   // ---------------- FASE III — PRIMEIRA SEMANA ----------------
@@ -275,8 +275,8 @@ export const ACTIVITIES = [
     quando: "Dia 30 (30–45 min)", diaInicio: 30, diaFim: 30,
     responsaveis: ["COORD", "MENTOR", "RH", "DOC"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
     recursos: "Checklist; Passaporte Digital; inquérito",
-    verificacao: "Competências verificadas e plano para os dias 31–90.",
-    descricao: "Balanço do primeiro mês com o inquérito dos 30 dias e o estado do Passaporte Digital (a lista das competências digitais e pedagógicas a validar até ao dia 90). O RH revê os resultados do inquérito."
+    verificacao: "Objetivos dos 30 dias revistos; competências verificadas; plano e objetivos para os dias 31–90.",
+    descricao: "Balanço do primeiro mês com o inquérito dos 30 dias e o estado do Passaporte Digital (a lista das competências digitais e pedagógicas a validar até ao dia 90). Reveem-se os objetivos individuais e definem-se os objetivos para os dias 31–90. O RH revê os resultados do inquérito."
   },
 
   // ---------------- FASE V — SEGUNDO E TERCEIRO MESES ----------------
@@ -312,9 +312,9 @@ export const ACTIVITIES = [
     titulo: "Avaliação intermédia do dia 60",
     quando: "Dia 60 (30 min)", diaInicio: 60, diaFim: 60,
     responsaveis: ["COORD", "MENTOR", "RH"], objetivos: ["O2", "O4", "O5", "O6"],
-    recursos: "Passaporte Digital; checklist; inquérito",
-    verificacao: "Progresso revisto; plano de apoio ajustado.",
-    descricao: "Revisão do progresso com o inquérito dos 60 dias. O RH acompanha os resultados e sinaliza necessidades de apoio."
+    recursos: "Passaporte Digital; checklist; inquérito; feedback dos estudantes",
+    verificacao: "Progresso e objetivos revistos; plano de apoio ajustado.",
+    descricao: "Revisão do progresso e dos objetivos individuais com o inquérito dos 60 dias e o feedback dos estudantes (inquérito pedagógico da UC ou mini-inquérito à turma). O RH acompanha os resultados e sinaliza necessidades de apoio."
   },
   {
     id: "C5", fase: 5, order: 24,
@@ -341,7 +341,7 @@ export const ACTIVITIES = [
     responsaveis: ["COORD", "RH", "DOC", "MENTOR"], objetivos: ["O1", "O2", "O3", "O4", "O5", "O6", "O7"],
     recursos: "Inquérito final; registos; plano individual",
     verificacao: "Balanço final, feedback e necessidades futuras.",
-    descricao: "Balanço final do percurso, inquérito dos 90 dias e plano de desenvolvimento individual. O balanço é formativo: não substitui os processos institucionais de avaliação de desempenho nem a avaliação do período experimental, que seguem as regras da UMO e o contrato."
+    descricao: "Balanço final do percurso, inquérito dos 90 dias e plano de desenvolvimento individual. O balanço é formativo: não substitui os processos institucionais de avaliação de desempenho nem a avaliação do período experimental, que seguem as regras da UMO e o contrato. O plano individual passa a integrar o plano de formação anual e é revisto na primeira avaliação de desempenho."
   }
 ];
 
