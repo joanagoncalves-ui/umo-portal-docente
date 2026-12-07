@@ -211,6 +211,10 @@ export function SobreProjeto() {
           enquadra o ensino a distância. As metas dos indicadores são valores de referência iniciais, a validar num projeto-piloto de um
           semestre; não representam resultados observados.
         </p>
+        <p className="text-sm text-slate-700 leading-relaxed mt-4">
+          No projeto-piloto avalia-se também o próprio programa: a opinião dos mentores e da coordenação, as horas gastas e a
+          comparação com docentes que entraram sem o DOCENTE 90.
+        </p>
       </Card>
 
       <Card icon={Target} titulo="Objetivos e os 4 C de Bauer (2010)" subtitulo="Prioritários no contexto online: O3 (pertença) e O4 (autonomia digital)">

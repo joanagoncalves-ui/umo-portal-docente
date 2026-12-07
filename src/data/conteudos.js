@@ -45,10 +45,10 @@ export const UMO_CULTURA = {
     "Avaliação contínua, com critérios publicados no início do semestre."
   ],
   estrutura: [
-    { orgao: "Recursos Humanos", papel: "Coordena o percurso, o acolhimento e a monitorização dos indicadores; trata do contrato e das políticas." },
+    { orgao: "Recursos Humanos", papel: "Coordena o percurso, o acolhimento e a monitorização dos indicadores; trata do contrato e das políticas; faz a entrevista de saída se o docente sair antes do dia 90." },
     { orgao: "Direção", papel: "Acolhe os novos docentes no dia 1 (missão, valores e modelo pedagógico)." },
     { orgao: "Coordenação de curso", papel: "Clarifica a função, valida procedimentos e faz o acompanhamento pedagógico." },
-    { orgao: "Mentor", papel: "Docente mais experiente que presta apoio pedagógico e facilita a integração social. O papel é formativo: o mentor não avalia o desempenho." },
+    { orgao: "Mentor", papel: "Docente com experiência no ensino online, escolhido também pela disponibilidade. Participa numa sessão de preparação, tem tempo de trabalho atribuído e o papel é reconhecido na sua avaliação de desempenho. Presta apoio pedagógico e facilita a integração social; o papel é formativo e não avalia o desempenho do novo docente." },
     { orgao: "Apoio técnico-pedagógico", papel: "Assegura acessos, equipamento, formação digital e resolução de problemas." },
     { orgao: "Secretaria académica", papel: "Sumários, pautas, horários e calendário letivo." },
     { orgao: "Qualidade académica", papel: "Inquéritos pedagógicos e melhoria contínua (norma 1.5 dos ESG)." }
@@ -220,7 +220,7 @@ export const FAQ = [
     pergunta: "Como funciona a mentoria?",
     palavras: ["mentor", "mentoria", "rui", "buddy"],
     gerais: [],
-    resposta: "O teu mentor, Rui Martins, acompanha-te até ao dia 90: semanalmente no 1.º mês (M4), quinzenalmente no 2.º mês (C1) e a pedido no 3.º mês (C5). O papel é formativo: apoio pedagógico e integração, sem avaliação de desempenho."
+    resposta: "O teu mentor, Rui Martins, acompanha-te até ao dia 90: semanalmente no 1.º mês (M4), quinzenalmente no 2.º mês (C1) e a pedido no 3.º mês (C5). Os mentores são docentes com experiência no ensino online, preparados pela UMO e com tempo atribuído para te acompanhar. O papel é formativo: apoio pedagógico e integração, sem avaliação de desempenho."
   },
   {
     pergunta: "O que é o Passaporte Digital?",
