@@ -2,6 +2,7 @@
 // INDICADORES DO DOCENTE 90 (secção 7 do plano; o indicador de pré-entrada vem da secção 4.1)
 // As metas são propostas iniciais, a validar num projeto-piloto.
 // ============================================================================
+import { PASSAPORTE_DIGITAL } from "./conteudos";
 import { ACTIVITIES, INDICATOR_GROUPS, SURVEY_QUESTIONS } from "./docente90";
 
 const estadoDe = (progress, id) => progress?.atividades?.[id]?.estado || "por_fazer";
@@ -72,6 +73,7 @@ export function computeIndicators(progress, dia) {
   const preEntrada = pctConcluidas(progress, INDICATOR_GROUPS.preEntrada);
   const autoeficacia = ultimoInquerito(progress, ["autoeficacia"]);
   const pedagogica = pctConcluidas(progress, idsDevidas(INDICATOR_GROUPS.competenciaPedagogica, dia));
+  const passaporteValidadas = PASSAPORTE_DIGITAL.filter((c) => progress?.passaporte?.[c.id]?.estado === "validada").length;
   const clareza = ultimoInquerito(progress, ["clareza"]);
   const pertenca = mediaInquerito(progress, ["pertenca"]);
   const satisfacao = mediaInquerito(progress, ["satisfacao"]);
@@ -160,6 +162,7 @@ export function computeIndicators(progress, dia) {
       momento: "Dias 30, 60, 90",
       meta: "100% no dia 90",
       valor: pedagogica === null ? "—" : `${pedagogica}%`,
+      detalhe: `Passaporte Digital: ${passaporteValidadas} de ${PASSAPORTE_DIGITAL.length} competências validadas`,
       estado: semaforoPct(pedagogica)
     },
     {

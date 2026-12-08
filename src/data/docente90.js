@@ -450,9 +450,20 @@ export function buildDemoProgress() {
   });
   atividades.C1 = { estado: "em_curso", data: "", evidencia: "1.ª sessão quinzenal realizada." };
   atividades.M3 = { estado: "em_curso", data: "", evidencia: "Sessão adiada pela coordenação." };
+  const dia = (n) => toISODate(dateForDay(dataEntrada, n));
+  const passaporte = {
+    PD1: { estado: "validada", evidencia: "Publicou um recurso, criou uma comunicação e configurou uma atividade na sala-modelo, sem ajuda.", validadoPor: "Apoio técnico-pedagógico", data: dia(3) },
+    PD2: { estado: "validada", evidencia: "Atividade avaliada com grelha configurada e testada em ambiente de treino.", validadoPor: "Apoio técnico-pedagógico", data: dia(14) },
+    PD3: { estado: "validada", evidencia: "Aula experimental com objetivos e critérios claros; ficha de observação do mentor.", validadoPor: "Mentor", data: dia(5) },
+    PD4: { estado: "em_desenvolvimento", evidencia: "Estratégia de interação revista em M2; falta a observação de aula (C2).", validadoPor: "", data: "" },
+    PD5: { estado: "em_desenvolvimento", evidencia: "Vídeos da semana 1 legendados; imagens ainda sem texto alternativo.", validadoPor: "", data: "" },
+    PD6: { estado: "em_desenvolvimento", evidencia: "Sumários registados dentro do prazo nas 4 primeiras semanas.", validadoPor: "", data: "" },
+    PD7: { estado: "por_desenvolver", evidencia: "", validadoPor: "", data: "" }
+  };
   return {
     nome: "Prof.ª Sara Almeida (demonstração)",
     dataEntrada,
+    passaporte,
     atividades,
     dificuldades: [
       {
@@ -482,5 +493,5 @@ export function buildDemoProgress() {
 }
 
 export function emptyProgress() {
-  return { nome: "", dataEntrada: "", atividades: {}, dificuldades: [], balancos: {} };
+  return { nome: "", dataEntrada: "", atividades: {}, dificuldades: [], balancos: {}, passaporte: {} };
 }

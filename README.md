@@ -8,6 +8,7 @@ Protótipo académico do programa de onboarding DOCENTE 90 para novos docentes d
 - **Dia X de 90**: a partir da data de entrada, o portal mostra o dia do percurso, a fase atual e as próximas tarefas.
 - **Registo de dificuldades**: dificuldade, ação, responsável e prazo (mentoria M4/C1).
 - **Inquérito de balanço**: Dia 1, 30, 60 e 90, escala 1–5.
+- **Checklist e Passaporte**: checklist de acompanhamento da secção 5 (Ref., tarefa, responsável, estado/data, pendências e medidas), imprimível, e Passaporte Digital da secção 4.6 (evidência, quem valida, data e estado por competência). O docente regista as evidências; a validação faz-se no Backoffice RH.
 - **Conhecer a UMO**: missão, visão e valores, modelo pedagógico, quem é quem, funções do docente, políticas obrigatórias (RGPD, ética, propriedade intelectual, segurança informática), Passaporte Digital e perguntas frequentes.
 - **Sobre o projeto** (rodapé e ecrã inicial): enquadramento nos 4 C de Bauer, construção do plano, referências e identificação do trabalho.
 - **Recursos**: documentos ilustrativos alojados no próprio portal, em `public/recursos/`.
