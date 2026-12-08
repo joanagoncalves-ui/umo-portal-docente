@@ -1621,15 +1621,15 @@ export default function App() {
               </div>
               <div>
                 <span className="font-bold text-base tracking-tight block leading-none whitespace-nowrap">
-                  DOCENTE 90<span className="md:hidden xl:inline"> · Portal do Docente</span>
+                  DOCENTE 90<span className="hidden 2xl:inline"> · Portal do Docente</span>
                 </span>
-                <span className="text-[11px] text-slate-500 whitespace-nowrap">Universidade Mundial Online</span>
+                <span className="text-[11px] text-slate-500 whitespace-nowrap hidden xl:block">Universidade Mundial Online</span>
               </div>
             </button>
           </div>
 
           {/* Navegação Principal */}
-          <nav className="hidden md:flex items-center gap-0.5 bg-slate-100 p-1 rounded-full">
+          <nav className="hidden lg:flex items-center gap-0.5 bg-slate-100 p-1 rounded-full">
             {[
               { id: "inicio", label: "Início", icon: Home },
               { id: "percurso", label: "O Meu Percurso", icon: CheckSquare },
@@ -1648,7 +1648,7 @@ export default function App() {
                     setActiveTab(tab.id);
                     setSelectedTaskId(null);
                   }}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition ${
+                  className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap transition ${
                     isActive
                       ? "umo-cta text-white font-semibold"
                       : "text-slate-600 hover:bg-white hover:text-slate-900"
@@ -1665,7 +1665,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setBuddyOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full umo-cta text-white font-semibold text-xs whitespace-nowrap transition"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full umo-cta text-white font-semibold text-xs whitespace-nowrap transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Assistente
@@ -1681,7 +1681,7 @@ export default function App() {
         </div>
 
         {/* Navegação Mobile */}
-        <div className="flex md:hidden overflow-x-auto px-4 pb-2.5 gap-1.5">
+        <div className="flex lg:hidden overflow-x-auto px-4 pb-2.5 gap-1.5">
           {[
             { id: "inicio", label: "Início" },
             { id: "percurso", label: "O Meu Percurso" },
@@ -1730,7 +1730,7 @@ export default function App() {
                 </p>
 
                 {/* 3 Cartões Principais Sobrepostos */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
                   <button
                     onClick={() => {
                       setActiveTab("percurso");
@@ -1748,13 +1748,29 @@ export default function App() {
                   </button>
 
                   <button
+                    onClick={() => {
+                      setActiveTab("acompanhamento");
+                      window.scrollTo(0, 0);
+                    }}
+                    className="bg-white text-slate-800 rounded-2xl p-6 shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center text-center group ring-2 ring-teal-200"
+                  >
+                    <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                      <Award className="w-7 h-7" />
+                    </div>
+                    <h3 className="font-bold text-base text-slate-900">2. Checklist e Passaporte</h3>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Checklist de acompanhamento e Passaporte Digital das tuas competências
+                    </p>
+                  </button>
+
+                  <button
                     onClick={() => setBuddyOpen(true)}
                     className="bg-white text-slate-800 rounded-2xl p-6 shadow-xl hover:-translate-y-1 transition-all flex flex-col items-center text-center group"
                   >
                     <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors">
                       <Sparkles className="w-7 h-7" />
                     </div>
-                    <h3 className="font-bold text-base text-slate-900">2. Assistente</h3>
+                    <h3 className="font-bold text-base text-slate-900">3. Assistente</h3>
                     <p className="text-xs text-slate-500 mt-1">
                       Respostas rápidas às perguntas frequentes
                     </p>
@@ -1767,7 +1783,7 @@ export default function App() {
                     <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4 group-hover:bg-indigo-700 group-hover:text-white transition-colors">
                       <Calendar className="w-7 h-7" />
                     </div>
-                    <h3 className="font-bold text-base text-slate-900">3. Agenda e balanços</h3>
+                    <h3 className="font-bold text-base text-slate-900">4. Agenda e balanços</h3>
                     <p className="text-xs text-slate-500 mt-1">
                       Programa do dia 1 e inquéritos aos 30, 60 e 90 dias
                     </p>
@@ -1837,6 +1853,15 @@ export default function App() {
                       className="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition"
                     >
                       Continuar Percurso
+                    </button>
+                    <button
+                      onClick={() => {
+                        setActiveTab("acompanhamento");
+                        window.scrollTo(0, 0);
+                      }}
+                      className="mt-2 w-full py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold text-xs transition"
+                    >
+                      Ver checklist e Passaporte Digital
                     </button>
                   </div>
 
@@ -2166,7 +2191,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white pt-4 pb-24 sm:pb-4 px-4 text-center text-[11px] text-slate-500">
+      <footer className="border-t border-slate-200 bg-white pt-4 pb-24 xl:pb-4 px-4 text-center text-[11px] text-slate-500">
         Protótipo académico do programa DOCENTE 90 · Universidade Mundial Online (instituição fictícia) · nomes, contactos e documentos fictícios ·{" "}
         <button
           onClick={() => {
@@ -2186,7 +2211,7 @@ export default function App() {
       {!buddyOpen && (
         <button
           onClick={() => setBuddyOpen(true)}
-          className="sm:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full umo-cta text-white font-semibold text-sm hover:scale-105 transition-transform"
+          className="xl:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full umo-cta text-white font-semibold text-sm hover:scale-105 transition-transform"
           aria-label="Abrir o assistente"
         >
           <MessageSquare className="w-5 h-5" />
