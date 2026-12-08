@@ -106,13 +106,42 @@ export const POLITICAS = [
 // ---------------------------------------------------------------------------
 export const PASSAPORTE_ESTADOS = ["Por desenvolver", "Em desenvolvimento", "Validada"];
 export const PASSAPORTE_DIGITAL = [
-  { competencia: "Executar sem assistência as três tarefas do LMS (publicar um recurso, criar uma comunicação, configurar uma atividade)", tipo: "Digital", valida: "Apoio técnico-pedagógico", atividades: "S2" },
-  { competencia: "Configurar uma atividade avaliada e a respetiva grelha", tipo: "Digital", valida: "Apoio técnico-pedagógico", atividades: "M1" },
-  { competencia: "Preparar uma atividade letiva com objetivos e critérios claros", tipo: "Pedagógica", valida: "Mentor", atividades: "S3, S4" },
-  { competencia: "Demonstrar uma estratégia de interação e dar feedback adequado", tipo: "Pedagógica", valida: "Mentor", atividades: "M2, C2" },
-  { competencia: "Produzir materiais acessíveis (legendas, texto alternativo)", tipo: "Pedagógica", valida: "Mentor", atividades: "M2" },
-  { competencia: "Registar sumários e lançar classificações no Portal Académico", tipo: "Procedimentos", valida: "Coordenação", atividades: "D5, C5" },
-  { competencia: "Aplicar os regulamentos e as políticas obrigatórias", tipo: "Procedimentos", valida: "Coordenação", atividades: "D5, C6" }
+  { id: "PD1", competencia: "Executar sem assistência as três tarefas do LMS (publicar um recurso, criar uma comunicação, configurar uma atividade)", tipo: "Digital", valida: "Apoio técnico-pedagógico", atividades: "S2" },
+  { id: "PD2", competencia: "Configurar uma atividade avaliada e a respetiva grelha", tipo: "Digital", valida: "Apoio técnico-pedagógico", atividades: "M1" },
+  { id: "PD3", competencia: "Preparar uma atividade letiva com objetivos e critérios claros", tipo: "Pedagógica", valida: "Mentor", atividades: "S3, S4" },
+  { id: "PD4", competencia: "Demonstrar uma estratégia de interação e dar feedback adequado", tipo: "Pedagógica", valida: "Mentor", atividades: "M2, C2" },
+  { id: "PD5", competencia: "Produzir materiais acessíveis (legendas, texto alternativo)", tipo: "Pedagógica", valida: "Mentor", atividades: "M2" },
+  { id: "PD6", competencia: "Registar sumários e lançar classificações no Portal Académico", tipo: "Procedimentos", valida: "Coordenação", atividades: "D5, C5" },
+  { id: "PD7", competencia: "Aplicar os regulamentos e as políticas obrigatórias", tipo: "Procedimentos", valida: "Coordenação", atividades: "D5, C6" }
+];
+
+// ---------------------------------------------------------------------------
+// Checklist de acompanhamento do onboarding (secção 5 do documento escrito)
+// Um grupo (ex.: P1–P2) só fica concluído quando todas as atividades estão concluídas.
+// ---------------------------------------------------------------------------
+export const CHECKLIST_ACOMPANHAMENTO = [
+  { ref: "P1–P2", ids: ["P1", "P2"], tarefa: "Contrato assinado, e-mail de boas-vindas enviado e kit de boas-vindas disponibilizado", responsavel: "RH / Coordenação" },
+  { ref: "P3–P4", ids: ["P3", "P4"], tarefa: "Acessos preparados, mentor atribuído, questionário de perfil respondido, horário e distribuição de serviço entregues", responsavel: "Apoio técnico-pedagógico / Coordenação" },
+  { ref: "D1", ids: ["D1"], tarefa: "Acessos essenciais testados", responsavel: "RH / Apoio técnico-pedagógico" },
+  { ref: "D2–D3", ids: ["D2", "D3"], tarefa: "Acolhimento institucional e apresentação à equipa realizados", responsavel: "Direção / RH / Coordenação de curso" },
+  { ref: "D4–D5", ids: ["D4", "D5"], tarefa: "Orientação digital realizada, procedimentos académicos esclarecidos, políticas obrigatórias apresentadas e declaração assinada", responsavel: "Apoio técnico-pedagógico / Coordenação / Secretaria académica / RH" },
+  { ref: "D6", ids: ["D6"], tarefa: "Plano inicial com objetivos individuais acordado, balanço do dia realizado e inquérito respondido", responsavel: "Mentor / RH" },
+  { ref: "S1", ids: ["S1"], tarefa: "Análise da UC realizada, tarefas e dúvidas identificadas", responsavel: "Coordenação" },
+  { ref: "S2", ids: ["S2"], tarefa: "Exercícios práticos em ambiente de teste realizados", responsavel: "Apoio técnico-pedagógico" },
+  { ref: "S3", ids: ["S3"], tarefa: "Aula experimental realizada e feedback registado", responsavel: "Mentor" },
+  { ref: "S4", ids: ["S4"], tarefa: "Materiais analisados, dificuldades e possíveis melhorias identificadas", responsavel: "Mentor / Coordenação" },
+  { ref: "M1", ids: ["M1"], tarefa: "Formação prática concluída, atividade preparada e avaliação testada", responsavel: "Apoio técnico-pedagógico" },
+  { ref: "M2", ids: ["M2"], tarefa: "Boas práticas no ensino online abordadas e estratégias de interação e feedback revistas", responsavel: "Mentor" },
+  { ref: "M3", ids: ["M3"], tarefa: "Reunião de partilha de experiências realizada e práticas a melhorar identificadas", responsavel: "Mentor / Coordenação" },
+  { ref: "M4", ids: ["M4"], tarefa: "Reuniões de acompanhamento semanal realizadas e ações a desenvolver registadas", responsavel: "Mentor" },
+  { ref: "M5", ids: ["M5"], tarefa: "Avaliação dos 30 dias realizada e plano para os dias 31–90 definido", responsavel: "Coordenação / Mentor / Docente / RH" },
+  { ref: "C1", ids: ["C1"], tarefa: "Mentoria quinzenal realizada, dificuldades e ações acompanhadas", responsavel: "Mentor" },
+  { ref: "C2", ids: ["C2"], tarefa: "Observação de aula ou simulação realizada e feedback construtivo e formativo registado", responsavel: "Mentor / Docente" },
+  { ref: "C3", ids: ["C3"], tarefa: "Participação em reunião pedagógica ou partilha de recursos registada", responsavel: "Coordenação" },
+  { ref: "C4", ids: ["C4"], tarefa: "Avaliação intermédia dos 60 dias realizada e plano de apoio ajustado", responsavel: "Coordenação / Mentor / RH" },
+  { ref: "C5", ids: ["C5"], tarefa: "Autonomia demonstrada, mentoria a pedido e resolução de atividades acompanhada", responsavel: "Docente / Mentor" },
+  { ref: "C6", ids: ["C6"], tarefa: "Competências verificadas e validadas ou ações corretivas definidas", responsavel: "Mentor / Coordenação" },
+  { ref: "C7", ids: ["C7"], tarefa: "Reunião de balanço final realizada, feedback registado e necessidades futuras identificadas", responsavel: "Coordenação / Docente / Mentor / RH" }
 ];
 
 // ---------------------------------------------------------------------------

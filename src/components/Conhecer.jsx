@@ -145,7 +145,8 @@ export default function ConhecerUMO({ onOpenResources }) {
           ))}
         </ul>
         <p className="text-xs text-slate-500 mt-4">
-          A validação é formativa e não substitui os processos institucionais de avaliação de desempenho.
+          A validação é formativa e não substitui os processos institucionais de avaliação de desempenho. O registo das tuas
+          evidências e o estado de cada competência estão no separador <strong>Checklist e Passaporte</strong>.
         </p>
       </Card>
 

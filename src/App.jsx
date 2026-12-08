@@ -63,6 +63,7 @@ import {
   emptyProgress
 } from './data/docente90';
 import ConhecerUMO, { SobreProjeto } from './components/Conhecer';
+import { ChecklistAcompanhamento, PassaporteDigital } from './components/Acompanhamento';
 import { findFaq } from './data/conteudos';
 
 // Código simples de acesso ao Backoffice (protótipo). Pode ser alterado na Vercel
@@ -611,6 +612,11 @@ export default function App() {
       )
     }));
 
+  const handleSavePassaporte = (id, registo) =>
+    updateProgress((p) => ({ ...p, passaporte: { ...(p.passaporte || {}), [id]: registo } }));
+
+  const mentorNome = (contacts.find((c) => /mentor/i.test(c.cargo || "")) || {}).nome || "";
+
   const handleLoadDemo = () => {
     const demo = buildDemoProgress();
     setProgress(demo);
@@ -1096,6 +1102,7 @@ export default function App() {
               {[
                 { id: "painel", label: "Painel RH", icon: BarChart3 },
                 { id: "config", label: "Vídeo & Início", icon: Video },
+                { id: "acompanhamento", label: "Checklist e Passaporte", icon: Award },
                 { id: "percurso", label: "Atividades DOCENTE 90", icon: CheckSquare },
                 { id: "agenda", label: "Agenda", icon: Calendar },
                 { id: "contactos", label: "Contactos", icon: Users },
@@ -1194,6 +1201,24 @@ export default function App() {
           )}
 
           {/* TAB: PAINEL RH */}
+          {adminTab === "acompanhamento" && (
+            <div className="space-y-6">
+              <p className="text-sm text-slate-600 bg-white rounded-xl border border-slate-200 p-4">
+                Vista do RH sobre o docente em acompanhamento. Aqui regista-se a validação das competências do Passaporte Digital
+                (apoio técnico-pedagógico, mentor ou coordenação) e as pendências com medida, responsável e prazo.
+              </p>
+              <ChecklistAcompanhamento
+                progress={progress}
+                activities={activities}
+                dia={journeyDay}
+                mentor={mentorNome}
+                onAddPendencia={handleAddDificuldade}
+                onTogglePendencia={handleToggleDificuldade}
+              />
+              <PassaporteDigital progress={progress} modo="rh" onSave={handleSavePassaporte} />
+            </div>
+          )}
+
           {adminTab === "painel" && (
             <PainelRH progress={progress} dia={journeyDay} activities={activities} onLoadDemo={handleLoadDemo} />
           )}
@@ -1608,6 +1633,7 @@ export default function App() {
             {[
               { id: "inicio", label: "Início", icon: Home },
               { id: "percurso", label: "O Meu Percurso", icon: CheckSquare },
+              { id: "acompanhamento", label: "Checklist e Passaporte", icon: Award },
               { id: "agenda", label: "Agenda", icon: Calendar },
               { id: "conhecer", label: "Conhecer a UMO", icon: Landmark },
               { id: "comunidade", label: "Comunidade", icon: Users },
@@ -1659,6 +1685,7 @@ export default function App() {
           {[
             { id: "inicio", label: "Início" },
             { id: "percurso", label: "O Meu Percurso" },
+            { id: "acompanhamento", label: "Checklist e Passaporte" },
             { id: "agenda", label: "Agenda" },
             { id: "conhecer", label: "Conhecer a UMO" },
             { id: "comunidade", label: "Comunidade" },
@@ -1997,6 +2024,24 @@ export default function App() {
                 </form>
               )}
             </div>
+          </div>
+        )}
+
+        {/* ================================================================
+            SECÇÃO: CHECKLIST DE ACOMPANHAMENTO E PASSAPORTE DIGITAL
+           ================================================================ */}
+        {activeTab === "acompanhamento" && (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+            <ChecklistAcompanhamento
+              progress={progress}
+              activities={activities}
+              dia={journeyDay}
+              mentor={mentorNome}
+              onAddPendencia={handleAddDificuldade}
+              onTogglePendencia={handleToggleDificuldade}
+              onOpenActivity={openActivity}
+            />
+            <PassaporteDigital progress={progress} modo="docente" onSave={handleSavePassaporte} />
           </div>
         )}
 
