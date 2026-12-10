@@ -52,6 +52,7 @@ import {
   getDocs
 } from 'firebase/firestore';
 import Percurso, { JourneyBar, NextActivities } from './components/Percurso';
+import MapaPercurso from './components/MapaPercurso';
 import PainelRH from './components/PainelRH';
 import {
   ACTIVITIES,
@@ -462,6 +463,7 @@ export default function App() {
   // Navegação do Docente
   const [activeTab, setActiveTab] = useState("inicio");
   const [selectedTaskId, setSelectedTaskId] = useState(null);
+  const [percursoFase, setPercursoFase] = useState(null); // fase a abrir no Meu Percurso (vinda do mapa)
   const [resourceSearch, setResourceSearch] = useState("");
 
   // Inquérito de balanço (Dia 1, 30, 60, 90)
@@ -1769,7 +1771,7 @@ export default function App() {
                     </div>
                     <h3 className="font-bold text-base text-slate-900">3. Agenda e balanços</h3>
                     <p className="text-xs text-slate-500 mt-1">
-                      Programa do dia 1 e inquéritos aos 30, 60 e 90 dias
+                      Programa do dia 1 e inquéritos de balanço nos dias 1, 30, 60 e 90
                     </p>
                   </button>
                 </div>
@@ -1795,6 +1797,18 @@ export default function App() {
                 dia={journeyDay}
                 dataEntrada={progress.dataEntrada}
                 onSetDataEntrada={handleSetDataEntrada}
+              />
+              <MapaPercurso
+                activities={activities}
+                progress={progress}
+                dia={journeyDay}
+                onOpenActivity={openActivity}
+                onOpenFase={(faseId) => {
+                  setPercursoFase(faseId);
+                  setSelectedTaskId(null);
+                  setActiveTab("percurso");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
               />
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Vídeo de Boas-Vindas */}
@@ -1864,6 +1878,7 @@ export default function App() {
               onAddDificuldade={handleAddDificuldade}
               onToggleDificuldade={handleToggleDificuldade}
               mentor={mentor}
+              initialFase={percursoFase}
             />
           </div>
         )}

@@ -30,12 +30,33 @@ export const ROLES = {
 // As cinco fases. Os dias contam a partir da data de entrada (dia 1 = primeiro dia).
 // Nas fases com confirmacao: true, as atividades são asseguradas pela instituição:
 // o docente não as executa, apenas confirma na checklist que recebeu tudo o que está previsto.
+// proposito e marco (marco de passagem) seguem o quadro de síntese da secção 4 do plano escrito.
 export const PHASES = [
-  { id: 1, nome: "Pré-entrada", verbo: "Preparar", periodo: "Antes do dia 1", diaInicio: -30, diaFim: 0, confirmacao: true },
-  { id: 2, nome: "Primeiro dia", verbo: "Acolher", periodo: "Dia 1", diaInicio: 1, diaFim: 1, confirmacao: true },
-  { id: 3, nome: "Primeira semana", verbo: "Capacitar", periodo: "Dias 2–7", diaInicio: 2, diaFim: 7 },
-  { id: 4, nome: "Primeiro mês", verbo: "Acompanhar", periodo: "Dias 8–30", diaInicio: 8, diaFim: 30 },
-  { id: 5, nome: "Segundo e terceiro meses", verbo: "Consolidar e avaliar", periodo: "Dias 31–90", diaInicio: 31, diaFim: 90 }
+  {
+    id: 1, nome: "Pré-entrada", verbo: "Preparar", periodo: "Antes do dia 1", diaInicio: -30, diaFim: 0, confirmacao: true,
+    proposito: "A instituição prepara a chegada: contrato, kit de boas-vindas, contas, equipamento e mentor.",
+    marco: "Contas criadas, mentor atribuído e agenda enviada"
+  },
+  {
+    id: 2, nome: "Primeiro dia", verbo: "Acolher", periodo: "Dia 1", diaInicio: 1, diaFim: 1, confirmacao: true,
+    proposito: "Garantir acessos e criar relações, sem sobrecarga de informação.",
+    marco: "Acessos a funcionar e plano de 30 dias acordado"
+  },
+  {
+    id: 3, nome: "Primeira semana", verbo: "Capacitar", periodo: "Dias 2–7", diaInicio: 2, diaFim: 7,
+    proposito: "Passar de ver a fazer, num ambiente de teste, antes da primeira aula.",
+    marco: "Docente preparado para a primeira aula"
+  },
+  {
+    id: 4, nome: "Primeiro mês", verbo: "Acompanhar", periodo: "Dias 8–30", diaInicio: 8, diaFim: 30,
+    proposito: "Acompanhar a prática real: formação aplicada, partilha entre pares e mentoria semanal.",
+    marco: "Avaliação do dia 30 e plano para os dias 31–90"
+  },
+  {
+    id: 5, nome: "Segundo e terceiro meses", verbo: "Consolidar e avaliar", periodo: "Dias 31–90", diaInicio: 31, diaFim: 90,
+    proposito: "Consolidar a autonomia, validar competências e avaliar o percurso.",
+    marco: "Competências validadas e balanço final"
+  }
 ];
 
 // As 26 atividades do cronograma integrado (secção 4 do plano).

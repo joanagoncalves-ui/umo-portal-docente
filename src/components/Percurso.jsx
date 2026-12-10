@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -508,10 +508,21 @@ export default function Percurso({
   onSetDataEntrada,
   onAddDificuldade,
   onToggleDificuldade,
-  mentor
+  mentor,
+  initialFase = null
 }) {
   const [filtroResp, setFiltroResp] = useState("todos");
-  const [faseAberta, setFaseAberta] = useState(null);
+  const [faseAberta, setFaseAberta] = useState(initialFase);
+
+  // Vindo do mapa do percurso (Início): abrir e mostrar a fase escolhida
+  useEffect(() => {
+    if (!initialFase) return;
+    setFaseAberta(initialFase);
+    const t = setTimeout(() => {
+      document.getElementById(`percurso-fase-${initialFase}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => clearTimeout(t);
+  }, [initialFase]);
 
   const selected = activities.find((a) => a.id === selectedId);
   if (selected) {
@@ -612,7 +623,7 @@ export default function Percurso({
           const feitas = lista.filter((a) => estadoDe(a.id) === "concluido").length;
           const aberta = faseAberta === null ? fase.id === faseAtual || filtroResp !== "todos" : faseAberta === fase.id;
           return (
-            <section key={fase.id} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <section key={fase.id} id={`percurso-fase-${fase.id}`} className="bg-white rounded-2xl border border-slate-200 overflow-hidden scroll-mt-24">
               <button
                 onClick={() => setFaseAberta(aberta ? -1 : fase.id)}
                 aria-expanded={aberta}
