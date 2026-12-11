@@ -51,8 +51,9 @@ import {
   writeBatch,
   getDocs
 } from 'firebase/firestore';
-import Percurso, { JourneyBar, NextActivities } from './components/Percurso';
+import Percurso, { NextActivities } from './components/Percurso';
 import MapaPercurso from './components/MapaPercurso';
+import ContadorPercurso from './components/ContadorPercurso';
 import PainelRH from './components/PainelRH';
 import {
   ACTIVITIES,
@@ -60,6 +61,7 @@ import {
   SURVEY_MOMENTS,
   SURVEY_QUESTIONS,
   getJourneyDay,
+  getPhaseForDay,
   buildDemoProgress,
   emptyProgress
 } from './data/docente90';
@@ -463,7 +465,8 @@ export default function App() {
   // Navegação do Docente
   const [activeTab, setActiveTab] = useState("inicio");
   const [selectedTaskId, setSelectedTaskId] = useState(null);
-  const [percursoFase, setPercursoFase] = useState(null); // fase a abrir no Meu Percurso (vinda do mapa)
+  const [percursoFase, setPercursoFase] = useState(null);
+  const [mapaFase, setMapaFase] = useState(null); // fase selecionada no mapa do Início // fase a abrir no Meu Percurso (vinda do mapa)
   const [resourceSearch, setResourceSearch] = useState("");
 
   // Inquérito de balanço (Dia 1, 30, 60, 90)
@@ -1793,15 +1796,27 @@ export default function App() {
 
             {/* Área Inferior do Dashboard: Vídeo + Progresso + Próximo Evento */}
             <section className="max-w-5xl mx-auto px-4 sm:px-6 -mt-12 pb-12 space-y-6 relative z-20">
-              <JourneyBar
+              <ContadorPercurso
                 dia={journeyDay}
                 dataEntrada={progress.dataEntrada}
-                onSetDataEntrada={handleSetDataEntrada}
+                onSetDataEntrada={(v) => {
+                  setMapaFase(null);
+                  handleSetDataEntrada(v);
+                }}
+                activities={activities}
+                progress={progress}
+                onOpenActivity={openActivity}
+                onVerFase={(faseId) => {
+                  setMapaFase(faseId);
+                  setTimeout(() => document.getElementById("mapa-percurso")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+                }}
               />
               <MapaPercurso
                 activities={activities}
                 progress={progress}
                 dia={journeyDay}
+                faseSelecionada={mapaFase ?? getPhaseForDay(journeyDay).id}
+                onSelectFase={setMapaFase}
                 onOpenActivity={openActivity}
                 onOpenFase={(faseId) => {
                   setPercursoFase(faseId);

@@ -61,9 +61,11 @@ const ESTADO_LABEL = {
   futura: "Por iniciar"
 };
 
-export default function MapaPercurso({ activities, progress, dia, onOpenActivity, onOpenFase }) {
+export default function MapaPercurso({ activities, progress, dia, onOpenActivity, onOpenFase, faseSelecionada, onSelectFase }) {
   const faseAtual = getPhaseForDay(dia).id;
-  const [selId, setSelId] = useState(faseAtual);
+  const [selLocal, setSelLocal] = useState(faseAtual);
+  const selId = faseSelecionada ?? selLocal;
+  const setSelId = (id) => (onSelectFase ? onSelectFase(id) : setSelLocal(id));
   const estadoDe = (id) => progress.atividades?.[id]?.estado || "por_fazer";
 
   const fases = PHASES.map((f) => {
@@ -92,7 +94,7 @@ export default function MapaPercurso({ activities, progress, dia, onOpenActivity
   };
 
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+    <div id="mapa-percurso" className="bg-white rounded-2xl p-6 shadow-md border border-slate-100 scroll-mt-24">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-teal-600">Mapa do percurso</span>
