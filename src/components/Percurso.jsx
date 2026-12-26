@@ -13,7 +13,9 @@ import {
   Plus,
   Square,
   CheckSquare,
-  Flag
+  Flag,
+  RotateCcw,
+  X
 } from "lucide-react";
 import {
   PHASES,
@@ -241,7 +243,7 @@ function DificuldadesPanel({ dificuldades = [], onAdd, onToggle }) {
 // ---------------------------------------------------------------------------
 // Checklist de confirmação (fases 1 e 2): a instituição assegura, o docente confirma
 // ---------------------------------------------------------------------------
-function ChecklistConfirmacao({ activity, registo, onSave, onAddDificuldade }) {
+function ChecklistConfirmacao({ activity, registo, onSave, onAddDificuldade, onRemoveDificuldade }) {
   const itens = registo?.itens || {};
   const reportados = registo?.reportados || {};
 
@@ -270,6 +272,13 @@ function ChecklistConfirmacao({ activity, registo, onSave, onAddDificuldade }) {
     guardar(itens, { ...reportados, [i]: true });
   };
 
+  // Anular um "Em falta" carregado por engano: volta a aparecer o botão e a pendência aberta é retirada
+  const anularReporte = (i, item) => {
+    onRemoveDificuldade?.(`Em falta (${activity.id}): ${item}`);
+    const { [i]: _removido, ...resto } = reportados;
+    guardar(itens, resto);
+  };
+
   return (
     <ul className="space-y-1.5">
       {activity.checklist.map((item, i) => {
@@ -292,7 +301,16 @@ function ChecklistConfirmacao({ activity, registo, onSave, onAddDificuldade }) {
             </button>
             {!ok &&
               (reportados[i] ? (
-                <span className="shrink-0 text-[11px] font-semibold text-amber-700">Reportado</span>
+                <button
+                  type="button"
+                  onClick={() => anularReporte(i, item)}
+                  className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 hover:text-slate-600 group/rep"
+                  title="Anular o aviso e voltar a mostrar Em falta"
+                >
+                  <span className="group-hover/rep:hidden">Reportado</span>
+                  <span className="hidden group-hover/rep:inline">Anular aviso</span>
+                  <X className="w-3 h-3" />
+                </button>
               ) : (
                 <button
                   type="button"
@@ -313,7 +331,7 @@ function ChecklistConfirmacao({ activity, registo, onSave, onAddDificuldade }) {
 // ---------------------------------------------------------------------------
 // Vista de detalhe de uma atividade
 // ---------------------------------------------------------------------------
-function ActivityDetail({ activity, registo, dataEntrada, dia, onBack, onSave, onAddDificuldade }) {
+function ActivityDetail({ activity, registo, dataEntrada, dia, onBack, onSave, onAddDificuldade, onRemoveDificuldade }) {
   if (isConfirmacao(activity)) {
     return (
       <ConfirmDetail
@@ -323,13 +341,14 @@ function ActivityDetail({ activity, registo, dataEntrada, dia, onBack, onSave, o
         onBack={onBack}
         onSave={onSave}
         onAddDificuldade={onAddDificuldade}
+        onRemoveDificuldade={onRemoveDificuldade}
       />
     );
   }
   return <TaskDetail activity={activity} registo={registo} dataEntrada={dataEntrada} dia={dia} onBack={onBack} onSave={onSave} />;
 }
 
-function ConfirmDetail({ activity, registo, dataEntrada, onBack, onSave, onAddDificuldade }) {
+function ConfirmDetail({ activity, registo, dataEntrada, onBack, onSave, onAddDificuldade, onRemoveDificuldade }) {
   const prazo = dateForDay(dataEntrada, activity.diaFim);
   return (
     <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
@@ -362,7 +381,8 @@ function ConfirmDetail({ activity, registo, dataEntrada, onBack, onSave, onAddDi
         <p className="text-xs text-slate-500 mb-3">
           Nesta etapa a UMO prepara quase tudo. As tarefas que são tuas: assinar o contrato e entregar a documentação (P1), responder ao questionário de perfil (P4) e, no dia 1, assinar a declaração das políticas (D5). Marca o que já recebeste ou fizeste. Se faltar alguma coisa, carrega em "Em falta" para avisar quem é responsável.
         </p>
-        <ChecklistConfirmacao activity={activity} registo={registo} onSave={onSave} onAddDificuldade={onAddDificuldade} />
+        <ChecklistConfirmacao activity={activity} registo={registo} onSave={onSave} onAddDificuldade={onAddDificuldade}
+        onRemoveDificuldade={onRemoveDificuldade} />
       </div>
       <div className="mt-6 pt-5 border-t border-slate-100">
         <button
@@ -507,7 +527,9 @@ export default function Percurso({
   onSaveActivity,
   onSetDataEntrada,
   onAddDificuldade,
+  onRemoveDificuldade,
   onToggleDificuldade,
+  onResetProgress,
   mentor,
   initialFase = null
 }) {
@@ -535,6 +557,7 @@ export default function Percurso({
         dia={dia}
         onBack={() => onSelect(null)}
         onAddDificuldade={onAddDificuldade}
+        onRemoveDificuldade={onRemoveDificuldade}
         onSave={(id, reg) => {
           onSaveActivity(id, reg);
           if (!isConfirmacao(selected)) onSelect(null);
@@ -681,6 +704,7 @@ export default function Percurso({
                             registo={progress.atividades?.[a.id]}
                             onSave={onSaveActivity}
                             onAddDificuldade={onAddDificuldade}
+        onRemoveDificuldade={onRemoveDificuldade}
                           />
                         </div>
                       </li>
@@ -737,6 +761,20 @@ export default function Percurso({
           );
         })}
       </div>
+
+      {onResetProgress && (
+        <div className="text-center pt-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm("Apagar todo o teu progresso (data de entrada, confirmações, avisos \"Em falta\", dificuldades e Passaporte) e recomeçar do zero?")) onResetProgress();
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-red-700 underline underline-offset-2"
+          >
+            <RotateCcw className="w-3.5 h-3.5" /> Recomeçar o percurso (apagar o meu progresso)
+          </button>
+        </div>
+      )}
     </div>
   );
 }

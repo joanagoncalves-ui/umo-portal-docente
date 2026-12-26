@@ -617,6 +617,23 @@ export default function App() {
       )
     }));
 
+  // Anular um aviso "Em falta" feito por engano: retira a pendência aberta correspondente
+  const handleRemoveDificuldade = (texto) =>
+    updateProgress((p) => ({
+      ...p,
+      dificuldades: (p.dificuldades || []).filter((d) => !(d.texto === texto && d.estado !== "resolvida"))
+    }));
+
+  // Recomeçar o percurso do docente (útil depois de testes ou de uma demonstração)
+  const handleResetProgress = () => {
+    const vazio = emptyProgress();
+    setProgress(vazio);
+    persistProgress(vazio);
+    setSelectedTaskId(null);
+    setMapaFase(null);
+    showNotify("Progresso apagado. O percurso recomeça do zero.");
+  };
+
   const handleSavePassaporte = (id, registo) =>
     updateProgress((p) => ({ ...p, passaporte: { ...(p.passaporte || {}), [id]: registo } }));
 
@@ -1916,7 +1933,9 @@ export default function App() {
               onSaveActivity={handleSaveActivity}
               onSetDataEntrada={handleSetDataEntrada}
               onAddDificuldade={handleAddDificuldade}
+              onRemoveDificuldade={handleRemoveDificuldade}
               onToggleDificuldade={handleToggleDificuldade}
+              onResetProgress={handleResetProgress}
               mentor={mentor}
               initialFase={percursoFase}
             />
